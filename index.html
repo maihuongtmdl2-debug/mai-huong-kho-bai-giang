@@ -3,533 +3,336 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mai Hường — Kho Bài Giảng Mở &amp; Thương Hiệu Cá Nhân | Kế Toán – Tài Chính • AI • Kỹ Năng Sống</title>
-  <meta name="description" content="Trang thương hiệu cá nhân và Kho bài giảng trực tuyến mở của Cô giáo Mai Hường — Giảng viên, Phó Trưởng khoa Kế toán – Tài chính với hơn 20 năm gắn bó bục giảng ngành kinh tế, tiên phong ứng dụng Trí tuệ nhân tạo (AI), chia sẻ học liệu mở và âm nhạc truyền cảm hứng." />
-  <meta name="theme-color" content="#060b18" />
+  <title>Mai Hường — Sáng Tạo AI, Kho Tri Thức Mở &amp; Hành Trình Trải Nghiệm</title>
+  <meta name="description" content="Ngôi nhà số của Cô giáo Mai Hường — Nhà giáo hơn 20 năm gắn bó bục giảng, người say mê học tập và lan tỏa ứng dụng Trí tuệ nhân tạo (AI), phát triển Thân – Tâm – Trí và truyền cảm hứng sống tích cực cho học sinh cùng cộng đồng." />
+  <meta name="theme-color" content="#060b19" />
 
-  <!-- Open Graph / Facebook / Zalo -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="vi_VN" />
-  <meta property="og:title" content="Cô giáo Mai Hường — Kho Bài Giảng Mở &amp; Tri Thức Kỷ Nguyên AI" />
-  <meta property="og:description" content="Hơn 20 năm bục giảng Kế toán – Tài chính, chạm ngõ AI để bùng cháy đam mê sáng tạo và lan tỏa tri thức mở cho học sinh, sinh viên, thầy cô." />
-  <meta property="og:image" content="anh/avatar.jpg" />
+  <meta property="og:title" content="Cô giáo Mai Hường — Sáng Tạo AI • Tri Thức Mở • Thân – Tâm – Trí" />
+  <meta property="og:description" content="Hơn 20 năm gắn bó bục giảng, lan tỏa ứng dụng AI thực chiến, nuôi dưỡng Thân – Tâm – Trí và sẻ chia năng lượng sống tích cực." />
+  <meta property="og:image" content="anh/avatar_portrait.jpg" />
 
-  <!-- Favicon công nghệ sắc nét -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230c1428'/><circle cx='50' cy='50' r='42' fill='none' stroke='%2322d3ee' stroke-width='5'/><text x='50' y='63' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='38' fill='%23fbbf24'>MH</text></svg>" />
-
-  <!-- Font chữ tiếng Việt Be Vietnam Pro chuẩn sắc nét 100% -->
+  <link rel="icon" href="anh/avatar.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Mai Hường",
-    "jobTitle": "Giảng viên, Phó Trưởng khoa Kế toán – Tài chính",
-    "description": "Giảng viên hơn 20 năm kinh nghiệm giảng dạy ngành kinh tế, tiên phong ứng dụng Trí tuệ nhân tạo (AI), chia sẻ học liệu mở và âm nhạc truyền cảm hứng.",
-    "sameAs": [
-      "https://www.facebook.com/huong.tn.34518",
-      "https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN"
-    ]
-  }
-  </script>
 </head>
 <body>
-  <!-- Nền hào quang & lưới công nghệ siêu nhẹ -->
-  <div class="tech-backdrop" aria-hidden="true"></div>
-  <div class="tech-grid-overlay" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
 
   <!-- =====================================================================
-       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY NAVBAR)
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH
        ===================================================================== -->
-  <header class="top-nav" id="top">
+  <header class="top-nav">
     <div class="container nav-inner">
-      <a href="#heroSection" class="brand-link" aria-label="Về đầu trang Mai Hường">
-        <span class="brand-avatar-wrap" id="navAvatarWrap">
-          <img
-            src="anh/avatar.jpg"
-            alt="Cô giáo Mai Hường"
-            id="navAvatarImg"
-            onerror="window.activateAvatarFallback && window.activateAvatarFallback()"
-          />
+      <div class="brand-btn" onclick="navigateView('home')" role="button" tabindex="0">
+        <span class="brand-mini-ring">
+          <img src="anh/avatar.jpg" alt="Cô giáo Mai Hường" id="navAvatarImg" />
         </span>
-        <span class="brand-text">
-          <span class="brand-name">MAI HƯỜNG</span>
-          <span class="brand-tag">Tri Thức Mở • AI &amp; Tài Chính</span>
+        <span>
+          <span class="brand-title">MAI HƯỜNG</span>
+          <span class="brand-sub">AI • Thân – Tâm – Trí • Tri Thức Mở</span>
         </span>
-      </a>
+      </div>
 
-      <nav class="nav-menu" aria-label="Điều hướng chính">
-        <a href="#heroSection" class="nav-item active">Trang chủ</a>
-        <a href="#storySection" class="nav-item">Câu chuyện</a>
-        <a href="#librarySection" class="nav-item">Kho bài giảng</a>
-        <a href="#gallerySection" class="nav-item" id="navGalleryLink">Khoảnh khắc</a>
-        <a href="#connectSection" class="nav-item">Kết nối</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <button type="button" class="nav-link-btn active" data-nav="home" onclick="navigateView('home')">Trang chủ</button>
+        <button type="button" class="nav-link-btn" data-nav="creative" onclick="navigateView('creative')">Góc Sáng Tạo</button>
+        <button type="button" class="nav-link-btn" data-nav="knowledge" onclick="navigateView('knowledge')">Kho Bài Giảng &amp; Tri Thức</button>
+        <button type="button" class="nav-link-btn" data-nav="journey" onclick="navigateView('journey')">Hành Trình Trải Nghiệm</button>
       </nav>
 
       <div class="nav-tools">
-        <!-- Thanh chỉnh cỡ chữ nhanh A- / A+ / A++ mượt mà không vỡ bố cục -->
-        <div class="font-toolbar" role="group" aria-label="Điều chỉnh cỡ chữ">
-          <button type="button" class="font-btn" data-scale="0.92" onclick="setFontScale(0.92)" title="Chữ gọn (A-)">A-</button>
-          <button type="button" class="font-btn active" data-scale="1" onclick="setFontScale(1)" title="Cỡ chữ chuẩn (100%)">Chuẩn</button>
-          <button type="button" class="font-btn" data-scale="1.12" onclick="setFontScale(1.12)" title="Chữ lớn dễ đọc (A+)">A+</button>
-          <button type="button" class="font-btn" data-scale="1.24" onclick="setFontScale(1.24)" title="Chữ siêu rõ cho mọi lứa tuổi (A++)">A++</button>
+        <div class="font-box" role="group" aria-label="Chỉnh cỡ chữ">
+          <button type="button" class="f-btn" data-scale="0.92" onclick="setFontScale(0.92)">A-</button>
+          <button type="button" class="f-btn active" data-scale="1" onclick="setFontScale(1)">Chuẩn</button>
+          <button type="button" class="f-btn" data-scale="1.12" onclick="setFontScale(1.12)">A+</button>
+          <button type="button" class="f-btn" data-scale="1.24" onclick="setFontScale(1.24)">A++</button>
         </div>
 
-        <!-- Nút chuyển nhanh Chế độ Sáng / Tối công nghệ -->
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTechTheme()" title="Chuyển nhanh Chế độ Sáng / Tối công nghệ">
+        <button type="button" class="theme-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối">
           <span id="themeIcon">☀️</span>
-          <span id="themeLabel">Sáng</span>
+          <span id="themeText">Sáng</span>
         </button>
 
-        <!-- Nút kết nối nhanh Facebook & YouTube -->
-        <div class="nav-social">
-          <a
-            href="https://www.facebook.com/huong.tn.34518"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-pill fb"
-            title="Facebook chính thức của Cô Mai Hường"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-            <span class="lbl-txt">Facebook</span>
-          </a>
-          <a
-            href="https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-pill yt"
-            title="Kênh YouTube chính thức Mai Hường - TN"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-            <span class="lbl-txt">YouTube</span>
-          </a>
-        </div>
+        <a href="https://www.facebook.com/huong.tn.34518" target="_blank" rel="noopener noreferrer" class="soc-chip fb" title="Facebook Mai Hường">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a href="https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN" target="_blank" rel="noopener noreferrer" class="soc-chip yt" title="YouTube Mai Hường - TN">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>YouTube</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ===================================================================
-         PHẦN 1: TRANG CHỦ — HERO THƯƠNG HIỆU CÁ NHÂN "MAI HƯỜNG"
-         =================================================================== -->
-    <section class="hero-section" id="heroSection">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-grid">
-            <!-- Cột Trái: Giới thiệu truyền cảm hứng -->
+  <!-- =====================================================================
+       MẶT TIỀN TRANG CHỦ GỌN GÀNG ĐÚNG 4 KHU VỰC CÂN ĐỐI (#viewHome)
+       ===================================================================== -->
+  <main id="viewHome" class="view-screen active">
+    <div class="container">
+      <!-- KHU VỰC 1: TỔNG QUAN VỀ MAI HƯỜNG (HERO & CÂU CHUYỆN) -->
+      <section class="sec-wrap" id="secOverview">
+        <div class="hero-box">
+          <div class="hero-top-grid">
+            <div class="avatar-showcase">
+              <div class="avatar-portrait-frame">
+                <img src="anh/avatar_portrait.jpg" alt="Cô giáo Mai Hường trong tà áo dài cờ đỏ sao vàng" id="heroAvatarImg" />
+              </div>
+              <div class="avatar-caption-tag">✨ Cô giáo Mai Hường • Tri Thức &amp; Yêu Thương</div>
+            </div>
+
             <div>
-              <div class="tech-kicker">
-                <span class="kicker-dot"></span>
-                <span>KHO HỌC LIỆU MỞ • KẾ TOÁN – TÀI CHÍNH &amp; TRÍ TUỆ NHÂN TẠO (AI)</span>
+              <div class="kicker-pill">🌟 TRUYỀN CẢM HỨNG HỌC TẬP • TRÍ TUỆ NHÂN TẠO (AI) • THÂN – TÂM – TRÍ</div>
+              <h1 class="hero-h1">CÔ GIÁO <span>MAI HƯỜNG</span></h1>
+              <p class="hero-role-line">Nhà giáo hơn 20 năm gắn bó bục giảng • Người lan tỏa ứng dụng AI &amp; Sống tích cực</p>
+
+              <div class="pill-row">
+                <span class="badge-pill">🎓 20+ Năm Gắn Bó Bục Giảng</span>
+                <span class="badge-pill">🤖 Say Mê Học Tập &amp; Lan Tỏa AI</span>
+                <span class="badge-pill">🪷 Phát Triển Thân – Tâm – Trí</span>
+                <span class="badge-pill">🎵 Sáng Tác Nhạc &amp; Video AI</span>
               </div>
 
-              <h1 class="hero-title">
-                CÔ GIÁO <span class="gradient-name">MAI HƯỜNG</span>
-              </h1>
-              <p class="hero-position">
-                Giảng viên • Phó Trưởng khoa Kế toán – Tài chính
+              <p class="hero-lead-text">
+                Với <strong>hơn hai thập kỷ gắn bó cùng bục giảng</strong>, tôi luôn giữ trong tim niềm say mê học tập suốt đời. Khi chạm ngõ <strong>Trí tuệ nhân tạo (AI)</strong> và hành trình rèn luyện <strong>Thân – Tâm – Trí</strong>, một nguồn năng lượng sáng tạo mới đã bùng cháy mạnh mẽ. Không gian số này là nơi tôi sẻ chia những sáng tác âm nhạc AI từ trái tim, kho tri thức mở và những chặng đường trải nghiệm đáng nhớ — truyền cảm hứng học tập chủ động, sống tử tế và tích cực đến các em học sinh, quý thầy cô cùng cộng đồng.
               </p>
 
-              <div class="role-pills">
-                <span class="role-pill">🎓 Hơn 20 Năm Bục Giảng Ngành Kinh Tế</span>
-                <span class="role-pill">🤖 Tiên Phong Ứng Dụng AI Trong Giáo Dục</span>
-                <span class="role-pill">🎵 Sáng Tác Nhạc &amp; Video Truyền Cảm Hứng</span>
-                <span class="role-pill">🌱 Lan Tỏa Tri Thức Mở &amp; Sống Tích Cực</span>
-              </div>
-
-              <p class="hero-bio">
-                Hơn <strong>20 năm gắn bó trên bục giảng ngành kinh tế</strong>, khởi đầu từ niềm say mê <strong>Toán học</strong>, vẻ đẹp chuẩn xác của những con số tài chính và niềm yêu thích công nghệ, tôi đã tìm thấy một nguồn năng lượng sáng tạo bùng cháy khi chạm ngõ <strong>Trí tuệ nhân tạo (AI)</strong>. Không gian số này được xây dựng để trao tặng trọn vẹn <strong>kho bài giảng tương tác, tài liệu học thuật và những tác phẩm âm nhạc tỉnh thức</strong> — đồng hành cùng học sinh, sinh viên, quý thầy cô và cộng đồng trên hành trình học tập suốt đời.
-              </p>
-
-              <div class="motto-glass">
-                <p class="motto-quote" id="heroStoryTtsText">
-                  “Khi trái tim người thầy hòa nhịp cùng Trí tuệ nhân tạo, mỗi bài giảng không chỉ truyền trao kiến thức mà còn thắp lên niềm vui tự học và khát vọng sống tử tế, tích cực mỗi ngày.”
-                </p>
-                <button
-                  type="button"
-                  class="btn-tts-mini"
-                  id="heroVoiceBtn"
-                  onclick="speakSummary('hero', 'Xin chào quý thầy cô, các em học sinh sinh viên và các bạn! Tôi là Mai Hường — Giảng viên, Phó Trưởng khoa Kế toán Tài chính với hơn 20 năm gắn bó bục giảng ngành kinh tế. Từ niềm đam mê Toán học và công nghệ đến hành trình bùng cháy khi chạm ngõ Trí tuệ nhân tạo AI, tôi xây dựng kho bài giảng mở này để sẻ chia tri thức Kế toán Tài chính, ứng dụng AI thực chiến, kỹ năng sống và những giai điệu chữa lành. Chúc bạn tìm thấy thật nhiều giá trị hữu ích và nguồn cảm hứng tươi mới tại đây!', this)"
-                >
+              <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-cyan" onclick="speakText('hero_intro', 'Xin chào quý thầy cô, các em học sinh và các bạn! Tôi là Mai Hường, nhà giáo với hơn 20 năm gắn bó trên bục giảng. Với niềm say mê học tập và lan tỏa ứng dụng Trí tuệ nhân tạo AI, phát triển Thân Tâm Trí và sống tích cực, tôi xây dựng ngôi nhà số này để sẻ chia các sáng tác âm nhạc, kho tri thức mở và những hành trình trải nghiệm đầy cảm hứng. Chúc bạn luôn tràn đầy năng lượng bình an và niềm vui học tập mỗi ngày!')">
                   🔊 Nghe lời chào giọng Việt
                 </button>
-              </div>
-
-              <div class="hero-cta-row">
-                <a href="#librarySection" class="btn btn-primary-tech">
-                  📚 Khám Phá Kho Bài Giảng Mở
-                </a>
-                <a href="#storySection" class="btn btn-gold-tech">
-                  🎬 Xem “Câu Chuyện Nhỏ Của Tôi”
-                </a>
-                <a
-                  href="https://www.facebook.com/huong.tn.34518"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline-tech"
-                >
+                <a href="https://www.facebook.com/huong.tn.34518" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
                   📘 Kết Nối Facebook
                 </a>
-                <a
-                  href="https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline-tech"
-                >
-                  ▶️ Kênh YouTube
+                <a href="https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                  ▶️ Kênh YouTube Mai Hường
                 </a>
               </div>
             </div>
-
-            <!-- Cột Phải: Chân dung cá nhân thông minh (Tự nhận ảnh từ anh/ hoặc Khung AI Hologram) -->
-            <aside class="portrait-panel" aria-label="Chân dung Cô giáo Mai Hường">
-              <div class="portrait-ring">
-                <div class="portrait-inner" id="heroPortraitBox">
-                  <img
-                    src="anh/avatar.jpg"
-                    alt="Chân dung Cô giáo Mai Hường — Giảng viên, Phó Trưởng khoa Kế toán – Tài chính"
-                    id="heroAvatarImg"
-                    onerror="window.activateAvatarFallback && window.activateAvatarFallback()"
-                  />
-                </div>
-                <span class="portrait-status-pill">✨ Tri Thức Mở • Phụng Sự Cộng Đồng</span>
-              </div>
-
-              <div class="portrait-name">ThS. Giảng viên Mai Hường</div>
-              <div class="portrait-sub">Phó Trưởng khoa Kế toán – Tài chính • Nhà giáo Ứng dụng AI</div>
-
-              <div class="mini-stats-grid">
-                <div class="mini-stat">
-                  <span class="mini-stat-val">20+ Năm</span>
-                  <span class="mini-stat-lbl">Giảng dạy Kinh tế</span>
-                </div>
-                <div class="mini-stat">
-                  <span class="mini-stat-val" id="statTotalLessons">7+</span>
-                  <span class="mini-stat-lbl">Bài giảng &amp; Tác phẩm</span>
-                </div>
-                <div class="mini-stat">
-                  <span class="mini-stat-val">4 Chủ Đề</span>
-                  <span class="mini-stat-lbl">Học liệu Đa định dạng</span>
-                </div>
-                <div class="mini-stat">
-                  <span class="mini-stat-val">1-Chạm</span>
-                  <span class="mini-stat-lbl">Xem &amp; Tải miễn phí</span>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         PHẦN 2: CÂU CHUYỆN NGUỒN CẢM HỨNG & VIDEO "CÂU CHUYỆN NHỎ CỦA TÔI"
-         =================================================================== -->
-    <section class="section-block" id="storySection">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">✦ Hành Trình Truyền Cảm Hứng</span>
-            <h2 class="section-title">Từ Đam Mê Toán Học &amp; 20 Năm Bục Giảng Đến Ngọn Lửa AI</h2>
-            <p class="section-desc">
-              Hành trình không ngừng tự làm mới mình của một người cô trên giảng đường Kế toán – Tài chính: lấy công nghệ làm đôi cánh và lấy trái tim yêu thương làm gốc rễ.
-            </p>
-          </div>
-          <button
-            type="button"
-            class="btn-tts-mini"
-            onclick="speakSummary('story', 'Câu chuyện nhỏ của cô giáo Mai Hường: Hơn hai mươi năm đứng trên bục giảng ngành kinh tế với vai trò Giảng viên, Phó Trưởng khoa Kế toán Tài chính, xuất phát từ niềm yêu thích Toán học và tư duy công nghệ, cô luôn trăn trở làm sao để mỗi giờ học trở nên sinh động, gần gũi nhất với người học. Khi chạm ngõ Trí tuệ nhân tạo AI, một cánh cửa sáng tạo kỳ diệu đã mở ra: từ thiết kế bài giảng tương tác thông minh đến sáng tác những bản nhạc và thước phim chữa lành, lan tỏa năng lượng tích cực đến học sinh, sinh viên và cộng đồng.', this)"
-          >
-            🔊 Nghe đọc tóm tắt câu chuyện
-          </button>
-        </div>
-
-        <div class="story-bento">
-          <!-- Dòng chảy 3 chặng hành trình -->
-          <div class="journey-steps">
-            <article class="journey-item">
-              <span class="journey-badge">Chặng 1 • Nền Tảng Học Thuật</span>
-              <h3>Hơn 20 Năm Bục Giảng Kinh Tế &amp; Kế Toán – Tài Chính</h3>
-              <p>
-                Khởi nguồn từ tình yêu Toán học và tư duy logic, gắn bó hơn hai thập kỷ đào tạo hàng ngàn sinh viên ngành Kinh tế – Kế toán – Tài chính với phương pháp sư phạm rõ ràng, thực tiễn và tận tâm.
-              </p>
-            </article>
-
-            <article class="journey-item">
-              <span class="journey-badge">Chặng 2 • Bùng Cháy Cùng Trí Tuệ Nhân Tạo</span>
-              <h3>Chạm Ngõ AI — Biến Công Nghệ Thành Trợ Lý Sáng Tạo</h3>
-              <p>
-                Chủ động học hỏi và làm chủ hệ sinh thái AI hiện đại để kiến tạo bài giảng HTML tương tác trực quan, tối ưu hóa chuyên môn tài chính, đồng thời sáng tác âm nhạc và sản xuất video truyền cảm hứng.
-              </p>
-            </article>
-
-            <article class="journey-item">
-              <span class="journey-badge">Chặng 3 • Gieo Hạt Tri Thức Mở</span>
-              <h3>Lan Tỏa Tinh Thần Học Tập Suốt Đời &amp; Sống Tích Cực</h3>
-              <p>
-                Mở rộng cánh cửa lớp học lên không gian số để bất kỳ học sinh, sinh viên hay đồng nghiệp nào cũng có thể xem trực tiếp, nghe tóm tắt giọng Việt và tải học liệu miễn phí chỉ với một cú nhấp chuột.
-              </p>
-            </article>
           </div>
 
-          <!-- Video tự sự nhúng nổi bật: CÂU CHUYỆN NHỎ CỦA TÔI -->
-          <div class="featured-video-card">
-            <div class="featured-video-top">
-              <span class="video-live-badge">🎬 VIDEO TỰ SỰ NỔI BẬT • CHÍNH CHỦ MAI HƯỜNG</span>
-              <a
-                href="https://youtu.be/M3qFi4DNkrI?si=4g0dV-9LTzh-Gyuw"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="font-size:0.82rem;font-weight:800;color:var(--accent-cyan);"
-              >
-                Mở trên YouTube ↗
+          <!-- Khung Video Tự Sự Nổi Bật: CÂU CHUYỆN NHỎ CỦA TÔI -->
+          <div class="story-video-strip">
+            <div class="quote-glass">
+              <span class="eyebrow">🎬 Câu Chuyện Truyền Cảm Hứng</span>
+              <h2 style="margin:0.2rem 0 0.55rem;font-size:1.3rem;font-weight:900;">“Câu Chuyện Nhỏ Của Tôi”</h2>
+              <p style="margin:0 0 0.9rem;color:var(--txt-sub);font-size:0.94rem;">
+                Lời tự sự chân thành về hành trình hơn 20 năm đứng lớp, vượt qua sự bỡ ngỡ ban đầu để làm chủ công nghệ AI, thắp sáng ngọn lửa học tập không ngừng ở mọi lứa tuổi và chuyển hóa mỗi ngày thêm ý nghĩa.
+              </p>
+              <a href="https://youtu.be/M3qFi4DNkrI?si=4g0dV-9LTzh-Gyuw" target="_blank" rel="noopener noreferrer" class="s-btn cyan-outline" style="display:inline-flex;flex:0 0 auto;">
+                ↗ Mở xem trên YouTube
               </a>
             </div>
 
-            <div class="video-aspect-box">
+            <div class="video-frame-16x9">
               <iframe
                 src="https://www.youtube.com/embed/M3qFi4DNkrI?rel=0"
-                title="CÂU CHUYỆN NHỎ CỦA TÔI — Cô giáo Mai Hường"
+                title="CÂU CHUYỆN NHỎ CỦA TÔI — Mai Hường"
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen
               ></iframe>
             </div>
-
-            <div class="featured-video-caption">
-              <div>
-                <h3>CÂU CHUYỆN NHỎ CỦA TÔI — Mai Hường</h3>
-                <p>Hành trình từ giảng đường Kế toán – Tài chính đến niềm đam mê bất tận cùng Trí tuệ nhân tạo (AI).</p>
-              </div>
-              <a
-                href="https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline-tech"
-                style="padding:0.52rem 0.95rem;font-size:0.82rem;"
-              >
-                ▶️ Đăng Ký Kênh
-              </a>
-            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===================================================================
-         PHẦN 3: KHO BÀI GIẢNG ĐA ĐỊNH DẠNG (data/lessons.json - 4 CHỦ ĐỀ)
-         =================================================================== -->
-    <section class="section-block" id="librarySection">
-      <div class="container">
-        <div class="section-header">
+      <!-- KHU VỰC 2: GÓC SÁNG TẠO — NHẠC & VIDEO AI (TÁCH RIÊNG HOÀN TOÀN) -->
+      <section class="sec-wrap" id="secCreativeHome">
+        <div class="sec-head">
           <div>
-            <span class="section-eyebrow">✦ Thư Viện Học Liệu Số Mở</span>
-            <h2 class="section-title">Kho Bài Giảng &amp; Tác Phẩm Đa Định Dạng</h2>
-            <p class="section-desc">
-              Tích hợp xem trực tiếp bài giảng HTML tương tác, nghe đọc tóm tắt tiếng Việt, xem video YouTube và tải trực tiếp tài liệu HTML, PDF, PowerPoint về máy.
-            </p>
+            <span class="eyebrow">🎵 Không Gian Nghệ Thuật &amp; Công Nghệ</span>
+            <h2 class="sec-title">Góc Sáng Tạo – Nhạc &amp; Video AI</h2>
+            <p class="sec-desc">Những giai điệu chữa lành và thước phim giàu cảm xúc được sáng tác, hòa âm và dựng hình bằng AI từ trái tim.</p>
           </div>
+          <button type="button" class="btn btn-ghost" onclick="navigateView('creative')">
+            Xem tất cả sáng tác →
+          </button>
         </div>
+        <div class="cards-3-grid" id="homeCreativeGrid"></div>
+      </section>
 
-        <!-- Bảng Điều Khiển Tìm Kiếm Tức Thì & Lọc Đa Chiều -->
-        <div class="filter-console" aria-label="Bộ lọc và tìm kiếm bài giảng">
-          <div class="search-bar-row">
-            <div class="search-input-wrap">
-              <span class="search-icon" aria-hidden="true">🔍</span>
-              <input
-                type="search"
-                id="lessonSearchInput"
-                class="search-input"
-                placeholder="Tìm nhanh theo tên bài, chủ đề hoặc từ khóa (có dấu hoặc không dấu: ke toan, AI, Da Lat, tinh thuc...)"
-                autocomplete="off"
-              />
-              <button type="button" id="searchClearBtn" class="search-clear-btn" title="Xóa từ khóa">✕</button>
-            </div>
-
-            <div class="voice-speed-wrap">
-              <span>🎙️ Tốc độ đọc:</span>
-              <select id="voiceSpeedSelect" class="voice-speed-select" aria-label="Chọn tốc độ giọng đọc tiếng Việt">
-                <option value="0.9">0.9x Chậm rãi</option>
-                <option value="1" selected>1.0x Tự nhiên</option>
-                <option value="1.15">1.15x Nhanh gọn</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Lọc theo 4 Chủ đề chính -->
-          <div class="filter-group-row" id="topicFilterBar" role="tablist" aria-label="Lọc theo 4 chủ đề chính">
-            <span class="filter-label">Chủ đề:</span>
-            <button type="button" class="filter-chip active" data-topic="ALL">✨ Tất cả</button>
-            <button type="button" class="filter-chip" data-topic="Kế toán – Tài chính">📊 Kế toán – Tài chính</button>
-            <button type="button" class="filter-chip" data-topic="Học & Ứng dụng AI">🤖 Học &amp; Ứng dụng AI</button>
-            <button type="button" class="filter-chip" data-topic="Kỹ năng sống & Hoạt động trải nghiệm">🌱 Kỹ năng sống &amp; Hoạt động trải nghiệm</button>
-            <button type="button" class="filter-chip" data-topic="Nhạc & Video truyền cảm hứng">🎵 Nhạc &amp; Video truyền cảm hứng</button>
-          </div>
-
-          <!-- Lọc theo Loại tài liệu -->
-          <div class="filter-group-row" id="formatFilterBar" role="tablist" aria-label="Lọc theo loại tài liệu">
-            <span class="filter-label">Định dạng:</span>
-            <button type="button" class="filter-chip active" data-format="ALL">📁 Mọi loại tài liệu</button>
-            <button type="button" class="filter-chip" data-format="html">🌐 HTML tương tác</button>
-            <button type="button" class="filter-chip" data-format="pdf">📄 Tài liệu PDF</button>
-            <button type="button" class="filter-chip" data-format="pptx">📊 PowerPoint (.pptx)</button>
-            <button type="button" class="filter-chip" data-format="video">🎬 Video / YouTube</button>
-          </div>
-
-          <div class="filter-status-bar">
-            <span id="filterResultCounter">Đang nạp dữ liệu kho bài giảng...</span>
-            <button type="button" class="reset-filter-btn" id="resetFilterBtn">↺ Đặt lại bộ lọc</button>
-          </div>
-        </div>
-
-        <!-- Lưới hiển thị các thẻ bài giảng -->
-        <div class="lessons-grid" id="lessonsGrid" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         PHẦN 4: HÌNH ẢNH HOẠT ĐỘNG & CHUYÊN ĐỀ ĐÀO TẠO (TỰ QUÉT TỪ ANH/)
-         =================================================================== -->
-    <section class="section-block" id="gallerySection">
-      <div class="container">
-        <div class="section-header">
+      <!-- KHU VỰC 3: KHO BÀI GIẢNG & TRI THỨC (CHỈ HIỆN THẺ NHÓM CHỦ ĐỀ GỌN ĐẸP) -->
+      <section class="sec-wrap" id="secKnowledgeHome">
+        <div class="sec-head">
           <div>
-            <span class="section-eyebrow">✦ Dấu Ấn Giảng Đường &amp; Cộng Đồng</span>
-            <h2 class="section-title">Khoảnh Khắc Đào Tạo, Sáng Tạo AI &amp; Trải Nghiệm</h2>
-            <p class="section-desc">
-              Những buổi chia sẻ trực tuyến về ứng dụng AI, hội thảo học thuật và hành trình kết nối cộng đồng sống khỏe – sống tích cực.
-            </p>
+            <span class="eyebrow">📚 Thư Viện Mở Chia Theo Chuyên Mục</span>
+            <h2 class="sec-title">Kho Bài Giảng &amp; Tri Thức</h2>
+            <p class="sec-desc">Chọn nhóm chủ đề bên dưới để khám phá trọn bộ trang tương tác HTML, slide trình chiếu, video và bản trình bày đúc kết.</p>
           </div>
+          <button type="button" class="btn btn-ghost" onclick="navigateView('knowledge')">
+            Mở toàn bộ kho tri thức →
+          </button>
         </div>
+        <div class="cards-3-grid" id="homeGroupsGrid"></div>
+      </section>
 
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         PHẦN 5: GÓC KẾT NỐI MẠNG XÃ HỘI & CHIA SẺ HỌC LIỆU
-         =================================================================== -->
-    <section class="section-block" id="connectSection">
-      <div class="container">
-        <div class="connect-card">
+      <!-- KHU VỰC 4: HÀNH TRÌNH TRẢI NGHIỆM & HỌC AI (GỌN 3 KHOẢNH KHẮC MỚI NHẤT) -->
+      <section class="sec-wrap" id="secJourneyHome">
+        <div class="sec-head">
           <div>
-            <span class="section-eyebrow">✦ Kết Nối Cùng Cô Mai Hường</span>
-            <h2 class="section-title">Đồng Hành Lan Tỏa Tri Thức Mở &amp; Năng Lượng Tích Cực</h2>
-            <p class="section-desc" style="margin-bottom:1.2rem;">
-              Theo dõi trang Facebook cá nhân và đăng ký kênh YouTube chính thức của cô Mai Hường để cập nhật những bài giảng Kế toán – Tài chính, hướng dẫn thực hành AI dễ hiểu và các ca khúc truyền cảm hứng mới nhất hàng tuần.
-            </p>
-            <div style="display:flex;gap:0.7rem;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary-tech" onclick="copyPageLink()">
-                🔗 Sao Chép Link Kho Bài Giảng
-              </button>
-              <button type="button" class="btn btn-outline-tech" onclick="downloadTeacherVCard()">
-                📇 Lưu Danh Thiếp Cô Mai Hường (.vcf)
-              </button>
-            </div>
+            <span class="eyebrow">🌏 Nhật Ký Ảnh &amp; Dấu Ấn Cộng Đồng</span>
+            <h2 class="sec-title">Hành Trình Trải Nghiệm &amp; Học AI</h2>
+            <p class="sec-desc">Những điểm dừng chân giàu cảm xúc trên chặng đường học tập AI và hành trình Xuyên Việt rèn luyện Thân – Tâm – Trí.</p>
           </div>
-
-          <div class="social-cards-stack">
-            <a
-              href="https://www.facebook.com/huong.tn.34518"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-big-link"
-            >
-              <div class="social-icon-box fb">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
-              </div>
-              <div class="social-link-meta">
-                <strong>Facebook Cá Nhân — Mai Hường</strong>
-                <span>facebook.com/huong.tn.34518</span>
-              </div>
-            </a>
-
-            <a
-              href="https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-big-link"
-            >
-              <div class="social-icon-box yt">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
-              </div>
-              <div class="social-link-meta">
-                <strong>Kênh YouTube Chính Thức — Mai Hường - TN</strong>
-                <span>youtube.com/@MaiHường-TN</span>
-              </div>
-            </a>
-          </div>
+          <button type="button" class="btn btn-gold" onclick="navigateView('journey')">
+            Khám phá toàn bộ hành trình →
+          </button>
         </div>
-      </div>
-    </section>
+        <div class="cards-3-grid" id="homeJourneyGrid"></div>
+      </section>
+    </div>
   </main>
 
   <!-- =====================================================================
-       CHÂN TRANG (FOOTER)
+       TRANG CHUYÊN SÂU A: GÓC SÁNG TẠO — NHẠC & VIDEO AI (#viewCreative)
+       ===================================================================== -->
+  <section id="viewCreative" class="view-screen">
+    <div class="container">
+      <div class="back-home-bar">
+        <button type="button" class="btn btn-ghost" onclick="navigateView('home')">← Quay về Trang chủ</button>
+        <a href="https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          ▶️ Đăng ký Kênh YouTube Mai Hường
+        </a>
+      </div>
+
+      <div class="sec-head" style="margin-top:0.8rem;">
+        <div>
+          <span class="eyebrow">🎵 Tuyển Tập Sáng Tác</span>
+          <h1 class="sec-title">Góc Sáng Tạo – Nhạc &amp; Video AI</h1>
+          <p class="sec-desc">Nơi lưu giữ trọn vẹn các ca khúc cổ phong chữa lành, ballad trữ tình và video triết lý tỉnh thức do Mai Hường sáng tác và thực hiện cùng AI.</p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <input type="search" id="creativeSearchInput" class="search-box" placeholder="Tìm nhanh tác phẩm âm nhạc, video theo tên hoặc cảm xúc (có dấu / không dấu)..." />
+      </div>
+
+      <div class="cards-3-grid" id="fullCreativeGrid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TRANG CHUYÊN SÂU B: KHO BÀI GIẢNG & TRI THỨC (#viewKnowledge)
+       ===================================================================== -->
+  <section id="viewKnowledge" class="view-screen">
+    <div class="container">
+      <div class="back-home-bar">
+        <button type="button" class="btn btn-ghost" onclick="navigateView('home')">← Quay về Trang chủ</button>
+        <span id="knowledgeCountLabel" style="font-weight:800;font-size:0.88rem;color:var(--cyan);"></span>
+      </div>
+
+      <div class="sec-head" style="margin-top:0.8rem;">
+        <div>
+          <span class="eyebrow" id="activeGroupEyebrow">📚 Kho Bài Giảng &amp; Tri Thức</span>
+          <h1 class="sec-title" id="activeGroupHeading">Tất Cả Chuyên Đề &amp; Tài Liệu</h1>
+          <p class="sec-desc" id="activeGroupDesc">Xem trực tiếp trang tương tác HTML, xem trước từng trang PowerPoint / PDF ngay trên trình duyệt và tải tài liệu 1 chạm.</p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <input type="search" id="knowledgeSearchInput" class="search-box" placeholder="Tìm kiếm nhanh bài chia sẻ, chuyên đề theo tên hoặc từ khóa..." />
+        <div class="chip-bar" id="knowledgeGroupChips"></div>
+        <div class="chip-bar" id="knowledgeFormatChips">
+          <button type="button" class="chip active" data-fmt="ALL">📁 Mọi định dạng</button>
+          <button type="button" class="chip" data-fmt="html">🌐 HTML tương tác</button>
+          <button type="button" class="chip" data-fmt="pptx">📊 PowerPoint</button>
+          <button type="button" class="chip" data-fmt="video">🎬 Video</button>
+          <button type="button" class="chip" data-fmt="pdf">📄 PDF / Bản trình bày</button>
+        </div>
+      </div>
+
+      <div class="cards-3-grid" id="knowledgeItemsGrid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TRANG CHUYÊN SÂU C: HÀNH TRÌNH TRẢI NGHIỆM & HỌC AI (#viewJourney)
+       ===================================================================== -->
+  <section id="viewJourney" class="view-screen">
+    <div class="container">
+      <div class="back-home-bar">
+        <button type="button" class="btn btn-ghost" onclick="navigateView('home')">← Quay về Trang chủ</button>
+        <button type="button" class="btn btn-ghost" id="journeySortToggleBtn" onclick="toggleJourneySortOrder()" style="font-size:0.83rem;padding:0.55rem 0.95rem;">
+          📅 Xếp theo ngày diễn ra: Mới nhất trước
+        </button>
+      </div>
+
+      <div class="sec-head" style="margin-top:0.8rem;">
+        <div>
+          <span class="eyebrow">🌏 Tạp Chí Nhật Ký Hành Trình</span>
+          <h1 class="sec-title">Hành Trình Trải Nghiệm &amp; Học AI</h1>
+          <p class="sec-desc">Từng điểm dừng là một câu chuyện thật được sắp xếp theo ngày diễn ra, kèm chùm ảnh kỷ niệm và dòng chú thích riêng dưới mỗi bức ảnh.</p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="chip-bar" id="journeyGroupChips">
+          <button type="button" class="chip active" data-jgrp="ALL">✨ Tất cả chặng đường</button>
+          <button type="button" class="chip" data-jgrp="Học tập & Đào tạo AI (Thầy Trần Khánh Tư)">🤖 Học tập &amp; Đào tạo AI (Thầy Trần Khánh Tư)</button>
+          <button type="button" class="chip" data-jgrp="Hành trình Xuyên Việt – Đời Mới XAI (Thầy Tuấn Tử Tế Từ Tâm)">🌏 Hành trình Xuyên Việt – Đời Mới XAI (Thầy Tuấn Tử Tế Từ Tâm)</button>
+        </div>
+      </div>
+
+      <div class="magazine-stack" id="journeyMagazineList"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHÂN TRANG KẾT NỐI
        ===================================================================== -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>© 2026 Cô giáo Mai Hường — Kho Bài Giảng Mở &amp; Thương Hiệu Cá Nhân</strong>
-        <p>Giảng viên, Phó Trưởng khoa Kế toán – Tài chính • Tri thức mở cho học sinh, sinh viên, thầy cô và cộng đồng.</p>
+    <div class="container footer-flex">
+      <div>
+        <strong>© 2026 Cô giáo Mai Hường — Sáng Tạo AI • Tri Thức Mở • Thân – Tâm – Trí</strong>
+        <div style="font-size:0.84rem;color:var(--txt-muted);margin-top:0.2rem;">
+          Nhà giáo hơn 20 năm gắn bó bục giảng • Lan tỏa tri thức mở và năng lượng sống tích cực.
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="#heroSection">Trang chủ</a>
-        <a href="#storySection">Câu chuyện</a>
-        <a href="#librarySection">Kho bài giảng</a>
-        <a href="https://www.facebook.com/huong.tn.34518" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="#top">Lên đầu trang ↑</a>
+      <div style="display:flex;gap:0.85rem;flex-wrap:wrap;font-size:0.86rem;font-weight:800;">
+        <a href="#trang-chu" onclick="navigateView('home');return false;">Trang chủ</a>
+        <a href="#goc-sang-tao" onclick="navigateView('creative');return false;">Góc Sáng Tạo</a>
+        <a href="#kho-tri-thuc" onclick="navigateView('knowledge');return false;">Kho Tri Thức</a>
+        <a href="#hanh-trinh" onclick="navigateView('journey');return false;">Hành Trình</a>
+        <a href="https://www.facebook.com/huong.tn.34518" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">Facebook ↗</a>
+        <a href="https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">YouTube ↗</a>
       </div>
     </div>
   </footer>
 
-  <!-- Thanh hiển thị Karaoke Giọng đọc tiếng Việt -->
-  <div class="tts-bar" id="ttsBar" role="status" aria-live="polite">
-    <div class="tts-wave" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
+  <!-- Thanh hiển thị đọc giọng nói tiếng Việt -->
+  <div class="tts-floating" id="ttsBar" role="status" aria-live="polite">
+    <div style="min-width:0;flex:1;">
+      <div style="font-size:0.76rem;font-weight:800;color:var(--gold);">🔊 ĐANG ĐỌC GIỌNG TIẾNG VIỆT</div>
+      <div id="ttsBarText" style="font-size:0.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
     </div>
-    <div class="tts-content">
-      <div class="tts-title" id="ttsTitle">Đang đọc tóm tắt tiếng Việt</div>
-      <div class="tts-text" id="ttsText"></div>
-    </div>
-    <button type="button" class="tts-stop-btn" onclick="stopSpeech()">⏹ Dừng đọc</button>
+    <button type="button" class="s-btn red" style="flex:0 0 auto;" onclick="stopVoice()">⏹ Dừng đọc</button>
   </div>
 
-  <!-- Cửa sổ Modal Đa Năng (Xem HTML tương tác / Xem Video YouTube / Chi tiết bài giảng / Phóng to ảnh) -->
-  <div class="modal-backdrop" id="viewerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-window" id="modalWindow">
-      <div class="modal-header">
-        <h3 id="modalTitle">Chi tiết bài giảng</h3>
-        <div class="modal-header-actions" id="modalHeaderActions"></div>
+  <!-- Cửa sổ Modal Đa Năng (Xem HTML / Xem trước PowerPoint & PDF Google Drive / Xem Video / Lightbox Ảnh Hành Trình) -->
+  <div class="modal-overlay" id="appModal" role="dialog" aria-modal="true">
+    <div class="modal-box" id="appModalBox">
+      <div class="modal-top">
+        <h3 id="appModalTitle">Xem trực tiếp</h3>
+        <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;" id="appModalActions"></div>
       </div>
-      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-content" id="appModalBody"></div>
     </div>
   </div>
 
-  <!-- Nút cuộn nhanh lên đầu trang -->
-  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Cuộn lên đầu trang" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <div class="toast-pop" id="toastPop"></div>
 
-  <!-- Toast thông báo -->
-  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
-
-  <!-- Bộ nhớ đệm dữ liệu dự phòng khi mở trực tiếp file:// trên máy tính -->
-  <script src="data/gallery_cache.js"></script>
+  <!-- Dữ liệu dự phòng khi mở trực tiếp file:// trên máy tính -->
+  <script src="data/media_meta_cache.js"></script>
+  <script src="data/creations_cache.js"></script>
   <script src="data/lessons_cache.js"></script>
+  <script src="data/journey_cache.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

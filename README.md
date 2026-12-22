@@ -1,15 +1,15 @@
-# 📚 Mai Hường — Kho Bài Giảng Mở & Thương Hiệu Cá Nhân
+# 🌟 Mai Hường — Trang Thương Hiệu Cá Nhân, Sáng Tạo AI & Kho Tri Thức Mở
 
-🌐 **Truy cập trực tuyến Kho Bài Giảng Công Khai**: https://maihuongtmdl2-debug.github.io/mai-huong-kho-bai-giang/
+🌐 **Đường link truy cập chính thức**: https://maihuongtmdl2-debug.github.io/mai-huong-kho-bai-giang/
 
-Chào mừng quý thầy cô, các em học sinh, sinh viên và cộng đồng học tập đến với **Kho Bài Giảng Trực Tuyến & Thương Hiệu Cá Nhân "Mai Hường"**.
+Chào mừng quý thầy cô, các em học sinh và cộng đồng học tập đến với ngôi nhà số của **Cô giáo Mai Hường** — Nhà giáo với hơn 20 năm gắn bó bục giảng, người say mê học tập và lan tỏa ứng dụng Trí tuệ nhân tạo (AI), phát triển Thân – Tâm – Trí và truyền cảm hứng sống tích cực.
 
-- **Chủ nhân**: ThS. Giảng viên **Mai Hường** — Phó Trưởng khoa Kế toán – Tài chính (hơn 20 năm gắn bó bục giảng ngành kinh tế, tiên phong ứng dụng Trí tuệ nhân tạo AI và lan tỏa tri thức mở).
-- **4 Chủ đề học liệu chính**:
-  1. 📊 **Kế toán – Tài chính**
-  2. 🤖 **Học & Ứng dụng AI**
-  3. 🌱 **Kỹ năng sống & Hoạt động trải nghiệm**
-  4. 🎵 **Nhạc & Video truyền cảm hứng**
-- **Kết nối chính thức**:
-  - Facebook: https://www.facebook.com/huong.tn.34518
-  - YouTube: https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN
+## Cấu trúc 4 Khu vực Chính
+1. **Tổng Quan Về Mai Hường**: Chân dung, câu chuyện truyền cảm hứng và video tự sự *"Câu Chuyện Nhỏ Của Tôi"*.
+2. **Góc Sáng Tạo – Nhạc & Video AI**: Các tác phẩm âm nhạc và video sáng tạo bằng AI.
+3. **Kho Bài Giảng & Tri Thức**: Hệ thống học liệu mở chia theo từng nhóm chủ đề (*Hoạt Động Trải Nghiệm*, *Phát Triển Bản Thân & Thân – Tâm – Trí*, *Học & Ứng Dụng AI*).
+4. **Hành Trình Trải Nghiệm & Học AI**: Nhật ký ảnh và những chặng đường học tập, trải nghiệm thực tế đáng nhớ.
+
+## Kết nối chính thức
+- **Facebook**: https://www.facebook.com/huong.tn.34518
+- **Kênh YouTube**: https://www.youtube.com/@MaiH%C6%B0%E1%BB%9Dng-TN
