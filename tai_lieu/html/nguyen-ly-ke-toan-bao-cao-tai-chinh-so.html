@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyên Lý Kế Toán &amp; Đọc Hiểu Báo Cáo Tài Chính Thời Đại Số — Bài Giảng Tương Tác Mai Hường</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-scale: 1;
+      --accent: #22d3ee;
+    }
+    html[data-theme="dark"] {
+      --bg: #070d1f;
+      --card: rgba(15, 26, 54, 0.92);
+      --soft: rgba(255, 255, 255, 0.06);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(148, 163, 184, 0.24);
+    }
+    html[data-theme="light"] {
+      --bg: #f3f7fc;
+      --card: #ffffff;
+      --soft: rgba(2, 132, 199, 0.08);
+      --text: #0f172a;
+      --muted: #334155;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html { font-size: calc(16px * var(--font-scale)); }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.14), transparent 40%), var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hud {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-btn.primary {
+      background: linear-gradient(135deg, #06b6d4, #059669);
+      color: #fff;
+      border-color: transparent;
+    }
+    .pill-btn.gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1120;
+      border-color: transparent;
+    }
+    .wrap {
+      width: min(980px, 94vw);
+      margin: 1.4rem auto 2.2rem;
+      flex: 1;
+    }
+    .header-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.22);
+    }
+    .topic-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: clamp(1.35rem, 2.6vw, 1.95rem); line-height: 1.28; }
+    .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      color: #fff;
+      border-color: transparent;
+    }
+    .stage-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(1.25rem, 2.8vw, 2rem);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.26);
+    }
+    .slide-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+    .stage-card h2 { margin: 0 0 0.65rem; font-size: clamp(1.22rem, 2.2vw, 1.6rem); }
+    .lead { margin: 0 0 1rem; color: var(--muted); font-weight: 600; }
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.2rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+    .bullet-list li {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 0.78rem 1rem;
+      font-weight: 600;
+    }
+    .takeaway {
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      font-weight: 800;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 0.6rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-opt.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.22); }
+    .quiz-opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); }
+    .nav-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.1rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="hud">
+    <div class="hud-left">
+      <button type="button" class="pill-btn gold" onclick="downloadOfflineSelf()">⬇️ Tải HTML Offline</button>
+      <button type="button" class="pill-btn primary" id="speakBtn" onclick="toggleVoiceSlide()">🔊 Nghe đọc trang này</button>
+    </div>
+    <div class="hud-right">
+      <button type="button" class="pill-btn" onclick="adjScale(-0.08)">A-</button>
+      <button type="button" class="pill-btn" onclick="resetScale()">Chuẩn</button>
+      <button type="button" class="pill-btn" onclick="adjScale(0.08)">A+</button>
+      <button type="button" class="pill-btn" onclick="adjScale(0.16)">A++</button>
+      <button type="button" class="pill-btn" onclick="toggleMode()" id="modeBtn">☀️ Sáng/Tối</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="header-box">
+      <span class="topic-tag">📚 Kế toán – Tài chính • Giảng viên: ThS. Mai Hường</span>
+      <h1>Nguyên Lý Kế Toán &amp; Đọc Hiểu Báo Cáo Tài Chính Thời Đại Số</h1>
+      <p class="sub">Tư duy cốt lõi từ Phương trình Cân đối Kế toán đến phân tích sức khỏe tài chính doanh nghiệp</p>
+    </section>
+
+    <nav class="tabs" id="slideTabs"></nav>
+    <article class="stage-card" id="stageCard"></article>
+
+    <div class="nav-bottom">
+      <button type="button" class="pill-btn" onclick="stepSlide(-1)">← Trang trước</button>
+      <span id="pageIndicator" style="font-weight:800;font-size:0.88rem;color:var(--muted);"></span>
+      <button type="button" class="pill-btn primary" onclick="stepSlide(1)">Trang tiếp theo →</button>
+    </div>
+  </main>
+
+  <script id="courseData" type="application/json">{"slug": "nguyen-ly-ke-toan-bao-cao-tai-chinh-so", "id": "ke-toan-bao-cao-tai-chinh-so", "topic": "Kế toán – Tài chính", "updated_at": "2026-12-22", "accent_hex": "#22d3ee", "accent_rgb": [34, 211, 238], "bg_rgb": [10, 22, 46], "title": "Nguyên Lý Kế Toán & Đọc Hiểu Báo Cáo Tài Chính Thời Đại Số", "subtitle": "Tư duy cốt lõi từ Phương trình Cân đối Kế toán đến phân tích sức khỏe tài chính doanh nghiệp", "description": "Bài giảng tương tác trực quan giúp sinh viên và người làm kinh tế nắm vững bản chất Tài sản – Nguồn vốn, đọc nhanh 4 báo cáo tài chính cốt lõi và ứng dụng công nghệ số kiểm soát dòng tiền chuẩn xác.", "summary_tts": "Bài giảng Nguyên lý Kế toán và Đọc hiểu Báo cáo Tài chính Thời đại Số của giảng viên Mai Hường. Bài học giúp bạn nắm chắc phương trình vàng Tài sản bằng Nợ phải trả cộng Vốn chủ sở hữu, cách đọc nhanh Bảng cân đối kế toán, Báo cáo kết quả kinh doanh, Lưu chuyển tiền tệ và ứng dụng công cụ số để phát hiện rủi ro tài chính sớm.", "keywords": ["ke toan", "tai chinh", "bao cao tai chinh", "bang can doi", "dong tien", "nguyen ly ke toan"], "slides": [{"badge": "Chuyên đề 1 • Tư Duy Gốc Rễ", "heading": "Bản Chất Của Kế Toán: Ngôn Ngữ Của Kinh Doanh Hiện Đại", "lead": "Hơn 20 năm trên giảng đường kinh tế, điều quan trọng nhất tôi luôn nhắn nhủ sinh viên là: Đừng học thuộc lòng định khoản máy móc — hãy nhìn thấy dòng chảy kinh tế phía sau từng con số.", "bullets": ["Phương trình Cân đối Vàng: TÀI SẢN = NỢ PHẢI TRẢ + VỐN CHỦ SỞ HỮU (luôn cân bằng tuyệt đối sau mọi nghiệp vụ).", "Tài sản cho biết nguồn lực doanh nghiệp đang nắm giữ ở đâu (Tiền, Hàng tồn kho, Máy móc, Khoản phải thu).", "Nguồn vốn trả lời câu hỏi nguồn lực ấy được tài trợ từ ai (Vay nợ bên ngoài hay Vốn tự có của chủ sở hữu).", "Kế toán số hiện đại chuyển trọng tâm từ nhập liệu thủ công sang kiểm soát dữ liệu và tham mưu chiến lược."], "takeaway": "Hiểu đúng bản chất Tài sản và Nguồn vốn là chìa khóa mở mọi báo cáo tài chính phức tạp nhất."}, {"badge": "Chuyên đề 2 • Hệ Thống 4 Báo Cáo", "heading": "Bức Tranh Toàn Cảnh Qua 4 Báo Cáo Tài Chính Cốt Lõi", "lead": "Một doanh nghiệp khỏe mạnh cần được soi chiếu đồng thời dưới 4 góc nhìn bổ trợ chặt chẽ cho nhau:", "bullets": ["1. Bảng Cân Đối Kế Toán ( chụp ảnh X-quang sức khỏe tài sản & cấu trúc nợ tại một thời điểm ).", "2. Báo Cáo Kết Quả Hoạt Động Kinh Doanh ( thước phim ghi lại Doanh thu, Chi phí và Lợi nhuận trong kỳ ).", "3. Báo Cáo Lưu Chuyển Tiền Tệ ( mạch máu sống còn: dòng tiền thực thu – thực chi từ Kinh doanh, Đầu tư, Tài chính ).", "4. Bản Thuyết Minh Báo Cáo Tài Chính ( giải mã chính sách kế toán, khấu hao và các cam kết tiềm tàng )."], "takeaway": "Doanh nghiệp có thể báo lãi trên giấy nhưng vẫn gặp nguy hiểm nếu dòng tiền kinh doanh âm kéo dài!"}, {"badge": "Chuyên đề 3 • Chỉ Số Sức Khỏe", "heading": "5 Nhóm Chỉ Số Vàng Đánh Giá Nhanh Sức Khỏe Tài Chính", "lead": "Chỉ mất 10 phút kiểm tra 5 chỉ số cốt lõi sau để nhận diện chất lượng vận hành của một đơn vị:", "bullets": ["Khả năng thanh toán hiện hành = Tài sản ngắn hạn / Nợ ngắn hạn (An toàn khi lớn hơn 1.2 – 1.5 lần).", "Hệ số Nợ trên Vốn chủ sở hữu (D/E): Đo lường mức độ đòn bẩy và áp lực lãi vay tài chính.", "Vòng quay Hàng tồn kho & Kỳ thu tiền bình quân: Phản ánh tốc độ chuyển hóa hàng hóa thành tiền mặt.", "Tỷ suất sinh lời ROE & ROA: Đo lường hiệu quả sinh lời thực chất trên mỗi đồng vốn đầu tư."], "takeaway": "Con số chỉ biết nói khi bạn đặt nó trong sự so sánh qua nhiều kỳ và so với trung bình ngành."}, {"badge": "Chuyên đề 4 • Chuyển Đổi Số & AI", "heading": "Ứng Dụng Công Nghệ Số & AI Trong Công Tác Kế Toán – Tài Chính", "lead": "Kế toán viên kỷ nguyên AI không bị thay thế bởi AI, mà người biết dùng AI sẽ bứt phá hiệu suất gấp nhiều lần:", "bullets": ["Tự động đối chiếu hóa đơn điện tử, sổ phụ ngân hàng và phát hiện chênh lệch bất thường chỉ trong vài giây.", "Sử dụng trợ lý AI để tóm tắt biến động chi phí theo tháng/quý và dự báo dòng tiền ngắn hạn.", "Nguyên tắc bảo mật sống còn: Luôn ẩn danh thông tin nhạy cảm trước khi đưa dữ liệu lên môi trường AI đám mây.", "Rèn luyện đạo đức nghề nghiệp, tính trung thực, cẩn trọng — phẩm chất không thuật toán nào thay thế được."], "takeaway": "Công nghệ giúp ta nhàn thân khỏi việc lặp lại để dành trí tuệ cho phân tích và quản trị giá trị cao."}], "quiz": {"question": "Khi doanh nghiệp dùng 200 triệu đồng tiền gửi ngân hàng để mua một thiết bị sản xuất mới (chưa tính thuế), tổng Tài sản trên Bảng cân đối kế toán thay đổi như thế nào?", "options": ["A. Tổng Tài sản tăng thêm 200 triệu đồng", "B. Tổng Tài sản giảm đi 200 triệu đồng", "C. Tổng Tài sản KHÔNG ĐỔI (chỉ chuyển dịch cơ cấu từ Tiền sang Tài sản cố định)", "D. Nợ phải trả tăng thêm 200 triệu đồng"], "correct": 2, "explain": "Chính xác! Tiền gửi ngân hàng giảm 200 triệu và Tài sản cố định tăng 200 triệu — đây là nghiệp vụ đối ứng nội bộ bên phần Tài sản nên tổng Tài sản không đổi."}}</script>
+  <script>
+    const COURSE = JSON.parse(document.getElementById('courseData').textContent);
+    const TOTAL = COURSE.slides.length + 1; // +1 trang câu hỏi tương tác
+    let idx = 0;
+    let scale = 1;
+    let speaking = false;
+
+    function adjScale(d) {
+      scale = Math.min(1.32, Math.max(0.88, Number((scale + d).toFixed(2))));
+      document.documentElement.style.setProperty('--font-scale', String(scale));
+    }
+    function resetScale() {
+      scale = 1;
+      document.documentElement.style.setProperty('--font-scale', '1');
+    }
+    function toggleMode() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    }
+
+    function stopSpeak() {
+      speaking = false;
+      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('speakBtn').textContent = '🔊 Nghe đọc trang này';
+    }
+
+    function toggleVoiceSlide() {
+      if (!('speechSynthesis' in window)) return;
+      if (speaking) { stopSpeak(); return; }
+      stopSpeak();
+      let txt = '';
+      if (idx < COURSE.slides.length) {
+        const s = COURSE.slides[idx];
+        txt = s.heading + '. ' + s.lead + ' ' + s.bullets.join(' ') + ' Ghi nhớ cốt lõi: ' + s.takeaway;
+      } else {
+        txt = 'Câu hỏi trắc nghiệm tương tác: ' + COURSE.quiz.question + ' ' + COURSE.quiz.options.join('. ');
+      }
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'vi-VN';
+      const vs = (window.speechSynthesis.getVoices() || []).filter(v => (v.lang || '').toLowerCase().startsWith('vi'));
+      if (vs.length) u.voice = vs[0];
+      speaking = true;
+      document.getElementById('speakBtn').textContent = '⏹ Dừng đọc';
+      u.onend = stopSpeak;
+      u.onerror = stopSpeak;
+      window.speechSynthesis.speak(u);
+    }
+
+    function render() {
+      stopSpeak();
+      const tabsEl = document.getElementById('slideTabs');
+      let tHtml = '';
+      for (let i = 0; i < COURSE.slides.length; i++) {
+        tHtml += `<button type="button" class="tab-btn ${i === idx ? 'active' : ''}" onclick="goSlide(${i})">Phần ${i + 1}</button>`;
+      }
+      tHtml += `<button type="button" class="tab-btn ${idx === COURSE.slides.length ? 'active' : ''}" onclick="goSlide(${COURSE.slides.length})">✅ Trắc nghiệm nhanh</button>`;
+      tabsEl.innerHTML = tHtml;
+
+      const stage = document.getElementById('stageCard');
+      if (idx < COURSE.slides.length) {
+        const s = COURSE.slides[idx];
+        stage.innerHTML = `
+          <span class="slide-badge">${s.badge}</span>
+          <h2>${s.heading}</h2>
+          <p class="lead">${s.lead}</p>
+          <ul class="bullet-list">${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          <div class="takeaway">💡 Tinh hoa ghi nhớ: ${s.takeaway}</div>
+        `;
+      } else {
+        const q = COURSE.quiz;
+        stage.innerHTML = `
+          <span class="slide-badge">🎯 Kiểm Tra Nhanh Kiến Thức Cốt Lõi</span>
+          <h2>${q.question}</h2>
+          <div id="quizBox">
+            ${q.options.map((op, oi) => `<button type="button" class="quiz-opt" onclick="answerQuiz(${oi}, this)">${op}</button>`).join('')}
+          </div>
+          <div id="quizExplain" style="display:none;margin-top:0.9rem;" class="takeaway"></div>
+        `;
+      }
+      document.getElementById('pageIndicator').textContent = `Trang ${idx + 1} / ${TOTAL} • Học liệu Mở Cô giáo Mai Hường`;
+    }
+
+    window.answerQuiz = function (choice, btn) {
+      const q = COURSE.quiz;
+      document.querySelectorAll('#quizBox .quiz-opt').forEach((b, i) => {
+        if (i === q.correct) b.classList.add('correct');
+        else if (i === choice) b.classList.add('wrong');
+      });
+      const ex = document.getElementById('quizExplain');
+      ex.style.display = 'block';
+      ex.textContent = (choice === q.correct ? '🎉 ' : '💡 Gợi ý: ') + q.explain;
+    };
+
+    window.goSlide = function (n) { idx = n; render(); };
+    window.stepSlide = function (d) { idx = (idx + d + TOTAL) % TOTAL; render(); };
+
+    window.downloadOfflineSelf = function () {
+      const htmlStr = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = COURSE.slug + '.html';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') stepSlide(1);
+      else if (e.key === 'ArrowLeft') stepSlide(-1);
+    });
+
+    render();
+  </script>
+</body>
+</html>

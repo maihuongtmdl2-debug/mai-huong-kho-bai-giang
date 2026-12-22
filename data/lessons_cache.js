@@ -1,0 +1,180 @@
+window.__MAI_HUONG_LESSONS__ = {
+  "site_owner": "Mai Hường",
+  "site_title": "Mai Hường — Kho Bài Giảng Mở & Thương Hiệu Cá Nhân",
+  "updated_at": "2026-12-22 19:55:18",
+  "topics": [
+    "Kế toán – Tài chính",
+    "Học & Ứng dụng AI",
+    "Kỹ năng sống & Hoạt động trải nghiệm",
+    "Nhạc & Video truyền cảm hứng"
+  ],
+  "lessons": [
+    {
+      "id": "cau-chuyen-nho-cua-toi-mai-huong",
+      "title": "CÂU CHUYỆN NHỎ CỦA TÔI — Hành Trình Từ Bục Giảng Kinh Tế Đến Ngọn Lửa AI",
+      "topic": "Học & Ứng dụng AI",
+      "updated_at": "2026-12-22",
+      "featured": true,
+      "description": "Video tự sự truyền cảm hứng của cô giáo Mai Hường — Giảng viên, Phó Trưởng khoa Kế toán – Tài chính với hơn 20 năm đứng lớp, kể về hành trình từ tình yêu Toán học, công nghệ đến bước ngoặt bùng cháy đam mê sáng tạo cùng Trí tuệ nhân tạo (AI).",
+      "summary_tts": "Tác phẩm Câu chuyện nhỏ của tôi — video tự sự chân thành của cô giáo Mai Hường, Phó Trưởng khoa Kế toán Tài chính. Hơn hai mươi năm gắn bó với bục giảng ngành kinh tế, khi chạm ngõ Trí tuệ nhân tạo AI, cô đã tìm thấy nguồn năng lượng tươi mới để sáng tạo bài giảng mở, âm nhạc và lan tỏa cảm hứng học tập suốt đời đến cộng đồng.",
+      "youtube_url": "https://youtu.be/M3qFi4DNkrI?si=4g0dV-9LTzh-Gyuw",
+      "video_id": "M3qFi4DNkrI",
+      "thumbnail": "https://i.ytimg.com/vi/M3qFi4DNkrI/hqdefault.jpg",
+      "html_url": "",
+      "pdf_url": "",
+      "pptx_url": "",
+      "keywords": [
+        "cau chuyen nho cua toi",
+        "mai huong",
+        "tu su",
+        "hoc AI",
+        "truyen cam hung"
+      ]
+    },
+    {
+      "id": "ke-toan-bao-cao-tai-chinh-so",
+      "title": "Nguyên Lý Kế Toán & Đọc Hiểu Báo Cáo Tài Chính Thời Đại Số",
+      "topic": "Kế toán – Tài chính",
+      "updated_at": "2026-12-22",
+      "featured": false,
+      "description": "Bài giảng tương tác trực quan giúp sinh viên và người làm kinh tế nắm vững bản chất Tài sản – Nguồn vốn, đọc nhanh 4 báo cáo tài chính cốt lõi và ứng dụng công nghệ số kiểm soát dòng tiền chuẩn xác.",
+      "summary_tts": "Bài giảng Nguyên lý Kế toán và Đọc hiểu Báo cáo Tài chính Thời đại Số của giảng viên Mai Hường. Bài học giúp bạn nắm chắc phương trình vàng Tài sản bằng Nợ phải trả cộng Vốn chủ sở hữu, cách đọc nhanh Bảng cân đối kế toán, Báo cáo kết quả kinh doanh, Lưu chuyển tiền tệ và ứng dụng công cụ số để phát hiện rủi ro tài chính sớm.",
+      "youtube_url": "",
+      "video_id": "",
+      "thumbnail": "",
+      "html_url": "tai_lieu/html/nguyen-ly-ke-toan-bao-cao-tai-chinh-so.html",
+      "html_filename": "nguyen-ly-ke-toan-bao-cao-tai-chinh-so.html",
+      "pdf_url": "tai_lieu/pdf/nguyen-ly-ke-toan-bao-cao-tai-chinh-so.pdf",
+      "pdf_filename": "nguyen-ly-ke-toan-bao-cao-tai-chinh-so.pdf",
+      "pptx_url": "tai_lieu/pptx/nguyen-ly-ke-toan-bao-cao-tai-chinh-so.pptx",
+      "pptx_filename": "nguyen-ly-ke-toan-bao-cao-tai-chinh-so.pptx",
+      "keywords": [
+        "ke toan",
+        "tai chinh",
+        "bao cao tai chinh",
+        "bang can doi",
+        "dong tien",
+        "nguyen ly ke toan"
+      ]
+    },
+    {
+      "id": "lam-chu-tro-ly-ai-giang-day",
+      "title": "Làm Chủ Trợ Lý AI Trong Giảng Dạy, Học Tập & Sáng Tạo Nội Dung Số",
+      "topic": "Học & Ứng dụng AI",
+      "updated_at": "2026-12-22",
+      "featured": false,
+      "description": "Tổng hợp quy trình thực hành AI dễ hiểu từ kinh nghiệm thực tế của cô Mai Hường: công thức viết Prompt 5 thành phần, thiết kế bài giảng HTML tương tác, tạo nhạc và làm video truyền cảm hứng.",
+      "summary_tts": "Bài giảng Làm chủ Trợ lý AI trong Giảng dạy, Học tập và Sáng tạo Nội dung Số của cô giáo Mai Hường. Tài liệu hướng dẫn chi tiết công thức đặt câu lệnh năm bước Vai trò, Bối cảnh, Nhiệm vụ, Định dạng, Ràng buộc, cùng quy trình ứng dụng AI thiết kế học liệu tương tác, sáng tác âm nhạc và sản xuất video giáo dục đầy cảm xúc.",
+      "youtube_url": "",
+      "video_id": "",
+      "thumbnail": "anh/web/a10.jpg",
+      "html_url": "tai_lieu/html/lam-chu-ai-trong-giang-day-va-sang-tao.html",
+      "html_filename": "lam-chu-ai-trong-giang-day-va-sang-tao.html",
+      "pdf_url": "tai_lieu/pdf/lam-chu-ai-trong-giang-day-va-sang-tao.pdf",
+      "pdf_filename": "lam-chu-ai-trong-giang-day-va-sang-tao.pdf",
+      "pptx_url": "tai_lieu/pptx/lam-chu-ai-trong-giang-day-va-sang-tao.pptx",
+      "pptx_filename": "lam-chu-ai-trong-giang-day-va-sang-tao.pptx",
+      "keywords": [
+        "AI",
+        "tri tue nhan tao",
+        "prompt",
+        "tao video bang AI",
+        "bai giang AI",
+        "ChatGPT",
+        "Gemini"
+      ]
+    },
+    {
+      "id": "nghe-thuat-song-tinh-thuc-trai-nghiem",
+      "title": "Nghệ Thuật Sống Tỉnh Thức, Quản Trị Cảm Xúc & Học Tập Trải Nghiệm",
+      "topic": "Kỹ năng sống & Hoạt động trải nghiệm",
+      "updated_at": "2026-12-22",
+      "featured": false,
+      "description": "Học liệu kỹ năng sống và hoạt động trải nghiệm dành cho học sinh, sinh viên và người đi làm: thực hành hơi thở chánh niệm, chuyển hóa áp lực thành động lực, rèn luyện lòng biết ơn và kết nối cộng đồng.",
+      "summary_tts": "Bài giảng Nghệ thuật Sống Tỉnh thức, Quản trị Cảm xúc và Học tập Trải nghiệm của cô Mai Hường. Giữa nhịp sống số đầy áp lực, bài học mời gọi chúng ta dừng lại một nhịp để lắng nghe chính mình, quay về chuyển hóa nội tâm, rèn luyện thói quen vận động buổi sáng, nuôi dưỡng lòng biết ơn và kết nối yêu thương chân thành.",
+      "youtube_url": "",
+      "video_id": "",
+      "thumbnail": "anh/web/a5.jpg",
+      "html_url": "tai_lieu/html/ky-nang-song-tinh-thuc-va-trai-nghiem.html",
+      "html_filename": "ky-nang-song-tinh-thuc-va-trai-nghiem.html",
+      "pdf_url": "tai_lieu/pdf/ky-nang-song-tinh-thuc-va-trai-nghiem.pdf",
+      "pdf_filename": "ky-nang-song-tinh-thuc-va-trai-nghiem.pdf",
+      "pptx_url": "tai_lieu/pptx/ky-nang-song-tinh-thuc-va-trai-nghiem.pptx",
+      "pptx_filename": "ky-nang-song-tinh-thuc-va-trai-nghiem.pptx",
+      "keywords": [
+        "ky nang song",
+        "tinh thuc",
+        "hoat dong trai nghiem",
+        "quan tri cam xuc",
+        "long biet on",
+        "than tam tri"
+      ]
+    },
+    {
+      "id": "binh-yen-coi-may-mai-huong",
+      "title": "Bình Yên Cõi Mây — Nhạc Cổ Phong Chữa Lành (Sáng tác: Mai Hường)",
+      "topic": "Nhạc & Video truyền cảm hứng",
+      "updated_at": "2026-12-22",
+      "featured": false,
+      "description": "Giai điệu cổ phong thanh khiết, nhẹ nhàng như mây trắng giữa trời thu — sáng tác của cô Mai Hường kết hợp công nghệ AI âm nhạc, giúp thư giãn tâm trí sau những giờ học tập và làm việc căng thẳng.",
+      "summary_tts": "Ca khúc Bình Yên Cõi Mây, dòng nhạc cổ phong chữa lành do cô Mai Hường sáng tác. Giai điệu êm dịu đưa tâm hồn trở về trạng thái tĩnh lặng, nhẹ nhõm và an nhiên như mây trời.",
+      "youtube_url": "https://youtu.be/bGhwdWRVtEA?si=U-kR5J4CpIzSyNxI",
+      "video_id": "bGhwdWRVtEA",
+      "thumbnail": "https://i.ytimg.com/vi/bGhwdWRVtEA/hqdefault.jpg",
+      "html_url": "",
+      "pdf_url": "",
+      "pptx_url": "",
+      "keywords": [
+        "binh yen coi may",
+        "nhac co phong",
+        "chua lanh",
+        "sang tac mai huong",
+        "am nhac AI"
+      ]
+    },
+    {
+      "id": "da-lat-giau-em-o-noi-dau-mai-huong",
+      "title": "Đà Lạt Giấu Em Ở Nơi Đâu — Ballad Trữ Tình Sâu Lắng (Sáng tác: Mai Hường)",
+      "topic": "Nhạc & Video truyền cảm hứng",
+      "updated_at": "2026-12-22",
+      "featured": false,
+      "description": "Bản Ballad trữ tình lãng mạn mang hơi sương phố núi Đà Lạt — sáng tác của Mai Hường, nơi cảm xúc thi ca hòa quyện cùng giai điệu sâu lắng chạm tới trái tim người nghe.",
+      "summary_tts": "Bản ballad trữ tình Đà Lạt Giấu Em Ở Nơi Đâu, sáng tác của cô Mai Hường. Một khúc ca dịu dàng, sâu lắng gợi nhớ sương mờ thông reo phố núi và những miền ký ức đẹp đẽ trong trẻo.",
+      "youtube_url": "https://youtu.be/lOwUVSzzGEw?si=VFjajOC8WR84Umeh",
+      "video_id": "lOwUVSzzGEw",
+      "thumbnail": "https://i.ytimg.com/vi/lOwUVSzzGEw/hqdefault.jpg",
+      "html_url": "",
+      "pdf_url": "",
+      "pptx_url": "",
+      "keywords": [
+        "da lat giau em o noi dau",
+        "ballad tru tinh",
+        "da lat",
+        "mai huong",
+        "nhac truyen cam hung"
+      ]
+    },
+    {
+      "id": "ba-gia-tim-kim-triet-ly-tinh-thuc",
+      "title": "BÀ GIÀ TÌM KIM — Ca Khúc Triết Lý Tỉnh Thức & Chuyển Hóa Tự Thân",
+      "topic": "Nhạc & Video truyền cảm hứng",
+      "updated_at": "2026-12-22",
+      "featured": false,
+      "description": "Ca khúc mang chiều sâu triết lý tỉnh thức: đừng mải miết tìm kim ngoài đường sáng khi chiếc kim đánh rơi trong chính ngôi nhà nội tâm — lời nhắc nhẹ nhàng quay về soi chiếu và chuyển hóa tự thân.",
+      "summary_tts": "Ca khúc Bà Già Tìm Kim — tác phẩm âm nhạc giàu triết lý tỉnh thức. Qua hình ảnh ẩn dụ sâu sắc, bài hát nhắc nhở mỗi chúng ta dừng lại việc tìm kiếm hạnh phúc hay đổ lỗi ở bên ngoài, để quay về thắp sáng ngọn đèn chánh niệm và chuyển hóa từ bên trong tâm hồn mình.",
+      "youtube_url": "https://youtu.be/Miv7yd5jSeE?si=5qW_py8BHJytkqDe",
+      "video_id": "Miv7yd5jSeE",
+      "thumbnail": "https://i.ytimg.com/vi/Miv7yd5jSeE/hqdefault.jpg",
+      "html_url": "",
+      "pdf_url": "",
+      "pptx_url": "",
+      "keywords": [
+        "ba gia tim kim",
+        "triet ly tinh thuc",
+        "chuyen hoa tu than",
+        "chanh niem",
+        "mai huong"
+      ]
+    }
+  ]
+};
