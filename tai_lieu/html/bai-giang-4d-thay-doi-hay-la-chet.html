@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài Giảng 4D · Thay Đổi Hay Là Chết · Mai Hường</title>
+  <style>
+    /* =====================================================================
+       BÀI GIẢNG HTML 4D ĐỘC LẬP — OFFLINE 100%
+       Kế thừa thiết kế 4D từ KTCS_ENGINE_V10_LOCKED (kc2027.life)
+       Chủ đề: THAY ĐỔI HAY LÀ CHẾT | Học sinh / Sinh viên
+       Chữ ký: Mai Hường
+       ===================================================================== */
+    :root {
+      --font-scale: 1.15;
+      --topbar-h: 60px;
+      --bottomdock-h: 62px;
+      --left-col-w: 39%;
+      --font-main: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body.style-cinema {
+      --bg-page: radial-gradient(ellipse at 20% 0%, #0e1e3f 0%, #040916 55%, #02040a 100%);
+      --bg-hud: rgba(5, 11, 26, 0.96);
+      --bg-slide: linear-gradient(155deg, rgba(10, 21, 46, 0.96) 0%, rgba(4, 9, 22, 0.98) 100%);
+      --bg-panel: rgba(11, 22, 48, 0.80);
+      --bg-bullet: rgba(255, 255, 255, 0.055);
+      --bg-caption: rgba(6, 15, 34, 0.94);
+      --text-main: #f8fafc;
+      --text-muted: #e2e8f0;
+      --accent-primary: #f5c451;
+      --accent-secondary: #34d399;
+      --accent-title: #ffe9ad;
+      --accent-cyan: #38bdf8;
+      --border-main: rgba(245, 196, 81, 0.58);
+      --border-subtle: rgba(148, 163, 184, 0.28);
+      --card-shadow: 0 22px 60px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(245, 196, 81, 0.22);
+      --backdrop-filter: blur(18px);
+      --flip-front-bg: linear-gradient(145deg, rgba(22, 34, 68, 0.96), rgba(11, 18, 38, 0.98));
+      --flip-front-border: rgba(245, 196, 81, 0.52);
+      --flip-front-text: #fde68a;
+      --flip-back-bg: linear-gradient(145deg, rgba(6, 78, 59, 0.96), rgba(4, 47, 46, 0.98));
+      --flip-back-border: rgba(52, 211, 153, 0.82);
+      --flip-back-text: #ecfdf5;
+      --border-style-bullet: solid;
+      --sweep-opacity: 1;
+      --modal-bg: #081530;
+    }
+
+    body.style-sketch {
+      --bg-page: linear-gradient(135deg, #fffaf0 0%, #fef3c7 52%, #ffedd5 100%);
+      --bg-hud: rgba(255, 251, 235, 0.97);
+      --bg-slide: linear-gradient(160deg, #ffffff 0%, #fffbeb 100%);
+      --bg-panel: #fffdf5;
+      --bg-bullet: #ffffff;
+      --bg-caption: #fef3c7;
+      --text-main: #29180d;
+      --text-muted: #4a2c14;
+      --accent-primary: #d97706;
+      --accent-secondary: #059669;
+      --accent-title: #9a3412;
+      --accent-cyan: #0369a1;
+      --border-main: #d97706;
+      --border-subtle: rgba(180, 83, 9, 0.28);
+      --card-shadow: 0 16px 36px rgba(180, 83, 9, 0.16), 6px 6px 0 rgba(217, 119, 6, 0.25);
+      --backdrop-filter: none;
+      --flip-front-bg: linear-gradient(145deg, #fffbeb, #fef3c7);
+      --flip-front-border: #f59e0b;
+      --flip-front-text: #92400e;
+      --flip-back-bg: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      --flip-back-border: #059669;
+      --flip-back-text: #064e3b;
+      --border-style-bullet: dashed;
+      --sweep-opacity: 0;
+      --modal-bg: #fffbeb;
+    }
+
+    body.style-focus {
+      --bg-page: #f1f5f9;
+      --bg-hud: #ffffff;
+      --bg-slide: #ffffff;
+      --bg-panel: #f8fafc;
+      --bg-bullet: #ffffff;
+      --bg-caption: #eef2ff;
+      --text-main: #0f172a;
+      --text-muted: #1e293b;
+      --accent-primary: #1d4ed8;
+      --accent-secondary: #047857;
+      --accent-title: #0f172a;
+      --accent-cyan: #1d4ed8;
+      --border-main: #1e293b;
+      --border-subtle: #cbd5e1;
+      --card-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      --backdrop-filter: none;
+      --flip-front-bg: #f8fafc;
+      --flip-front-border: #334155;
+      --flip-front-text: #0f172a;
+      --flip-back-bg: #0f172a;
+      --flip-back-border: #2563eb;
+      --flip-back-text: #ffffff;
+      --border-style-bullet: solid;
+      --sweep-opacity: 0;
+      --modal-bg: #f8fafc;
+    }
+
+    body.style-halong {
+      --bg-page: radial-gradient(circle at 80% 10%, #064e3b 0%, #042f2e 55%, #021818 100%);
+      --bg-hud: rgba(3, 36, 35, 0.96);
+      --bg-slide: linear-gradient(155deg, rgba(6, 56, 52, 0.96) 0%, rgba(2, 28, 28, 0.98) 100%);
+      --bg-panel: rgba(5, 46, 44, 0.78);
+      --bg-bullet: rgba(16, 185, 129, 0.09);
+      --bg-caption: rgba(3, 36, 35, 0.94);
+      --text-main: #ecfdf5;
+      --text-muted: #ccfbf1;
+      --accent-primary: #2dd4bf;
+      --accent-secondary: #fde047;
+      --accent-title: #fef08a;
+      --accent-cyan: #5eead4;
+      --border-main: rgba(45, 212, 191, 0.62);
+      --border-subtle: rgba(94, 234, 212, 0.25);
+      --card-shadow: 0 24px 62px rgba(0, 0, 0, 0.65);
+      --backdrop-filter: blur(18px);
+      --flip-front-bg: linear-gradient(145deg, rgba(13, 74, 70, 0.96), rgba(4, 47, 46, 0.98));
+      --flip-front-border: #2dd4bf;
+      --flip-front-text: #ccfbf1;
+      --flip-back-bg: linear-gradient(145deg, rgba(120, 53, 15, 0.95), rgba(69, 26, 3, 0.98));
+      --flip-back-border: #fde047;
+      --flip-back-text: #fef9c3;
+      --border-style-bullet: solid;
+      --sweep-opacity: 0.7;
+      --modal-bg: #042f2e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-page);
+      color: var(--text-main);
+      transition: background 0.35s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, .slide-title { text-wrap: balance; }
+    p, li, span, div, button { text-wrap: pretty; }
+
+    #particleCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none;
+    }
+    #fxOverlayCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 3800; pointer-events: none;
+    }
+    #drawCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 3500; pointer-events: none;
+    }
+    #drawCanvas.active { pointer-events: auto; cursor: crosshair; }
+    #laserDot {
+      position: fixed; width: 18px; height: 18px; border-radius: 999px; pointer-events: none; z-index: 3550;
+      background: radial-gradient(circle, #ffffff 0%, #ef4444 45%, rgba(239,68,68,0) 75%);
+      box-shadow: 0 0 24px 8px rgba(239, 68, 68, 0.85); transform: translate(-50%, -50%); display: none;
+    }
+
+    /* TOAST */
+    .toast-box {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-14px);
+      background: rgba(5, 11, 26, 0.96); color: #ffe9ad;
+      border: 1.5px solid var(--accent-primary); border-radius: 999px;
+      padding: 8px 18px; font-size: 0.88rem; font-weight: 800;
+      z-index: 5000; opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+    }
+    .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* TOP HUD */
+    .hud-topbar {
+      position: fixed; top: 0; left: 0; right: 0; min-height: 54px;
+      background: var(--bg-hud); border-bottom: 2px solid var(--border-main);
+      backdrop-filter: var(--backdrop-filter);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      padding: 5px 12px; gap: 6px; z-index: 1000;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+    }
+    .brand-cluster { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ktcs-badge {
+      background: linear-gradient(135deg, #cf2030, #991b1b);
+      border: 1.5px solid #f5c451; color: #fff; font-weight: 800; font-size: 0.75rem;
+      padding: 4px 10px; border-radius: 999px; letter-spacing: 0.3px; white-space: nowrap;
+    }
+    .hud-select {
+      background: rgba(15, 23, 42, 0.92); color: #f8fafc;
+      border: 1.5px solid var(--border-main); border-radius: 10px;
+      padding: 4px 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      max-width: 215px;
+    }
+    body.style-sketch .hud-select, body.style-focus .hud-select {
+      background: #ffffff; color: #0f172a; border-color: var(--accent-primary);
+    }
+
+    .pill-group {
+      display: flex; align-items: center; gap: 3px; flex-wrap: nowrap;
+      background: rgba(148, 163, 184, 0.14); border: 1px solid var(--border-subtle);
+      border-radius: 999px; padding: 2px 6px;
+    }
+    .pill-btn {
+      background: transparent; border: none; color: var(--text-main);
+      font-size: 0.76rem; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+      cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+    }
+    .pill-btn:hover { background: rgba(245, 196, 81, 0.22); }
+    .pill-btn.active { background: var(--accent-primary); color: #050914; }
+    body.style-focus .pill-btn.active { background: #1d4ed8; color: #ffffff; }
+
+    .btn-top {
+      border: none; border-radius: 999px; padding: 5px 10px; font-size: 0.75rem;
+      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center;
+      gap: 4px; white-space: nowrap; transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-top:hover { transform: translateY(-1px); }
+    .btn-speak { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-speak.active { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 0 14px rgba(239, 68, 68, 0.55); }
+    .btn-draw { background: rgba(245, 196, 81, 0.18); border: 1.5px solid var(--accent-primary); color: var(--accent-title); }
+    .btn-draw.active { background: #f59e0b; color: #050914; }
+    .btn-flow { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; }
+    .btn-flow.active { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .btn-fx { background: linear-gradient(135deg, #ec4899, #be185d); color: #fff; }
+    .btn-tv { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #050914; }
+
+    /* MAIN VIEWPORT 16:9 TV 63 INCH */
+    .deck-viewport {
+      position: relative; z-index: 5;
+      margin-top: var(--topbar-h);
+      height: calc(100vh - var(--topbar-h) - var(--bottomdock-h));
+      padding: 8px 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .slide-card-full {
+      width: min(1760px, 100%, calc((100vh - var(--topbar-h) - var(--bottomdock-h) - 16px) * 16 / 9));
+      height: 100%;
+      max-height: 100%;
+      background: var(--bg-slide); border: 2px solid var(--border-main);
+      border-radius: 20px; box-shadow: var(--card-shadow);
+      backdrop-filter: var(--backdrop-filter);
+      padding: 12px 18px 26px;
+      display: flex; flex-direction: column; overflow: hidden;
+      position: relative;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .slide-card-full::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #cf2030, var(--accent-primary), var(--accent-secondary), var(--accent-primary), #cf2030);
+    }
+
+    /* Chữ ký nhỏ góc dưới mỗi trang */
+    .slide-signature {
+      position: absolute; right: 18px; bottom: 6px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px;
+      color: var(--accent-primary); opacity: 0.78;
+      display: inline-flex; align-items: center; gap: 5px;
+      pointer-events: none; z-index: 20;
+    }
+    .slide-page-num-foot {
+      position: absolute; left: 18px; bottom: 6px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;
+      color: var(--text-muted); opacity: 0.62;
+      pointer-events: none; z-index: 20;
+    }
+
+    /* SLIDE HEADER */
+    .slide-header {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px; margin-bottom: 8px; flex-shrink: 0;
+    }
+    .slide-tag {
+      font-size: calc(0.68rem * var(--font-scale));
+      font-weight: 800; color: var(--accent-cyan); letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .slide-era-pill {
+      display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px;
+      background: rgba(245, 196, 81, 0.14); border: 1px solid rgba(245, 196, 81, 0.5);
+      color: var(--accent-primary); font-size: calc(0.58rem * var(--font-scale)); font-weight: 800;
+      vertical-align: middle;
+    }
+    .slide-title {
+      font-size: clamp(calc(1.08rem * var(--font-scale)), calc(1.5vw * var(--font-scale)), calc(1.9rem * var(--font-scale)));
+      font-weight: 900; color: var(--accent-title); line-height: 1.18; margin-top: 3px;
+    }
+    .slide-index-badge {
+      padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 900;
+      background: rgba(16, 185, 129, 0.14); border: 1.5px solid var(--accent-secondary);
+      color: var(--accent-secondary); white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* BODY 2 COLUMNS */
+    .slide-body-grid {
+      flex: 1; min-height: 0; display: flex; gap: 12px; align-items: stretch;
+    }
+    .left-visual-col {
+      order: 1;
+      width: var(--left-col-w, 39%); min-width: 280px;
+      display: flex; flex-direction: column; gap: 8px; min-height: 0;
+      overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--accent-primary) transparent;
+      padding-right: 2px;
+    }
+    .right-content-box {
+      order: 2;
+      flex: 1; min-width: 300px;
+      background: var(--bg-panel); border: 1.5px solid var(--border-subtle);
+      border-radius: 16px; padding: 10px 14px;
+      display: flex; flex-direction: column; gap: 9px;
+      overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--accent-primary) transparent;
+    }
+    .slide-body-grid.swapped-cols .right-content-box { order: 1; }
+    .slide-body-grid.swapped-cols .left-visual-col { order: 2; }
+
+    /* VISUAL 16:9 BOX */
+    .left-visual-box {
+      width: 100%; aspect-ratio: 16 / 9; flex-shrink: 0;
+      background: #020712; border: 2px solid var(--border-main); border-radius: 16px;
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .pdf-4d-stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .pdf-living-svg {
+      width: 100%; height: 100%; display: block;
+      animation: kenBurns4D 16s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns4D {
+      0% { transform: scale(1.0) translate3d(0, 0, 0); }
+      50% { transform: scale(1.035) translate3d(-5px, -3px, 0); }
+      100% { transform: scale(1.015) translate3d(4px, 3px, 0); }
+    }
+    .cinema-light-sweep {
+      position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: var(--sweep-opacity);
+      background: linear-gradient(115deg, transparent 36%, rgba(255, 233, 173, 0.14) 50%, transparent 64%);
+      background-size: 250% 250%; animation: lightSweep 8s linear infinite;
+    }
+    @keyframes lightSweep { 0% { background-position: 200% 0; } 100% { background-position: -100% 0; } }
+
+    .quote-banner {
+      background: linear-gradient(90deg, rgba(245, 196, 81, 0.16), rgba(16, 185, 129, 0.10));
+      border-left: 5px solid var(--accent-primary); border-radius: 12px; padding: 9px 13px;
+      font-size: calc(0.85rem * var(--font-scale)); font-weight: 800; font-style: italic;
+      color: var(--accent-title); line-height: 1.4; flex-shrink: 0;
+    }
+    body.style-sketch .quote-banner { background: #fef3c7; color: #9a3412; }
+    body.style-focus .quote-banner { background: #eff6ff; color: #1e3a8a; font-style: normal; }
+
+    .bullet-list { display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; }
+    .bullet-item {
+      font-size: calc(0.82rem * var(--font-scale)); line-height: 1.42; color: var(--text-muted);
+      background: var(--bg-bullet); padding: 8px 12px; border-radius: 11px;
+      border-left: 4px var(--border-style-bullet) var(--accent-primary);
+      border-top: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);
+    }
+    .bullet-item strong { color: var(--text-main); }
+
+    /* SPEAKER SCRIPT BOX */
+    .script-audio-box {
+      background: var(--bg-caption); border: 1.5px solid var(--border-subtle); border-radius: 12px;
+      padding: 8px 11px; display: flex; flex-direction: column; gap: 6px; margin-top: auto;
+    }
+    .audio-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .soundwave-bar { display: inline-flex; align-items: center; gap: 2.5px; height: 16px; }
+    .soundwave-bar i { width: 3px; height: 5px; border-radius: 3px; background: var(--accent-secondary); transition: height 0.2s; }
+    .soundwave-bar.active i { animation: waveBounce 0.7s infinite alternate ease-in-out; }
+    .soundwave-bar.active i:nth-child(2) { animation-delay: 0.14s; }
+    .soundwave-bar.active i:nth-child(3) { animation-delay: 0.28s; }
+    .soundwave-bar.active i:nth-child(4) { animation-delay: 0.42s; }
+    @keyframes waveBounce { 0% { height: 5px; } 100% { height: 16px; } }
+    .script-expand-text {
+      display: none; font-size: calc(0.78rem * var(--font-scale)); line-height: 1.5;
+      color: var(--text-muted); border-top: 1px dashed var(--border-subtle); padding-top: 7px;
+      max-height: 180px; overflow-y: auto;
+    }
+    .script-expand-text.open { display: block; }
+
+    /* =====================================================================
+       BỘ 4 THẺ LẬT 3D (2×2): TRƯỚC -> TRỞ THÀNH
+       ===================================================================== */
+    .flip-section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: calc(0.7rem * var(--font-scale)); font-weight: 800; color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+    .flip-deck-grid {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: minmax(150px, 1fr);
+      gap: 10px; align-items: stretch;
+    }
+    .flip-card-4d {
+      perspective: 1400px; cursor: pointer; outline: none; display: flex; flex-direction: column;
+      --rx: 0deg; --ry: 0deg; --tz: 0px; --sx: 50%; --sy: 50%;
+    }
+    .flip-card-4d-inner {
+      display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr;
+      flex: 1; width: 100%; height: 100%; min-height: 145px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+    }
+    .flip-card-4d.tilting .flip-card-4d-inner { transition: transform 0.08s ease-out; }
+    .flip-card-4d.flip-gold-h.flipped .flip-card-4d-inner {
+      transform: rotateY(180deg) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+    }
+    .flip-card-4d.flip-jade-v .flip-back { transform: rotateX(180deg); }
+    .flip-card-4d.flip-jade-v.flipped .flip-card-4d-inner {
+      transform: rotateX(180deg) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+    }
+
+    /* Chế độ chuyển thẻ đa dạng */
+    .flip-deck-grid.card-mode-slide-x .flip-card-4d-inner,
+    .flip-deck-grid.card-mode-slide-y .flip-card-4d-inner,
+    .flip-deck-grid.card-mode-zoom .flip-card-4d-inner,
+    .flip-deck-grid.card-mode-shrink .flip-card-4d-inner,
+    .flip-deck-grid.card-mode-halo .flip-card-4d-inner,
+    .flip-deck-grid.card-mode-curtain .flip-card-4d-inner {
+      transform-style: flat; transform: none !important; overflow: hidden; border-radius: 15px;
+    }
+    .flip-deck-grid.card-mode-slide-x .flip-face,
+    .flip-deck-grid.card-mode-slide-y .flip-face,
+    .flip-deck-grid.card-mode-zoom .flip-face,
+    .flip-deck-grid.card-mode-shrink .flip-face,
+    .flip-deck-grid.card-mode-halo .flip-face,
+    .flip-deck-grid.card-mode-curtain .flip-face {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, clip-path 0.52s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .flip-deck-grid.card-mode-slide-x .flip-front { transform: translateX(0%); opacity: 1; z-index: 2; }
+    .flip-deck-grid.card-mode-slide-x .flip-back  { transform: translateX(104%); opacity: 0; z-index: 1; }
+    .flip-deck-grid.card-mode-slide-x .flip-card-4d.flipped .flip-front { transform: translateX(-104%); opacity: 0; }
+    .flip-deck-grid.card-mode-slide-x .flip-card-4d.flipped .flip-back  { transform: translateX(0%); opacity: 1; z-index: 3; }
+
+    .flip-deck-grid.card-mode-slide-y .flip-front { transform: translateY(0%); opacity: 1; z-index: 2; }
+    .flip-deck-grid.card-mode-slide-y .flip-back  { transform: translateY(104%); opacity: 0; z-index: 1; }
+    .flip-deck-grid.card-mode-slide-y .flip-card-4d.flipped .flip-front { transform: translateY(-104%); opacity: 0; }
+    .flip-deck-grid.card-mode-slide-y .flip-card-4d.flipped .flip-back  { transform: translateY(0%); opacity: 1; z-index: 3; }
+
+    .flip-deck-grid.card-mode-zoom .flip-front { transform: scale(1); opacity: 1; z-index: 2; }
+    .flip-deck-grid.card-mode-zoom .flip-back  { transform: scale(0.72); opacity: 0; z-index: 1; }
+    .flip-deck-grid.card-mode-zoom .flip-card-4d.flipped .flip-front { transform: scale(1.18); opacity: 0; }
+    .flip-deck-grid.card-mode-zoom .flip-card-4d.flipped .flip-back  { transform: scale(1); opacity: 1; z-index: 3; }
+
+    .flip-deck-grid.card-mode-shrink .flip-front { transform: scale(1); opacity: 1; z-index: 2; }
+    .flip-deck-grid.card-mode-shrink .flip-back  { transform: scale(1.22); opacity: 0; z-index: 1; }
+    .flip-deck-grid.card-mode-shrink .flip-card-4d.flipped .flip-front { transform: scale(0.32) rotate(-6deg); opacity: 0; }
+    .flip-deck-grid.card-mode-shrink .flip-card-4d.flipped .flip-back  { transform: scale(1); opacity: 1; z-index: 3; }
+
+    .flip-deck-grid.card-mode-halo .flip-front { transform: scale(1); opacity: 1; z-index: 2; }
+    .flip-deck-grid.card-mode-halo .flip-back  { transform: translateY(12px) scale(0.92); opacity: 0; z-index: 1; }
+    .flip-deck-grid.card-mode-halo .flip-card-4d.flipped .flip-front { transform: translateY(-12px) scale(0.92); opacity: 0; }
+    .flip-deck-grid.card-mode-halo .flip-card-4d.flipped .flip-back  { transform: translateY(0) scale(1); opacity: 1; z-index: 3; box-shadow: 0 0 0 3px #f5c451, 0 0 28px rgba(52, 211, 153, 0.65); }
+
+    .flip-deck-grid.card-mode-curtain .flip-front { clip-path: inset(0 0 0 0); opacity: 1; z-index: 2; }
+    .flip-deck-grid.card-mode-curtain .flip-back  { clip-path: inset(0 50% 0 50%); opacity: 0; z-index: 1; }
+    .flip-deck-grid.card-mode-curtain .flip-card-4d.flipped .flip-front { clip-path: inset(0 50% 0 50%); opacity: 0; }
+    .flip-deck-grid.card-mode-curtain .flip-card-4d.flipped .flip-back  { clip-path: inset(0 0 0 0); opacity: 1; z-index: 3; }
+
+    .flip-face {
+      grid-area: 1 / 1; position: relative;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 15px; padding: 12px 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      overflow: hidden; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+    }
+    .flip-face::before {
+      content: ""; position: absolute; inset: -1px; border-radius: 16px; pointer-events: none;
+      background: radial-gradient(circle at var(--sx) var(--sy), rgba(255,255,255,0.22), transparent 56%);
+      opacity: 0.78;
+    }
+    .flip-front { background: var(--flip-front-bg); border: 1.5px solid var(--flip-front-border); color: var(--flip-front-text); }
+    .flip-back { background: var(--flip-back-bg); border: 2px solid var(--flip-back-border); color: var(--flip-back-text); transform: rotateY(180deg); }
+
+    .flip-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; position: relative; z-index: 2; }
+    .flip-pill {
+      font-size: calc(0.56rem * var(--font-scale)); font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.35px; padding: 2px 9px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.24); border: 1px solid currentColor; white-space: nowrap;
+    }
+    body.style-sketch .flip-pill, body.style-focus .flip-pill { background: rgba(255,255,255,0.85); }
+    .flip-emoji-badge { font-size: calc(1.15rem * var(--font-scale)); line-height: 1; }
+    .flip-card-title {
+      position: relative; z-index: 2;
+      font-size: calc(0.84rem * var(--font-scale)); font-weight: 900; line-height: 1.25;
+      color: var(--text-main);
+    }
+    body.style-cinema .flip-back .flip-card-title, body.style-halong .flip-back .flip-card-title { color: #fef08a; }
+    body.style-focus .flip-back .flip-card-title { color: #93c5fd; }
+    .flip-card-text {
+      position: relative; z-index: 2;
+      font-size: calc(0.81rem * var(--font-scale)); font-weight: 600; line-height: 1.38;
+      flex: 1; display: flex; align-items: center;
+    }
+    .flip-card-hint {
+      font-size: calc(0.56rem * var(--font-scale)); opacity: 0.82; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2;
+    }
+    .card-act-btn {
+      background: rgba(15, 23, 42, 0.65); color: #fde047; border: 1px solid rgba(245, 196, 81, 0.55);
+      border-radius: 7px; padding: 2px 7px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .card-act-btn:hover { background: #f5c451; color: #050914; }
+    body.style-sketch .card-act-btn, body.style-focus .card-act-btn { background: rgba(255,255,255,0.92); color: #9a3412; }
+
+    /* CARD ENTER ANIMATION */
+    @keyframes cardSlideEnter {
+      0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .flip-card-4d.card-enter { animation: cardSlideEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* BOTTOM DOCK */
+    .bottom-studio-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; min-height: 58px;
+      background: var(--bg-hud); border-top: 2px solid var(--border-main);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 14px; gap: 10px; z-index: 1000;
+    }
+    .nav-btn {
+      background: rgba(245, 196, 81, 0.16); border: 1.5px solid var(--border-main);
+      color: var(--accent-title); padding: 6px 13px; border-radius: 999px;
+      font-size: 0.80rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      transition: background 0.18s, color 0.18s;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--accent-primary); color: #040814; }
+    .dots-bar { display: flex; gap: 5px; align-items: center; }
+    .dot-item { width: 8px; height: 8px; border-radius: 99px; background: rgba(148,163,184,0.38); cursor: pointer; transition: 0.25s; }
+    .dot-item.active { width: 22px; background: var(--accent-primary); }
+    .teleprompter-bar {
+      flex: 1; min-height: 38px; background: var(--bg-caption); border: 1px solid var(--border-subtle);
+      border-radius: 999px; padding: 6px 16px; display: flex; align-items: center; overflow: hidden;
+      font-size: calc(0.78rem * var(--font-scale)); font-weight: 700; color: var(--accent-title);
+      white-space: nowrap; text-overflow: ellipsis; cursor: pointer;
+    }
+
+    /* KARAOKE LIVE SUBTITLE BAR */
+    #liveCinemaDubBar {
+      position: fixed; bottom: calc(var(--bottomdock-h) + 8px); left: 50%; transform: translateX(-50%);
+      width: min(1240px, calc(100vw - 24px)); z-index: 1200;
+      background: rgba(4, 10, 26, 0.96); backdrop-filter: blur(16px);
+      border: 2px solid #f5c451; border-radius: 16px; padding: 8px 14px;
+      display: none; flex-direction: column; gap: 5px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+    }
+    #liveCinemaDubBar.open { display: flex; }
+    .karaoke-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.78rem; color: #e2e8f0; }
+    .karaoke-text-line { font-size: var(--karaoke-fs, 1.45rem); font-weight: 800; line-height: 1.38; color: #e2e8f0; text-align: center; }
+    .karaoke-past { color: #94a3b8; }
+    .karaoke-active { color: #fde047; text-shadow: 0 0 12px rgba(250, 204, 21, 0.65); }
+
+    /* THUMB DRAWER */
+    .thumb-drawer {
+      position: fixed; top: var(--topbar-h); left: 0; bottom: var(--bottomdock-h);
+      width: 340px; max-width: 90vw; background: var(--modal-bg);
+      border-right: 2px solid var(--border-main); z-index: 2200;
+      transform: translateX(-104%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 16px 0 42px rgba(0,0,0,0.6);
+    }
+    .thumb-drawer.open { transform: translateX(0); }
+    .thumb-drawer-grid {
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 4px;
+    }
+    .thumb-item {
+      padding: 9px 11px; border-radius: 12px; cursor: pointer;
+      background: var(--bg-bullet); border: 1.5px solid var(--border-subtle);
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .thumb-item:hover { border-color: var(--accent-primary); }
+    .thumb-item.active { border-color: var(--accent-primary); background: rgba(245, 196, 81, 0.16); }
+    .thumb-item-num { font-size: 0.72rem; font-weight: 900; color: var(--accent-cyan); }
+    .thumb-item-title { font-size: 0.86rem; font-weight: 800; color: var(--text-main); margin-top: 2px; line-height: 1.3; }
+
+    /* DRAW TOOLBAR */
+    .draw-pill-bar {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 3600;
+      display: none; flex-direction: column; gap: 5px;
+      background: rgba(4, 10, 24, 0.96); color: #f8fafc; border: 2px solid #f5c451; border-radius: 18px;
+      padding: 7px 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.78); max-width: 96vw;
+    }
+    .draw-pill-bar.open { display: flex; }
+    .draw-bar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.78rem; font-weight: 800; color: #fde047; }
+    .draw-tools-body { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .draw-pill-bar .pill-btn { color: #f8fafc; background: rgba(255,255,255,0.08); }
+    .draw-pill-bar .pill-btn.active { background: #f5c451; color: #050914; }
+
+    /* MODALS (SPOTLIGHT CARD) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px);
+      z-index: 4200; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .spotlight-stage-card {
+      width: min(860px, 96vw);
+      background: linear-gradient(155deg, rgba(16, 32, 68, 0.98), rgba(6, 52, 46, 0.96));
+      border: 3px solid #f5c451; border-radius: 24px; padding: 26px 28px;
+      box-shadow: 0 0 60px rgba(245, 196, 81, 0.35), 0 30px 80px rgba(0, 0, 0, 0.92);
+      color: #f8fafc;
+    }
+    .spotlight-face-box {
+      padding: 24px 26px; border-radius: 18px; min-height: 200px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px;
+      font-size: clamp(1.35rem, 2.2vw, 2.15rem); font-weight: 800; line-height: 1.42;
+    }
+    .spotlight-face-box.front { background: rgba(245, 196, 81, 0.14); border: 2px solid #f5c451; color: #fde68a; }
+    .spotlight-face-box.back { background: rgba(16, 185, 129, 0.2); border: 2px solid #34d399; color: #ecfdf5; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .slide-body-grid { flex-direction: column; overflow-y: auto; }
+      .left-visual-col { width: 100%; min-width: 0; overflow: visible; }
+      .right-content-box { min-width: 0; overflow: visible; }
+      .flip-deck-grid { grid-template-columns: 1fr; }
+      .slide-card-full { width: 100%; padding-bottom: 30px; }
+      .teleprompter-bar { display: none; }
+    }
+  </style>
+</head>
+<body class="style-cinema">
+
+  <canvas id="particleCanvas"></canvas>
+  <canvas id="fxOverlayCanvas"></canvas>
+  <canvas id="drawCanvas"></canvas>
+  <div id="laserDot"></div>
+  <div class="toast-box" id="toastBox"></div>
+
+  <!-- BẢNG VẼ 4D -->
+  <div class="draw-pill-bar" id="drawToolbar">
+    <div class="draw-bar-head">
+      <span>🎨 BẢNG VẼ 4D TRÌNH CHIẾU</span>
+      <button class="pill-btn" onclick="toggleDrawBoard()">✕ Đóng</button>
+    </div>
+    <div class="draw-tools-body">
+      <button class="pill-btn active" onclick="setDrawTool('pen', this)">✏️ Bút</button>
+      <button class="pill-btn" onclick="setDrawTool('highlighter', this)">🖍️ Dạ Quang</button>
+      <button class="pill-btn" onclick="setDrawTool('laser', this)">🔴 Laser</button>
+      <button class="pill-btn" onclick="setDrawTool('eraser', this)">🧹 Tẩy</button>
+      <input type="color" id="drawColorPick" value="#f5c451" title="Chọn màu" style="width:28px;height:26px;border:none;background:transparent;cursor:pointer;" />
+      <input type="range" id="drawWidthRange" min="2" max="18" value="5" style="width:68px;" title="Độ dày nét" />
+      <button class="pill-btn" onclick="drawUndo()">↩️ Hoàn</button>
+      <button class="pill-btn" onclick="clearDrawBoard()">🗑️ Xóa</button>
+    </div>
+  </div>
+
+  <!-- TOP HUD -->
+  <header class="hud-topbar" id="hudTopbar">
+    <div class="brand-cluster">
+      <span class="ktcs-badge">🔥 THAY ĐỔI HAY LÀ CHẾT</span>
+      <button class="pill-btn" style="border:1px solid var(--border-main);" onclick="toggleThumbDrawer()" title="Mở mục lục 10 trang">🗂️ 10 Trang</button>
+      <select class="hud-select" id="slideSelect" onchange="goToSlide(parseInt(this.value,10))"></select>
+      <select class="hud-select" id="styleSelect" onchange="changeStyle(this.value)" title="Chọn giao diện">
+        <option value="cinema">🎬 Điện Ảnh</option>
+        <option value="sketch">🎨 Bản Vẽ Ấm</option>
+        <option value="focus">📖 Đọc Sáng</option>
+        <option value="halong">🌿 Thiền Ngọc</option>
+      </select>
+      <select class="hud-select" id="cardModeSelect" onchange="setCardTransitionMode(this.value)" title="Hiệu ứng lật thẻ">
+        <option value="auto">✨ Thẻ: Tự Động 4D</option>
+        <option value="flip3d">🔄 Lật 3D Hoàng Kim</option>
+        <option value="slide-x">↔️ Trượt Ngang</option>
+        <option value="slide-y">↕️ Trượt Dọc</option>
+        <option value="zoom">🔎 Phóng To</option>
+        <option value="shrink">🫥 Thu Nhỏ – Bung Mở</option>
+        <option value="curtain">🎭 Mở Rèm</option>
+        <option value="halo">🌟 Hào Quang</option>
+      </select>
+    </div>
+
+    <!-- NÚT PHÓNG CHỮ CHUẨN TV 63 INCH: A- / A+ / A++ -->
+    <div class="pill-group" title="Chỉnh cỡ chữ chuẩn TV 63 inch">
+      <button class="pill-btn" onclick="changeFontScale(-0.1)">A-</button>
+      <span id="fontBadge" style="font-size:0.78rem;font-weight:900;color:var(--accent-title);min-width:44px;text-align:center;">115%</span>
+      <button class="pill-btn" onclick="changeFontScale(0.1)">A+</button>
+      <button class="pill-btn" id="btnFontTV" style="background:rgba(245,196,81,0.22);color:var(--accent-title);" onclick="toggleTV63Font()" title="Bật/tắt chế độ chữ lớn chuẩn TV 63 inch">A++</button>
+    </div>
+
+    <div class="brand-cluster">
+      <button type="button" class="btn-top btn-speak" id="btnSpeakSlide" onclick="toggleNarration()">▶ Thuyết Minh</button>
+      <button type="button" class="btn-top btn-flow" id="btnSwapCols" onclick="toggleSwapColumns()" title="Đảo cột Trái/Phải">⇄ Đảo Cột</button>
+      <button type="button" class="btn-top btn-draw" id="btnToggleDraw" onclick="toggleDrawBoard()">✏️ Vẽ</button>
+      <button type="button" class="btn-top btn-fx" onclick="triggerSlideCelebration()" title="Bắn pháo hoa & hiệu ứng (Phím P)">🎉 Pháo</button>
+      <button type="button" class="pill-btn" style="border:1px solid var(--accent-primary);color:var(--accent-title);" onclick="toggleFullscreen()" title="Toàn màn hình (Phím F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- MỤC LỤC TRƯỢT 10 TRANG -->
+  <aside class="thumb-drawer" id="thumbDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="color:var(--accent-title);font-size:0.95rem;">🗂️ Mục Lục 10 Trang</strong>
+      <button class="nav-btn" onclick="toggleThumbDrawer()">✕</button>
+    </div>
+    <div class="thumb-drawer-grid" id="thumbDrawerGrid"></div>
+    <div style="font-size:0.76rem;color:var(--text-muted);text-align:center;border-top:1px solid var(--border-subtle);padding-top:6px;">
+      Phím tắt: ←/→ chuyển trang · L lật thẻ · F toàn màn hình · S kịch bản · P pháo hoa
+    </div>
+  </aside>
+
+  <!-- MAIN DECK -->
+  <main class="deck-viewport">
+    <section class="slide-card-full" id="slideContainer"></section>
+  </main>
+
+  <!-- KARAOKE SUBTITLE BAR -->
+  <div id="liveCinemaDubBar">
+    <div class="karaoke-controls-row">
+      <strong style="color:#fde047;">🎙️ PHỤ ĐỀ THUYẾT MINH TRỰC TIẾP</strong>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="pill-btn" style="background:#ef4444;color:#fff;" onclick="stopNarration()">⏹ Dừng</button>
+        <button class="pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="toggleKaraokeBar(false)">✕</button>
+      </div>
+    </div>
+    <div class="karaoke-text-line" id="karaokeLineHost">Bấm nút Thuyết Minh để đọc kịch bản từng trang...</div>
+  </div>
+
+  <!-- BOTTOM DOCK -->
+  <footer class="bottom-studio-dock" id="bottomStudioDock">
+    <div class="brand-cluster">
+      <button class="nav-btn" onclick="prevSlide()">◀ Trước</button>
+      <div class="dots-bar" id="dotsBar"></div>
+    </div>
+    <div class="teleprompter-bar" id="teleprompterBox" onclick="toggleScriptPanel()" title="Chạm để mở/đóng Kịch Bản Thuyết Trình"></div>
+    <div class="brand-cluster">
+      <button class="nav-btn" onclick="flipAllCards4D()" title="Lật toàn bộ 4 thẻ (Phím L)">✨ Lật 4 Thẻ</button>
+      <button class="nav-btn" onclick="nextSlide()">Sau ▶</button>
+    </div>
+  </footer>
+
+  <!-- MODAL SPOTLIGHT THẺ 3D -->
+  <div class="modal-backdrop" id="cardSpotlightModal" onclick="closeSpotlight()">
+    <div class="spotlight-stage-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="spotBadge" class="flip-pill" style="color:#fde047;">TRƯỚC</span>
+          <span id="spotIndexLabel" style="font-size:0.86rem;color:#38bdf8;font-weight:800;">Thẻ 1/4</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="nav-btn" onclick="stepSpotlightCard(-1)">◀ Thẻ Trước</button>
+          <button type="button" class="nav-btn" onclick="stepSpotlightCard(1)">Thẻ Sau ▶</button>
+          <button type="button" class="nav-btn" onclick="closeSpotlight()">✕ Đóng</button>
+        </div>
+      </div>
+      <div id="spotFaceHost" class="spotlight-face-box front"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px;">
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-top btn-speak" onclick="toggleSpotlightSide()">🔄 Lật Mặt Chuyển Hóa</button>
+          <button type="button" class="btn-top btn-fx" onclick="triggerSlideCelebration()">🎉 Bắn Pháo Hoa</button>
+        </div>
+        <span id="spotHintTxt" style="font-size:0.84rem;color:#cbd5e1;font-weight:700;">Bấm Lật để xem phiên bản Trở Thành</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+// =========================================================================
+// DỮ LIỆU 10 SLIDE SÂU SẮC: "THAY ĐỔI HAY LÀ CHẾT" (Học sinh / Sinh viên)
+// =========================================================================
+const SLIDES = [
+  {
+    slide_number: 1,
+    tag: 'PHẦN 1 · MỞ MÀN ĐÁNH THỨC',
+    era: 'Bức Tranh Lớn 2026',
+    title: 'Thế Giới Đã Đổi Luật Chơi — Em Còn Chơi Luật Cũ?',
+    quote: '“Không phải kẻ mạnh nhất hay thông minh nhất sẽ tồn tại, mà là kẻ thích nghi nhanh nhất với sự thay đổi.” — Charles Darwin',
+    bullets: [
+      '<strong>Luật chơi cũ đang hết hạn:</strong> Học thuộc lòng để lấy bằng đẹp từng đủ để xin việc — hôm nay AI làm việc đó trong 3 giây.',
+      '<strong>Khoảng cách thế hệ mới:</strong> Trong cùng một lớp học, người biết thích nghi đi nhanh gấp 5 lần người chỉ chờ thầy cô đọc chép.',
+      '<strong>Thông điệp cốt lõi:</strong> “Chết” không chỉ là mất cơ hội — mà là đánh mất tương lai rực rỡ của chính mình ngay khi còn rất trẻ.'
+    ],
+    cards: [
+      { emoji: '📚', beforeTitle: 'Học thuộc để thi', before: 'Chép đầy vở, học tủ trước kỳ thi rồi quên sạch sau 1 tuần.', afterTitle: 'Học để làm chủ', after: 'Học bản chất vấn đề, biến kiến thức thành kỹ năng tạo giá trị thật.' },
+      { emoji: '⏳', beforeTitle: 'Chờ đợi thời cơ', before: '“Đợi ra trường rồi tính”, “đợi khi nào rảnh mới bắt đầu học thêm”.', afterTitle: 'Chủ động đón sóng', after: 'Bắt đầu nâng cấp bản thân ngay từ hôm nay dù chỉ 30 phút mỗi ngày.' },
+      { emoji: '🤖', beforeTitle: 'Sợ hãi công nghệ', before: 'Trốn tránh AI, coi công cụ mới là mối đe dọa hoặc chỉ dùng để gian lận.', afterTitle: 'Làm chủ công nghệ', after: 'Xem AI là trợ lý đắc lực giúp học nhanh hơn, sâu hơn và sáng tạo hơn.' },
+      { emoji: '🧭', beforeTitle: 'Sống theo quán tính', before: 'Chọn ngành, chọn việc, lướt mạng theo đám đông mà không hiểu mình.', afterTitle: 'Sống có định hướng', after: 'Tự vẽ bản đồ mục tiêu rõ ràng cho 1 năm, 3 năm và dám chịu trách nhiệm.' }
+    ],
+    script: 'Xin chào tất cả các em! Hôm nay chúng ta sẽ cùng nhau nói về một chủ đề nghe hơi gai góc nhưng cực kỳ sống còn: Thay đổi hay là chết. Đừng hiểu chữ “chết” theo nghĩa đen. Với một học sinh, sinh viên, cái chết đáng sợ nhất là chết mòn ước mơ, chết mòn sự tò mò và bị bỏ lại phía sau ngay trên vạch xuất phát. Thế giới bên ngoài đã đổi luật chơi rồi: công nghệ thay đổi từng tuần, AI giải đề nhanh hơn bất kỳ ai. Câu hỏi không còn là “em có muốn thay đổi không?”, mà là “em chọn chủ động thay đổi hôm nay, hay bị ép thay đổi trong đau đớn vào ngày mai?”.',
+    fx: 'fireworks',
+    art: { c1: '#f5c451', c2: '#38bdf8', c3: '#ef4444', label: 'LUẬT CHƠI MỚI', icon: '⚡' }
+  },
+  {
+    slide_number: 2,
+    tag: 'PHẦN 2 · GỐC RỄ VẤN ĐỀ',
+    era: 'Nhận Diện Cạm Bẫy',
+    title: 'Bẫy “Vùng An Toàn” — Cái Chết Êm Ái Nhất',
+    quote: '“Con tàu neo đậu ở bến cảng luôn an toàn, nhưng đó không phải là lý do người ta đóng tàu.” — John A. Shedd',
+    bullets: [
+      '<strong>Sự thoải mái giả tạo:</strong> Nằm lướt điện thoại, ăn ngủ đúng giờ, điểm vừa đủ qua môn khiến ta tưởng mình đang ổn.',
+      '<strong>Cái giá của sự đứng yên:</strong> Khi em không tiến lên, thực chất em đang tụt lùi vì cả thế giới xung quanh vẫn chạy.',
+      '<strong>Dấu hiệu cảnh báo:</strong> Lâu rồi em chưa thử điều gì khiến tim mình đập nhanh vì hồi hộp hay sợ sai.'
+    ],
+    cards: [
+      { emoji: '🛋️', beforeTitle: 'Êm ái quen thuộc', before: 'Lặp đi lặp lại một lịch trình nhàm chán mỗi ngày rồi tự thấy “tạm ổn”.', afterTitle: 'Bước ra một bước', after: 'Mỗi tuần tự chọn 1 thử thách nhỏ: phát biểu, làm nhóm trưởng, học kỹ năng mới.' },
+      { emoji: '📱', beforeTitle: 'Nghiện dopamine rẻ', before: 'Mất 4–6 tiếng/ngày cho clip ngắn, đổi lại là sự mệt mỏi và rỗng tuếch.', afterTitle: 'Quản trị sự chú ý', after: 'Chặn thông báo giờ học, đổi thời gian lướt mạng thành đọc sách và luyện tập.' },
+      { emoji: '😶', beforeTitle: 'Ngại bị chú ý', before: 'Ngồi bàn cuối, không dám giơ tay dù trong đầu đã có câu trả lời đúng.', afterTitle: 'Dám hiện diện', after: 'Ngồi bàn đầu, chủ động đặt câu hỏi để rèn bản lĩnh và sự tự tin.' },
+      { emoji: '📉', beforeTitle: 'Hài lòng trung bình', before: '“5 điểm qua môn là được rồi”, không muốn bỏ thêm công sức để giỏi hơn.', afterTitle: 'Tiêu chuẩn xuất sắc', after: 'Luôn cố gắng tốt hơn chính mình của hôm qua thêm 1% trong từng bài tập.' }
+    ],
+    script: 'Tại sao rất nhiều bạn trẻ biết mình cần thay đổi nhưng mãi vẫn đứng yên? Vì vùng an toàn quá êm ái! Nó giống như chiếc chăn ấm vào sáng mùa đông vậy: nằm thêm một chút thì rất sướng, nhưng cứ nằm mãi thì sẽ trễ học, trễ việc và trễ cả thanh xuân. Nếu hôm nay em cảm thấy mọi thứ quá dễ dàng và chẳng có gì làm em bối rối nữa, hãy cẩn thận — đó là dấu hiệu em đang ngừng lớn lên. Hãy lật từng tấm thẻ để xem cách chúng ta thoát khỏi chiếc bẫy êm ái này.',
+    fx: 'confetti',
+    art: { c1: '#38bdf8', c2: '#f59e0b', c3: '#10b981', label: 'VƯỢT VÙNG AN TOÀN', icon: '🚢' }
+  },
+  {
+    slide_number: 3,
+    tag: 'PHẦN 3 · TƯ DUY CỐT LÕI',
+    era: 'Growth Mindset',
+    title: 'Tư Duy Cố Định vs Tư Duy Phát Triển',
+    quote: '“Điều khiến bạn khác biệt không phải là điểm xuất phát hôm nay, mà là niềm tin rằng não bộ của bạn có thể lớn lên mỗi ngày.” — Carol Dweck',
+    bullets: [
+      '<strong>Bí mật khoa học não bộ:</strong> Não bộ có tính dẻo (neuroplasticity) — càng rèn luyện đúng cách, em càng thông minh hơn thật.',
+      '<strong>Từ khóa ma thuật “CHƯA”:</strong> Thay vì nói “em không giỏi tiếng Anh”, hãy nói “em CHƯA giỏi tiếng Anh”.',
+      '<strong>Định nghĩa lại thất bại:</strong> Thất bại không nói lên em là ai; nó chỉ chỉ ra phương pháp hiện tại cần chỉnh sửa.'
+    ],
+    cards: [
+      { emoji: '🧠', beforeTitle: '“Em dốt bẩm sinh”', before: 'Tin rằng tài năng là cố định: giỏi thì giỏi sẵn, dốt thì mãi mãi dốt.', afterTitle: '“Em đang luyện tập”', after: 'Tin rằng mọi kỹ năng đều có thể rèn được nếu có phương pháp và kiên trì.' },
+      { emoji: '🧱', beforeTitle: 'Tránh việc khó', before: 'Gặp bài tập khó là bỏ qua vì sợ làm sai sẽ bị bạn bè chê cười.', afterTitle: 'Săn tìm bài khó', after: 'Xem bài khó như phòng gym giúp cơ bắp tư duy khỏe mạnh lên mỗi ngày.' },
+      { emoji: '👀', beforeTitle: 'Ghen tỵ người giỏi', before: 'Thấy bạn giỏi hơn liền thấy tự ti hoặc tìm lý do hạ thấp bạn ấy.', afterTitle: 'Học hỏi người giỏi', after: 'Hỏi bạn cách học, quan sát thói quen tốt của bạn để áp dụng cho mình.' },
+      { emoji: '💬', beforeTitle: 'Tự ái khi bị góp ý', before: 'Nghe thầy cô hoặc bạn nhắc nhở liền giận dỗi, phòng thủ và đóng lòng.', afterTitle: 'Biết ơn lời góp ý', after: 'Coi phản hồi chân thành là món quà miễn phí giúp mình sửa sai nhanh nhất.' }
+    ],
+    script: 'Trước khi đổi cách làm, chúng ta phải đổi cách nghĩ. Nhà tâm lý học Carol Dweck đã nghiên cứu hàng nghìn học sinh và phát hiện ra hai kiểu người: Tư duy cố định và Tư duy phát triển. Khi bị điểm kém, người cố định nghĩ “mình kém quá”. Người phát triển nghĩ “mình cần đổi cách ôn”. Chỉ khác nhau một suy nghĩ thôi, nhưng 5 năm sau họ ở hai đẳng cấp hoàn toàn khác nhau. Hãy thêm một chữ “CHƯA” vào mọi giới hạn mà em đang tự gán cho mình.',
+    fx: 'lotus',
+    art: { c1: '#34d399', c2: '#38bdf8', c3: '#f5c451', label: 'NÃO BỘ PHÁT TRIỂN', icon: '🧠' }
+  },
+  {
+    slide_number: 4,
+    tag: 'PHẦN 4 · CÁCH HỌC THỜI ĐẠI MỚI',
+    era: 'Tự Học Chủ Động',
+    title: 'Học Để Thi Hay Học Để Giải Quyết Vấn Đề?',
+    quote: '“Giáo dục không phải là đổ đầy một chiếc thùng, mà là thắp sáng một ngọn lửa.” — W. B. Yeats',
+    bullets: [
+      '<strong>Tự học là siêu năng lực số 1:</strong> Kiến thức trên giảng đường là nền móng, nhưng thứ giúp em đi xa là khả năng tự học suốt đời.',
+      '<strong>Nguyên tắc Feynman:</strong> Em chỉ thực sự hiểu một bài học khi có thể giải thích nó thật đơn giản cho một em nhỏ hiểu.',
+      '<strong>Học qua dự án thật:</strong> Thay vì chỉ đọc slide, hãy làm thử: viết bài, dựng video, lập nhóm giải quyết 1 bài toán thực tế.'
+    ],
+    cards: [
+      { emoji: '📝', beforeTitle: 'Ghi chép máy móc', before: 'Chép nguyên văn từng chữ trên bảng nhưng đầu óc trống rỗng, không hiểu ý.', afterTitle: 'Tóm tắt bằng sơ đồ', after: 'Tự diễn đạt lại ý chính bằng từ của mình, vẽ sơ đồ tư duy ngắn gọn.' },
+      { emoji: '😴', beforeTitle: 'Đọc lại thụ động', before: 'Đọc đi đọc lại trang sách 5 lần và tưởng rằng mình đã nhớ kỹ rồi.', afterTitle: 'Tự kiểm tra chủ động', after: 'Gấp sách lại, tự trả lời câu hỏi hoặc giảng lại cho bạn cùng bàn.' },
+      { emoji: '🎯', beforeTitle: 'Học chỉ để qua môn', before: 'Xong kỳ thi là trả hết kiến thức cho thầy cô, không còn đọng lại gì.', afterTitle: 'Học gắn thực tiễn', after: 'Luôn tự hỏi: “Kiến thức này giải quyết được vấn đề gì ngoài đời sống?”.' },
+      { emoji: '🤝', beforeTitle: 'Lùi lũi một mình', before: 'Bí bài là nản lòng bỏ cuộc, không dám mở lời hỏi thầy hay hỏi bạn.', afterTitle: 'Học cùng cộng đồng', after: 'Chủ động lập nhóm học 3–4 người cùng kéo nhau tiến bộ mỗi tuần.' }
+    ],
+    script: 'Nhiều bạn học rất chăm, thức đến 1 giờ sáng nhưng kết quả vẫn không cao. Lý do không phải em lười, mà là cách học đã cũ! Não bộ của chúng ta không được thiết kế để nhớ thụ động khi đọc chép. Não chỉ nhớ sâu khi em chủ động đặt câu hỏi, tự giải thích lại và đem ra thực hành. Từ ngày mai, hãy thử một thay đổi nhỏ: sau mỗi buổi học, viết lại đúng 3 điều quan trọng nhất bằng ngôn ngữ của chính mình.',
+    fx: 'stars',
+    art: { c1: '#f5c451', c2: '#a855f7', c3: '#38bdf8', label: 'SIÊU NĂNG LỰC TỰ HỌC', icon: '🎯' }
+  },
+  {
+    slide_number: 5,
+    tag: 'PHẦN 5 · VŨ KHÍ THỜI ĐẠI',
+    era: 'Cộng Tác Với AI',
+    title: 'AI Không Thay Thế Em — Người Biết Dùng AI Sẽ Làm Điều Đó',
+    quote: '“Bạn không thể ngăn cơn sóng công nghệ ập tới, nhưng bạn có thể học cách lướt trên đỉnh sóng.” — Jon Kabat-Zinn (chuyển thể)',
+    bullets: [
+      '<strong>Dùng AI đúng đạo đức:</strong> Đừng bắt AI làm bài hộ — hãy biến AI thành gia sư riêng 1-kèm-1 kiên nhẫn nhất thế giới.',
+      '<strong>Chất lượng câu hỏi quyết định kết quả:</strong> Người hỏi hời hợt nhận đáp án chung chung; người hỏi sâu sắc nhận lời giải bứt phá.',
+      '<strong>Luôn kiểm chứng và giữ tư duy phản biện:</strong> AI có thể sai rất tự tin — bộ lọc cuối cùng vẫn là cái đầu tỉnh táo của em.'
+    ],
+    cards: [
+      { emoji: '📋', beforeTitle: 'Copy-Paste vô hồn', before: 'Nhờ AI viết hộ bài tập rồi nộp nguyên si mà không đọc lại, không hiểu gì.', afterTitle: 'Gia sư 1-kèm-1', after: 'Nhờ AI giải thích từng bước, ra đề luyện tập và góp ý bài do chính em viết.' },
+      { emoji: '❓', beforeTitle: 'Hỏi mơ hồ, cụt lủn', before: 'Chỉ gõ vài chữ ngắn ngủn rồi chê AI trả lời dở và không chịu thử lại.', afterTitle: 'Đặt đề bài rõ ràng', after: 'Nêu rõ vai trò, bối cảnh, đối tượng và tiêu chí để nhận câu trả lời xuất sắc.' },
+      { emoji: '🙈', beforeTitle: 'Tin tuyệt đối máy móc', before: 'Nghe AI nói gì cũng tin răm rắp, dẫn đến trích dẫn sai kiến thức cơ bản.', afterTitle: 'Kiểm chứng phản biện', after: 'Đối chiếu lại với giáo trình, nguồn uy tín và tự đánh giá bằng lý trí.' },
+      { emoji: '🚀', beforeTitle: 'Làm tay tốn sức', before: 'Mất cả ngày cho việc tổng hợp, dịch thuật, định dạng khô khan lặp đi lặp lại.', afterTitle: 'Tăng tốc sáng tạo', after: 'Để AI lo việc phụ trợ, em dành trí tuệ cho ý tưởng, cảm xúc và chất lượng.' }
+    ],
+    script: 'Thế hệ của các em là thế hệ đầu tiên được lớn lên cùng AI. Đây vừa là thử thách lớn nhất, vừa là món quà lớn nhất! Nếu em dùng AI để lười đi — chép bài hộ, ngừng suy nghĩ — não em sẽ teo lại rất nhanh. Nhưng nếu em dùng AI như một người gia sư túc trực 24/7, giúp em phân tích bài khó, luyện nói tiếng Anh, phản biện ý tưởng thuyết trình, thì em đang sở hữu lợi thế mà thế hệ trước mơ cũng không có.',
+    fx: 'fireworks',
+    art: { c1: '#38bdf8', c2: '#34d399', c3: '#f5c451', label: 'CON NGƯỜI × AI', icon: '🤖' }
+  },
+  {
+    slide_number: 6,
+    tag: 'PHẦN 6 · QUẢN TRỊ BẢN THÂN',
+    era: 'Sức Mạnh Thói Quen',
+    title: 'Kỷ Luật Nhỏ Thắng Cảm Hứng Lớn',
+    quote: '“Bạn không vươn tới đỉnh cao bằng mục tiêu của mình — bạn chỉ rớt xuống đúng ngang tầm hệ thống thói quen của bạn.” — James Clear',
+    bullets: [
+      '<strong>Đừng chờ có hứng mới học:</strong> Cảm hứng giống thời tiết lúc nắng lúc mưa; kỷ luật là lịch trình em giữ được cả ngày mưa.',
+      '<strong>Quy tắc 2 phút bắt đầu:</strong> Ngại học 2 tiếng? Hãy cam kết ngồi vào bàn mở sách đúng 2 phút — đà hành động sẽ tự kéo em đi.',
+      '<strong>Thiết kế môi trường thắng ý chí:</strong> Để điện thoại sang phòng khác khi học dễ hơn gấp 10 lần việc ngồi cạnh mà cố nhịn.'
+    ],
+    cards: [
+      { emoji: '🔥', beforeTitle: 'Hứng lên làm 1 lần', before: 'Hôm nay quyết tâm học 6 tiếng kiệt sức, 5 ngày sau bỏ bẵng hoàn toàn.', afterTitle: 'Đều đặn 1% mỗi ngày', after: 'Duy trì đều 45 phút tập trung mỗi ngày — 1 năm em tiến bộ gấp 37 lần.' },
+      { emoji: '⏰', beforeTitle: 'Nước đến chân mới nhảy', before: 'Dồn bài đến đêm trước kỳ thi, thức trắng uống cà phê rồi vào phòng thi lờ đờ.', afterTitle: 'Chia nhỏ từ sớm', after: 'Lên kế hoạch theo tuần, xử lý việc quan trọng ngay khi mới giao.' },
+      { emoji: '🔕', beforeTitle: 'Vừa học vừa lướt', before: 'Học 10 phút lại ngó điện thoại 5 phút, não bị cắt vụn và không nhớ sâu.', afterTitle: 'Tập trung sâu 25 phút', after: 'Úp máy, tắt mạng, học sâu 25 phút rồi nghỉ 5 phút (kỹ thuật Pomodoro).' },
+      { emoji: '😴', beforeTitle: 'Thức khuya cày game', before: 'Ngủ muộn 2–3 giờ sáng, sáng dậy uể oải, lên lớp ngủ gật mất sạch năng lượng.', afterTitle: 'Ngủ đủ để tỉnh táo', after: 'Đặt giờ ngủ cố định, dậy sớm vận động 15 phút để não sáng suốt cả ngày.' }
+    ],
+    script: 'Ai trong chúng ta cũng từng có khoảnh khắc hừng hực khí thế lúc nửa đêm: “từ mai mình sẽ dậy 5 giờ sáng, học giỏi tiếng Anh, tập gym mỗi ngày!”. Nhưng đến sáng hôm sau thì... tắt báo thức ngủ tiếp. Vì sao? Vì chúng ta dựa vào cảm hứng nhất thời chứ không dựa vào hệ thống thói quen. Đừng cố làm một cú nhảy vọt kiệt sức. Hãy làm những việc thật nhỏ, nhưng làm ĐỀU ĐẶN mỗi ngày. Kỷ luật chính là sự tự do cao nhất.',
+    fx: 'confetti',
+    art: { c1: '#f59e0b', c2: '#34d399', c3: '#38bdf8', label: 'MỖI NGÀY +1%', icon: '📈' }
+  },
+  {
+    slide_number: 7,
+    tag: 'PHẦN 7 · BẢN LĨNH TÂM LÝ',
+    era: 'Vượt Qua Sợ Hãi',
+    title: 'Dám Thất Bại Nhanh Để Trưởng Thành Sớm',
+    quote: '“Tôi không thất bại. Tôi chỉ vừa tìm ra 10.000 cách không hiệu quả.” — Thomas Edison',
+    bullets: [
+      '<strong>Áp lực đồng trang lứa là ảo giác:</strong> Đừng so sánh hậu trường lộn xộn của mình với sân khấu lung linh trên mạng của người khác.',
+      '<strong>Thất bại lúc trẻ là rẻ nhất:</strong> Vấp ngã năm 18–22 tuổi để rút bài học đắt giá hơn nhiều so với đứng yên đến năm 35 tuổi.',
+      '<strong>Công thức đứng dậy:</strong> Cho phép mình buồn 1 ngày → ghi ra 3 bài học thật → quay lại làm phiên bản tốt hơn.'
+    ],
+    cards: [
+      { emoji: '🙈', beforeTitle: 'Sợ người khác cười', before: 'Không dám nói tiếng Anh, không dám thi thuyết trình vì sợ mắc lỗi trước lớp.', afterTitle: 'Dám ngượng vài phút', after: 'Hiểu rằng ai giỏi cũng từng vụng về; dám sai sớm là con đường nhanh nhất để giỏi.' },
+      { emoji: '📊', beforeTitle: 'So sánh độc hại', before: 'Lướt mạng thấy bạn bè thành công liền thấy mình kém cỏi, chán nản và bỏ cuộc.', afterTitle: 'Đua với chính mình', after: 'Chỉ so sánh bản thân hôm nay với chính mình của 3 tháng trước.' },
+      { emoji: '🌧️', beforeTitle: 'Tự trách kiệt quệ', before: 'Rớt 1 môn hay hỏng 1 việc là kết luận mình vô dụng, đóng cửa không gặp ai.', afterTitle: 'Phục hồi bản lĩnh', after: 'Thở sâu, chấp nhận sự thật, phân tích nguyên nhân và thử lại bằng cách mới.' },
+      { emoji: '🎭', beforeTitle: 'Cầu toàn tê liệt', before: 'Đợi mọi thứ hoàn hảo 100% mới dám nộp bài, đăng sản phẩm hay bắt đầu.', afterTitle: 'Hoàn thành trước', after: 'Làm xong phiên bản 1 để nhận phản hồi thật rồi liên tục nâng cấp.' }
+    ],
+    script: 'Có một sự thật rất thú vị: những người đi xa nhất không phải những người chưa từng vấp ngã, mà là những người đứng dậy nhanh nhất. Lúc còn ngồi trên ghế nhà trường là thời điểm an toàn nhất để các em thử nghiệm và mắc lỗi! Thử làm dự án, thử dẫn dắt nhóm, thử nói trước đám đông — sai thì sửa, ngã thì phủi bụi đứng dậy. Đừng vì sợ người ta cười 5 phút mà đánh mất tương lai của chính mình 50 năm.',
+    fx: 'fireworks',
+    art: { c1: '#ef4444', c2: '#f5c451', c3: '#34d399', label: 'BẢN LĨNH ĐỨNG DẬY', icon: '🔥' }
+  },
+  {
+    slide_number: 8,
+    tag: 'PHẦN 8 · GIÁ TRỊ CON NGƯỜI',
+    era: 'Thứ AI Không Có',
+    title: 'Kỹ Năng Mềm & Đạo Đức — Thứ Máy Móc Không Sao Chép Được',
+    quote: '“Người ta có thể quên điều bạn nói, quên điều bạn làm, nhưng không bao giờ quên cảm giác bạn mang lại cho họ.” — Maya Angelou',
+    bullets: [
+      '<strong>Khi kiến thức trở nên rẻ, nhân cách trở nên đắt giá:</strong> AI viết văn hay hơn nhưng không có trái tim để đồng cảm.',
+      '<strong>Chữ Tín là tấm danh thiếp mạnh nhất:</strong> Đúng giờ, giữ lời hứa, không đùn đẩy trách nhiệm — đó là lợi thế hiếm có.',
+      '<strong>Khả năng làm việc cùng người khác:</strong> Lắng nghe thật, phản biện văn minh và tôn trọng sự khác biệt.'
+    ],
+    cards: [
+      { emoji: '🗣️', beforeTitle: 'Nói chỉ để thắng', before: 'Tranh cãi gay gắt, cắt lời bạn bè, muốn chứng minh mình luôn đúng.', afterTitle: 'Lắng nghe thấu hiểu', after: 'Nghe trọn ý người khác, đặt câu hỏi thiện chí để cả hai cùng hiểu đúng.' },
+      { emoji: '⏰', beforeTitle: 'Hẹn giờ cao su', before: 'Trễ deadline nhóm, đến muộn họp câu lạc bộ và luôn có lý do bào chữa.', afterTitle: 'Giữ trọn chữ Tín', after: 'Đến sớm 5 phút, gửi bài đúng hạn, chủ động báo trước nếu gặp sự cố.' },
+      { emoji: '🧍', beforeTitle: 'Đẩy việc cho nhóm', before: 'Trong bài tập nhóm chỉ đứng tên hưởng điểm, ngại nhận phần việc khó.', afterTitle: 'Gánh vác cùng nhau', after: 'Nhận rõ trách nhiệm, hỗ trợ đồng đội khi khó khăn và chia sẻ công lao.' },
+      { emoji: '❤️', beforeTitle: 'Vô cảm, thờ ơ', before: 'Chỉ quan tâm đến lợi ích bản thân, lạnh nhạt với thầy cô, cha mẹ và bạn bè.', afterTitle: 'Tử tế từ tâm', after: 'Sống biết ơn, sẵn sàng giúp đỡ đúng lúc — uy tín thật sẽ tự tìm đến.' }
+    ],
+    script: 'Giữa một thế giới đầy máy móc thông minh, điều gì làm nên giá trị không thể thay thế của một con người? Đó là trái tim ấm, là sự tử tế, là chữ Tín và khả năng kết nối chân thành giữa người với người. Một công ty có thể thuê AI để tính toán nhanh gấp nghìn lần em, nhưng họ luôn cần một người trẻ trung thực, đáng tin cậy, biết lắng nghe và truyền năng lượng tích cực cho tập thể.',
+    fx: 'lotus',
+    art: { c1: '#34d399', c2: '#fde047', c3: '#ec4899', label: 'NHÂN CÁCH & TỬ TẾ', icon: '💎' }
+  },
+  {
+    slide_number: 9,
+    tag: 'PHẦN 9 · BẢN ĐỒ HÀNH ĐỘNG',
+    era: 'Thực Chiến 30 Ngày',
+    title: 'Kế Hoạch 30 Ngày Tái Sinh Chính Mình',
+    quote: '“Hành trình vạn dặm luôn bắt đầu từ một bước chân đầu tiên — và bước chân đó phải diễn ra hôm nay.” — Lão Tử',
+    bullets: [
+      '<strong>Không cần làm tất cả cùng lúc:</strong> Chọn đúng 1 thói quen cốt lõi để rèn trong 30 ngày liên tục.',
+      '<strong>Đo lường bằng dấu tích thật:</strong> Mỗi ngày hoàn thành, đánh 1 dấu ✓ vào lịch — đừng để chuỗi ngày bị đứt.',
+      '<strong>Tìm 1 người đồng hành:</strong> Chia sẻ mục tiêu với 1 người bạn thân để cùng nhắc nhở và động viên nhau.'
+    ],
+    cards: [
+      { emoji: '1️⃣', beforeTitle: 'Tuần 1 · Dọn sạch nhiễu', before: 'Bỏ quên không kiểm soát điện thoại, ngủ muộn, bàn học bừa bộn.', afterTitle: 'Thiết lập nền tảng', after: 'Dọn bàn học, tắt thông báo mạng xã hội, đặt giờ ngủ – giờ dậy cố định.' },
+      { emoji: '2️⃣', beforeTitle: 'Tuần 2 · Rèn tập trung', before: 'Ngồi học lan man hàng giờ nhưng không xong nổi 1 bài tập.', afterTitle: 'Làm sâu mỗi ngày', after: 'Thực hành 2 phiên Pomodoro (25 phút sâu) mỗi ngày cho môn học quan trọng nhất.' },
+      { emoji: '3️⃣', beforeTitle: 'Tuần 3 · Nâng cấp kỹ năng', before: 'Chỉ học bài trên lớp, chưa có công cụ hay kỹ năng bổ trợ nào mới.', afterTitle: 'Thực hành cùng AI', after: 'Mỗi ngày dành 30 phút học ngoại ngữ hoặc kỹ năng số bằng AI như gia sư.' },
+      { emoji: '4️⃣', beforeTitle: 'Tuần 4 · Tạo sản phẩm thật', before: 'Học xong để trong đầu, không ai thấy được sự tiến bộ của mình.', afterTitle: 'Đóng gói & chia sẻ', after: 'Hoàn thành 1 bài thuyết trình/dự án nhỏ và chia sẻ lại bài học cho lớp.' }
+    ],
+    script: 'Nghe hay mà không làm thì 1 tuần sau mọi thứ sẽ quay về như cũ. Vì vậy, đây là bản đồ 30 ngày cực kỳ gọn nhẹ để bất kỳ ai trong khán phòng này cũng làm được ngay tối nay: Tuần 1 dọn sạch yếu tố gây xao nhãng. Tuần 2 rèn 2 phiên tập trung sâu mỗi ngày. Tuần 3 học thêm 1 kỹ năng mới với AI. Tuần 4 biến những gì đã học thành một sản phẩm thật. Chỉ cần 30 ngày nghiêm túc, em sẽ bất ngờ với chính mình!',
+    fx: 'stars',
+    art: { c1: '#38bdf8', c2: '#f5c451', c3: '#10b981', label: 'LỘ TRÌNH 30 NGÀY', icon: '🗺️' }
+  },
+  {
+    slide_number: 10,
+    tag: 'PHẦN 10 · TỔNG KẾT & CAM KẾT',
+    era: 'Khoảnh Khắc Chuyển Hóa',
+    title: 'Thay Đổi Hôm Nay, Làm Chủ Ngày Mai',
+    quote: '“Bạn không cần phải vĩ đại để bắt đầu, nhưng bạn phải bắt đầu để trở nên vĩ đại.” — Zig Ziglar',
+    bullets: [
+      '<strong>3 câu hỏi tự vấn mỗi tối:</strong> Hôm nay mình học được gì mới? Đã dũng cảm thay đổi điều gì? Ngày mai làm tốt hơn ở đâu?',
+      '<strong>Không ai sống thay cuộc đời em:</strong> Cha mẹ và thầy cô chỉ là người dẫn đường — người cầm lái vẫn là chính em.',
+      '<strong>Khoảnh khắc quyết định:</strong> Đừng rời khỏi phòng học này với tay không — hãy mang theo ĐÚNG MỘT cam kết hành động.'
+    ],
+    cards: [
+      { emoji: '🛑', beforeTitle: 'Trì hoãn thêm nữa', before: 'Khép buổi học lại, thấy hay đấy rồi ngày mai vẫn sống y hệt ngày hôm qua.', afterTitle: 'Hành động trong 24h', after: 'Làm ngay 1 việc nhỏ đã hứa trước khi đi ngủ tối nay để tạo đà mới.' },
+      { emoji: '✍️', beforeTitle: 'Ước mơ mơ hồ', before: 'Nghĩ chung chung “sau này mình muốn thành công” nhưng không ghi xuống.', afterTitle: 'Viết rõ cam kết', after: 'Ghi ra giấy 1 thói quen bỏ đi và 1 thói quen bắt đầu trong 30 ngày tới.' },
+      { emoji: '🌱', beforeTitle: 'Đợi hoàn cảnh tốt hơn', before: 'Đổ lỗi cho nhà trường, thời tiết, thiếu tiền hoặc thiếu may mắn.', afterTitle: 'Tự làm chủ 100%', after: 'Tập trung vào điều mình kiểm soát được: thái độ, nỗ lực và sự học hỏi.' },
+      { emoji: '🏆', beforeTitle: 'Bản sao mờ nhạt', before: 'Sống theo kỳ vọng của người khác, sợ khác biệt và tự thu nhỏ mình lại.', afterTitle: 'Phiên bản rực rỡ nhất', after: 'Dám thay đổi, dám bước tới, trở thành phiên bản khiến chính em tự hào!' }
+    ],
+    script: 'Các em thân mến, bài học hôm nay chỉ thật sự có giá trị khi nó bước ra khỏi màn hình này và đi vào cuộc sống của em. Thế giới luôn đổi thay — em chọn đứng yên để bị bỏ lại, hay chọn vươn mình để làm chủ tương lai? Ngay lúc này, hãy chọn lấy một tấm thẻ khiến em chạm cảm xúc nhất, ghi xuống đúng 1 cam kết nhỏ cho 24 giờ tới. Chúc các em luôn dũng cảm thay đổi và tỏa sáng rực rỡ trên hành trình của chính mình!',
+    fx: 'fireworks',
+    art: { c1: '#f5c451', c2: '#34d399', c3: '#ec4899', label: 'LÀM CHỦ TƯƠNG LAI', icon: '🏆' }
+  }
+];
+
+// =========================================================================
+// STATE & INITIALIZATION
+// =========================================================================
+let cur = 0;
+let fontScale = 1.15;
+let tv63Active = false;
+let cardsOnLeft = false;
+let cardTransitionMode = 'auto';
+let scriptExpanded = false;
+let spotlightIdx = 0;
+let spotlightFlipped = false;
+let isSpeaking = false;
+let karaokeTimer = null;
+
+const CARD_MODES_AUTO = ['flip3d', 'zoom', 'curtain', 'shrink', 'halo', 'slide-x', 'slide-y'];
+
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toastBox');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// =========================================================================
+// INLINE SVG ARTWORK GENERATOR (16:9, 100% OFFLINE, ĐẸP SẮC NÉT)
+// =========================================================================
+function buildSlideSvg(s) {
+  const a = s.art || { c1: '#f5c451', c2: '#38bdf8', c3: '#34d399', label: 'THAY ĐỔI', icon: '⚡' };
+  const n = String(s.slide_number).padStart(2, '0');
+  const gid = 'g_' + s.slide_number;
+  return `
+  <svg class="pdf-living-svg" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(s.title)}">
+    <defs>
+      <linearGradient id="${gid}_bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#071229"/>
+        <stop offset="55%" stop-color="#0d1e42"/>
+        <stop offset="100%" stop-color="#040a18"/>
+      </linearGradient>
+      <radialGradient id="${gid}_orb1" cx="72%" cy="28%" r="48%">
+        <stop offset="0%" stop-color="${a.c1}" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="${a.c1}" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${gid}_orb2" cx="22%" cy="76%" r="45%">
+        <stop offset="0%" stop-color="${a.c2}" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="${a.c2}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="${gid}_ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${a.c1}"/>
+        <stop offset="50%" stop-color="${a.c2}"/>
+        <stop offset="100%" stop-color="${a.c3}"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="450" fill="url(#${gid}_bg)"/>
+    <rect width="800" height="450" fill="url(#${gid}_orb1)"/>
+    <rect width="800" height="450" fill="url(#${gid}_orb2)"/>
+    <!-- Grid lines subtle -->
+    <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+      <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+      <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+      <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+      <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+    </g>
+    <!-- Concentric dynamic rings -->
+    <circle cx="400" cy="215" r="142" fill="none" stroke="url(#${gid}_ring)" stroke-width="2" stroke-dasharray="10 8" opacity="0.55"/>
+    <circle cx="400" cy="215" r="106" fill="rgba(255,255,255,0.035)" stroke="${a.c1}" stroke-width="2.5" opacity="0.8"/>
+    <circle cx="400" cy="215" r="76" fill="rgba(7,18,41,0.72)" stroke="${a.c2}" stroke-width="2" opacity="0.9"/>
+    <!-- Floating accent dots -->
+    <circle cx="140" cy="115" r="6" fill="${a.c1}" opacity="0.85"/>
+    <circle cx="670" cy="130" r="8" fill="${a.c2}" opacity="0.75"/>
+    <circle cx="640" cy="330" r="5" fill="${a.c3}" opacity="0.85"/>
+    <circle cx="170" cy="340" r="7" fill="${a.c2}" opacity="0.65"/>
+    <!-- Central Icon -->
+    <text x="400" y="236" text-anchor="middle" font-size="78">${a.icon}</text>
+    <!-- Top Left Badge -->
+    <rect x="28" y="24" width="128" height="36" rx="18" fill="rgba(5,11,26,0.72)" stroke="${a.c1}" stroke-width="1.8"/>
+    <text x="92" y="47" text-anchor="middle" font-size="16" font-weight="900" fill="${a.c1}" font-family="Segoe UI, Arial, sans-serif">TRANG ${n}/10</text>
+    <!-- Bottom Label Pill -->
+    <rect x="210" y="372" width="380" height="44" rx="22" fill="rgba(5,11,26,0.82)" stroke="url(#${gid}_ring)" stroke-width="2"/>
+    <text x="400" y="400" text-anchor="middle" font-size="18" font-weight="900" letter-spacing="2.2" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif">${escapeHtml(a.label)}</text>
+    <!-- Contrast arrows hint -->
+    <text x="128" y="222" text-anchor="middle" font-size="15" font-weight="800" fill="rgba(253,230,138,0.85)" font-family="Segoe UI, Arial, sans-serif">TRƯỚC</text>
+    <text x="672" y="222" text-anchor="middle" font-size="15" font-weight="800" fill="rgba(110,231,183,0.95)" font-family="Segoe UI, Arial, sans-serif">TRỞ THÀNH</text>
+    <line x1="170" y1="216" x2="250" y2="216" stroke="${a.c1}" stroke-width="2" stroke-dasharray="5 5" opacity="0.6"/>
+    <line x1="550" y1="216" x2="620" y2="216" stroke="${a.c2}" stroke-width="2.5" opacity="0.8"/>
+  </svg>`;
+}
+
+// =========================================================================
+// RENDER SLIDE
+// =========================================================================
+function resolvedCardModeForSlide(idx) {
+  if (cardTransitionMode && cardTransitionMode !== 'auto') return cardTransitionMode;
+  return CARD_MODES_AUTO[idx % CARD_MODES_AUTO.length];
+}
+
+function renderSlide() {
+  const s = SLIDES[cur];
+  const host = document.getElementById('slideContainer');
+  if (!s || !host) return;
+  const effMode = resolvedCardModeForSlide(cur);
+  const pad2 = n => String(n).padStart(2, '0');
+
+  const cardsHtml = s.cards.map((c, i) => {
+    const flipClass = i % 2 === 0 ? 'flip-gold-h' : 'flip-jade-v';
+    return `
+      <div class="flip-card-4d ${flipClass} card-enter" style="animation-delay:${i * 75}ms"
+           tabindex="0" onclick="toggleCardFlip(this)"
+           onmousemove="tiltCard4D(event, this)" onmouseleave="resetCardTilt(this)">
+        <div class="flip-card-4d-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-top-row">
+              <span class="flip-pill">TRƯỚC · THẺ ${i + 1}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="flip-emoji-badge">${c.emoji}</span>
+                <button type="button" class="card-act-btn" onclick="event.stopPropagation();openSpotlight(${i}, false)" title="Phóng to nổi bật">🔎</button>
+              </span>
+            </div>
+            <div class="flip-card-title">${escapeHtml(c.beforeTitle)}</div>
+            <div class="flip-card-text">${escapeHtml(c.before)}</div>
+            <div class="flip-card-hint"><span>Chạm để lật chuyển hóa</span><span>➔</span></div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="flip-top-row">
+              <span class="flip-pill">TRỞ THÀNH · THẺ ${i + 1}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="flip-emoji-badge">✨</span>
+                <button type="button" class="card-act-btn" onclick="event.stopPropagation();openSpotlight(${i}, true)" title="Phóng to nổi bật">🔎</button>
+              </span>
+            </div>
+            <div class="flip-card-title">${escapeHtml(c.afterTitle)}</div>
+            <div class="flip-card-text">${escapeHtml(c.after)}</div>
+            <div class="flip-card-hint"><span>Phiên bản mới của em</span><span>✓</span></div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  host.innerHTML = `
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">${escapeHtml(s.tag)} <span class="slide-era-pill">${escapeHtml(s.era)}</span></div>
+        <h1 class="slide-title">${escapeHtml(s.title)}</h1>
+      </div>
+      <div class="slide-index-badge">Trang ${pad2(s.slide_number)} / ${pad2(SLIDES.length)}</div>
+    </div>
+
+    <div class="slide-body-grid ${cardsOnLeft ? 'swapped-cols' : ''}">
+      <div class="left-visual-col">
+        <div class="left-visual-box">
+          <div class="pdf-4d-stage">
+            ${buildSlideSvg(s)}
+            <div class="cinema-light-sweep"></div>
+          </div>
+        </div>
+        <div class="quote-banner">${escapeHtml(s.quote)}</div>
+        <div class="bullet-list">
+          ${s.bullets.map(b => `<div class="bullet-item">${b}</div>`).join('')}
+        </div>
+        <div class="script-audio-box">
+          <div class="audio-bar-top">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:800;color:var(--accent-secondary);">
+              <span class="soundwave-bar ${isSpeaking ? 'active' : ''}" id="inlineSoundwave"><i></i><i></i><i></i><i></i></span>
+              Kịch bản thuyết trình
+            </span>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="pill-btn" style="border:1px solid var(--border-subtle);" onclick="toggleScriptPanel()">${scriptExpanded ? '▲ Ẩn' : '▼ Mở đọc'}</button>
+              <button type="button" class="pill-btn" style="background:rgba(16,185,129,0.2);color:var(--accent-secondary);" onclick="toggleNarration()">${isSpeaking ? '⏸ Dừng' : '▶ Nghe'}</button>
+            </div>
+          </div>
+          <div class="script-expand-text ${scriptExpanded ? 'open' : ''}" id="scriptExpandText">${escapeHtml(s.script)}</div>
+        </div>
+      </div>
+
+      <div class="right-content-box">
+        <div class="flip-section-head">
+          <span>✨ BỘ 4 THẺ LẬT 3D: TRƯỚC ➔ TRỞ THÀNH (Chạm từng thẻ hoặc bấm nút lật tất cả)</span>
+          <button type="button" class="card-act-btn" onclick="flipAllCards4D()">🔄 Lật 4 Thẻ</button>
+        </div>
+        <div class="flip-deck-grid card-mode-${effMode}">
+          ${cardsHtml}
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-page-num-foot">Thay Đổi Hay Là Chết · Học Sinh / Sinh Viên · ${pad2(s.slide_number)}/${pad2(SLIDES.length)}</div>
+    <div class="slide-signature">✦ Mai Hường</div>
+  `;
+
+  updateNavChrome();
+  syncViewportChromeHeights();
+}
+
+function updateNavChrome() {
+  const sel = document.getElementById('slideSelect');
+  if (sel) sel.value = String(cur);
+  const dots = document.getElementById('dotsBar');
+  if (dots) {
+    dots.innerHTML = SLIDES.map((_, i) =>
+      `<span class="dot-item ${i === cur ? 'active' : ''}" onclick="goToSlide(${i})" title="Trang ${i + 1}"></span>`
+    ).join('');
+  }
+  const tp = document.getElementById('teleprompterBox');
+  if (tp) tp.textContent = '🎙️ ' + SLIDES[cur].script;
+  document.querySelectorAll('.thumb-item').forEach((el, i) => el.classList.toggle('active', i === cur));
+}
+
+function populateMenus() {
+  const sel = document.getElementById('slideSelect');
+  if (sel) {
+    sel.innerHTML = SLIDES.map((s, i) =>
+      `<option value="${i}">${String(i + 1).padStart(2, '0')}. ${escapeHtml(s.title)}</option>`
+    ).join('');
+  }
+  const grid = document.getElementById('thumbDrawerGrid');
+  if (grid) {
+    grid.innerHTML = SLIDES.map((s, i) => `
+      <div class="thumb-item ${i === cur ? 'active' : ''}" onclick="goToSlide(${i});toggleThumbDrawer(false);">
+        <div class="thumb-item-num">TRANG ${String(i + 1).padStart(2, '0')} · ${escapeHtml(s.era)}</div>
+        <div class="thumb-item-title">${escapeHtml(s.title)}</div>
+      </div>`).join('');
+  }
+}
+
+// =========================================================================
+// NAVIGATION & CONTROLS
+// =========================================================================
+function goToSlide(idx) {
+  stopNarration();
+  cur = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  renderSlide();
+}
+function nextSlide() {
+  if (cur < SLIDES.length - 1) goToSlide(cur + 1);
+  else { triggerSlideCelebration(); showToast('🎉 Bạn đã hoàn thành cả 10 trang bài giảng!'); }
+}
+function prevSlide() {
+  if (cur > 0) goToSlide(cur - 1);
+  else showToast('Đang ở Trang 01');
+}
+
+function changeStyle(styleName) {
+  document.body.className = 'style-' + styleName;
+  const sel = document.getElementById('styleSelect');
+  if (sel) sel.value = styleName;
+  try { localStorage.setItem('mh_4d_style', styleName); } catch (e) {}
+}
+
+function setCardTransitionMode(mode) {
+  cardTransitionMode = mode || 'auto';
+  const grid = document.querySelector('#slideContainer .flip-deck-grid');
+  if (grid) {
+    grid.className = 'flip-deck-grid card-mode-' + resolvedCardModeForSlide(cur);
+  }
+  showToast('✨ Đã đổi hiệu ứng thẻ: ' + mode);
+}
+
+function changeFontScale(delta) {
+  fontScale = Math.max(0.85, Math.min(1.65, Math.round((fontScale + delta) * 100) / 100));
+  tv63Active = fontScale >= 1.4;
+  applyFontScale();
+}
+function toggleTV63Font() {
+  tv63Active = !tv63Active;
+  fontScale = tv63Active ? 1.45 : 1.15;
+  applyFontScale();
+  showToast(tv63Active ? '📺 Đã bật chế độ chữ lớn chuẩn TV 63 inch (A++ · 145%)' : '↩️ Đã về cỡ chữ chuẩn (115%)');
+}
+function applyFontScale() {
+  document.documentElement.style.setProperty('--font-scale', String(fontScale));
+  const badge = document.getElementById('fontBadge');
+  if (badge) badge.textContent = Math.round(fontScale * 100) + '%';
+  const tvBtn = document.getElementById('btnFontTV');
+  if (tvBtn) tvBtn.classList.toggle('active', tv63Active);
+}
+
+function toggleSwapColumns() {
+  cardsOnLeft = !cardsOnLeft;
+  const grid = document.querySelector('.slide-body-grid');
+  if (grid) grid.classList.toggle('swapped-cols', cardsOnLeft);
+  const btn = document.getElementById('btnSwapCols');
+  if (btn) btn.classList.toggle('active', cardsOnLeft);
+  showToast(cardsOnLeft ? '⇄ Đã chuyển 4 thẻ sang bên TRÁI' : '⇄ Đã chuyển 4 thẻ về bên PHẢI');
+}
+
+function toggleScriptPanel() {
+  scriptExpanded = !scriptExpanded;
+  const box = document.getElementById('scriptExpandText');
+  if (box) box.classList.toggle('open', scriptExpanded);
+  renderSlide();
+}
+
+function toggleThumbDrawer(force) {
+  const dr = document.getElementById('thumbDrawer');
+  if (!dr) return;
+  if (typeof force === 'boolean') dr.classList.toggle('open', force);
+  else dr.classList.toggle('open');
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+}
+
+function syncViewportChromeHeights() {
+  const t = document.getElementById('hudTopbar');
+  const b = document.getElementById('bottomStudioDock');
+  if (t) document.documentElement.style.setProperty('--topbar-h', t.offsetHeight + 'px');
+  if (b) document.documentElement.style.setProperty('--bottomdock-h', b.offsetHeight + 'px');
+}
+window.addEventListener('resize', syncViewportChromeHeights);
+
+// =========================================================================
+// 4D CARD INTERACTIONS & SPOTLIGHT
+// =========================================================================
+function toggleCardFlip(cardEl) {
+  cardEl.classList.toggle('flipped');
+  playTone(cardEl.classList.contains('flipped') ? 660 : 440, 0.08, 'sine', 0.06);
+}
+function flipAllCards4D() {
+  const cards = Array.from(document.querySelectorAll('#slideContainer .flip-card-4d'));
+  if (!cards.length) return;
+  const anyUnflipped = cards.some(c => !c.classList.contains('flipped'));
+  cards.forEach((c, idx) => setTimeout(() => c.classList.toggle('flipped', anyUnflipped), idx * 90));
+  if (anyUnflipped) playTone(587, 0.14, 'triangle', 0.06);
+}
+function tiltCard4D(e, cardEl) {
+  if (window.innerWidth < 900) return;
+  const r = cardEl.getBoundingClientRect();
+  const px = (e.clientX - r.left) / r.width;
+  const py = (e.clientY - r.top) / r.height;
+  const rx = (0.5 - py) * 10;
+  const ry = (px - 0.5) * 10;
+  cardEl.classList.add('tilting');
+  cardEl.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+  cardEl.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+  cardEl.style.setProperty('--sx', (px * 100).toFixed(1) + '%');
+  cardEl.style.setProperty('--sy', (py * 100).toFixed(1) + '%');
+}
+function resetCardTilt(cardEl) {
+  cardEl.classList.remove('tilting');
+  cardEl.style.setProperty('--rx', '0deg');
+  cardEl.style.setProperty('--ry', '0deg');
+  cardEl.style.setProperty('--sx', '50%');
+  cardEl.style.setProperty('--sy', '50%');
+}
+
+function openSpotlight(idx, flipped = false) {
+  spotlightIdx = idx;
+  spotlightFlipped = flipped;
+  renderSpotlight();
+  document.getElementById('cardSpotlightModal').classList.add('open');
+}
+function closeSpotlight() {
+  document.getElementById('cardSpotlightModal').classList.remove('open');
+}
+function stepSpotlightCard(delta) {
+  const len = SLIDES[cur].cards.length;
+  spotlightIdx = (spotlightIdx + delta + len) % len;
+  renderSpotlight();
+}
+function toggleSpotlightSide() {
+  spotlightFlipped = !spotlightFlipped;
+  playTone(spotlightFlipped ? 740 : 480, 0.1, 'sine', 0.07);
+  renderSpotlight();
+}
+function renderSpotlight() {
+  const c = SLIDES[cur].cards[spotlightIdx];
+  if (!c) return;
+  const badge = document.getElementById('spotBadge');
+  const idxLbl = document.getElementById('spotIndexLabel');
+  const face = document.getElementById('spotFaceHost');
+  const hint = document.getElementById('spotHintTxt');
+  badge.textContent = spotlightFlipped ? '✨ TRỞ THÀNH' : '⚠️ TRƯỚC';
+  badge.style.color = spotlightFlipped ? '#34d399' : '#fde047';
+  idxLbl.textContent = `Thẻ ${spotlightIdx + 1}/${SLIDES[cur].cards.length}`;
+  face.className = 'spotlight-face-box ' + (spotlightFlipped ? 'back' : 'front');
+  face.innerHTML = `
+    <div style="font-size:2.4rem;">${spotlightFlipped ? '✨' : c.emoji}</div>
+    <div style="font-size:0.85em;opacity:0.95;">${escapeHtml(spotlightFlipped ? c.afterTitle : c.beforeTitle)}</div>
+    <div style="font-size:0.74em;font-weight:600;max-width:680px;">${escapeHtml(spotlightFlipped ? c.after : c.before)}</div>
+  `;
+  hint.textContent = spotlightFlipped ? 'Đang xem phiên bản Trở Thành của em' : 'Bấm Lật để xem phiên bản Trở Thành';
+}
+
+// =========================================================================
+// SPEECH NARRATION & KARAOKE (OFFLINE WEB SPEECH API)
+// =========================================================================
+function toggleKaraokeBar(force) {
+  const bar = document.getElementById('liveCinemaDubBar');
+  if (!bar) return;
+  if (typeof force === 'boolean') bar.classList.toggle('open', force);
+  else bar.classList.toggle('open');
+}
+function updateKaraokeWords(text, ratio) {
+  const host = document.getElementById('karaokeLineHost');
+  if (!host) return;
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return;
+  const activeIdx = Math.min(words.length - 1, Math.max(0, Math.floor(ratio * words.length)));
+  const start = Math.max(0, activeIdx - 7);
+  const end = Math.min(words.length, start + 22);
+  host.innerHTML =
+    (start > 0 ? '<span class="karaoke-past">… </span>' : '') +
+    `<span class="karaoke-past">${escapeHtml(words.slice(start, activeIdx).join(' '))} </span>` +
+    `<span class="karaoke-active">${escapeHtml(words[activeIdx])}</span>` +
+    `<span> ${escapeHtml(words.slice(activeIdx + 1, end).join(' '))}</span>` +
+    (end < words.length ? '<span class="karaoke-past"> …</span>' : '');
+}
+function toggleNarration() {
+  if (isSpeaking) stopNarration();
+  else startNarration();
+}
+function startNarration() {
+  const text = SLIDES[cur].script;
+  isSpeaking = true;
+  updateSpeakUI();
+  toggleKaraokeBar(true);
+  updateKaraokeWords(text, 0);
+
+  const words = text.split(/\s+/).filter(Boolean);
+  const estMs = Math.max(5000, words.length * 360);
+  const t0 = Date.now();
+  clearInterval(karaokeTimer);
+  karaokeTimer = setInterval(() => {
+    const r = Math.min(0.99, (Date.now() - t0) / estMs);
+    updateKaraokeWords(text, r);
+  }, 160);
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'vi-VN';
+    u.rate = 0.98;
+    const viVoice = window.speechSynthesis.getVoices().find(v => (v.lang || '').toLowerCase().includes('vi'));
+    if (viVoice) u.voice = viVoice;
+    u.onend = () => stopNarration();
+    u.onerror = () => {};
+    try { window.speechSynthesis.speak(u); } catch (e) {}
+    if (!viVoice) showToast('ℹ️ Trình duyệt chưa có giọng đọc vi-VN — đang chạy phụ đề Karaoke tự động.');
+  } else {
+    showToast('ℹ️ Trình duyệt chạy phụ đề Karaoke trực tiếp.');
+  }
+}
+function stopNarration() {
+  isSpeaking = false;
+  clearInterval(karaokeTimer);
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  updateSpeakUI();
+}
+function updateSpeakUI() {
+  const btn = document.getElementById('btnSpeakSlide');
+  if (btn) {
+    btn.classList.toggle('active', isSpeaking);
+    btn.textContent = isSpeaking ? '⏸ Dừng Đọc' : '▶ Thuyết Minh';
+  }
+  const wave = document.getElementById('inlineSoundwave');
+  if (wave) wave.classList.toggle('active', isSpeaking);
+}
+
+// =========================================================================
+// PARTICLE BACKGROUND + FIREWORKS CELEBRATION + WEB AUDIO SFX
+// =========================================================================
+function playTone(freq, dur = 0.12, type = 'sine', vol = 0.05) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!window._ktcsAC) window._ktcsAC = new AC();
+    const ctx = window._ktcsAC;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    g.gain.setValueAtTime(vol, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+(function initParticles() {
+  const c = document.getElementById('particleCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let W, H, pts = [];
+  function resize() {
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < 48; i++) {
+    pts.push({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.25,
+      r: Math.random() * 2 + 0.8, a: Math.random() * 0.5 + 0.18
+    });
+  }
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    const isLight = document.body.classList.contains('style-focus') || document.body.classList.contains('style-sketch');
+    ctx.fillStyle = isLight ? 'rgba(217,119,6,0.22)' : 'rgba(245,196,81,0.5)';
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.globalAlpha = p.a;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+let fxParts = [], fxAnimRunning = false;
+function triggerSlideCelebration() {
+  const c = document.getElementById('fxOverlayCanvas');
+  if (!c) return;
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#f5c451', '#34d399', '#38bdf8', '#f43f5e', '#fde047', '#a855f7'];
+  const bursts = 3;
+  for (let b = 0; b < bursts; b++) {
+    const cx = window.innerWidth * (0.22 + b * 0.28);
+    const cy = window.innerHeight * (0.28 + Math.random() * 0.22);
+    for (let i = 0; i < 34; i++) {
+      const ang = (Math.PI * 2 * i) / 34 + Math.random() * 0.2;
+      const spd = 2.5 + Math.random() * 5.2;
+      fxParts.push({
+        x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
+        life: 1, decay: 0.012 + Math.random() * 0.01,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 3 + Math.random() * 4
+      });
+    }
+  }
+  playTone(523, 0.14, 'triangle', 0.06);
+  setTimeout(() => playTone(659, 0.14, 'triangle', 0.06), 110);
+  setTimeout(() => playTone(784, 0.22, 'triangle', 0.06), 220);
+  if (!fxAnimRunning) runFxLoop();
+}
+function runFxLoop() {
+  fxAnimRunning = true;
+  const c = document.getElementById('fxOverlayCanvas');
+  const ctx = c.getContext('2d');
+  function frame() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    fxParts = fxParts.filter(p => p.life > 0);
+    for (const p of fxParts) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.09; p.life -= p.decay;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    }
+    if (fxParts.length > 0) requestAnimationFrame(frame);
+    else { ctx.clearRect(0, 0, c.width, c.height); fxAnimRunning = false; }
+  }
+  requestAnimationFrame(frame);
+}
+
+// =========================================================================
+// 4D WHITEBOARD DRAWING
+// =========================================================================
+let drawOpen = false, drawTool = 'pen', isDrawing = false, drawHistory = [];
+const dCanvas = document.getElementById('drawCanvas');
+const dCtx = dCanvas.getContext('2d');
+function resizeDrawCanvas() {
+  dCanvas.width = window.innerWidth;
+  dCanvas.height = window.innerHeight;
+}
+resizeDrawCanvas();
+window.addEventListener('resize', resizeDrawCanvas);
+
+function toggleDrawBoard() {
+  drawOpen = !drawOpen;
+  document.getElementById('drawToolbar').classList.toggle('open', drawOpen);
+  document.getElementById('btnToggleDraw').classList.toggle('active', drawOpen);
+  dCanvas.classList.toggle('active', drawOpen && drawTool !== 'laser');
+  if (!drawOpen) document.getElementById('laserDot').style.display = 'none';
+}
+function setDrawTool(tool, btn) {
+  drawTool = tool;
+  document.querySelectorAll('#drawToolbar .pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  dCanvas.classList.toggle('active', drawOpen && tool !== 'laser');
+  if (tool !== 'laser') document.getElementById('laserDot').style.display = 'none';
+}
+function drawUndo() {
+  const prev = drawHistory.pop();
+  dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+  if (prev) dCtx.putImageData(prev, 0, 0);
+}
+function clearDrawBoard() {
+  drawHistory.push(dCtx.getImageData(0, 0, dCanvas.width, dCanvas.height));
+  dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+}
+dCanvas.addEventListener('pointerdown', e => {
+  if (!drawOpen || drawTool === 'laser') return;
+  drawHistory.push(dCtx.getImageData(0, 0, dCanvas.width, dCanvas.height));
+  isDrawing = true;
+  dCtx.beginPath();
+  dCtx.moveTo(e.clientX, e.clientY);
+});
+dCanvas.addEventListener('pointermove', e => {
+  if (!isDrawing) return;
+  const col = document.getElementById('drawColorPick').value;
+  const w = Number(document.getElementById('drawWidthRange').value || 5);
+  dCtx.lineCap = 'round'; dCtx.lineJoin = 'round';
+  if (drawTool === 'eraser') {
+    dCtx.globalCompositeOperation = 'destination-out';
+    dCtx.lineWidth = w * 4;
+  } else if (drawTool === 'highlighter') {
+    dCtx.globalCompositeOperation = 'source-over';
+    dCtx.globalAlpha = 0.25;
+    dCtx.strokeStyle = col;
+    dCtx.lineWidth = w * 3;
+  } else {
+    dCtx.globalCompositeOperation = 'source-over';
+    dCtx.globalAlpha = 1;
+    dCtx.strokeStyle = col;
+    dCtx.lineWidth = w;
+  }
+  dCtx.lineTo(e.clientX, e.clientY);
+  dCtx.stroke();
+  dCtx.globalAlpha = 1;
+  dCtx.globalCompositeOperation = 'source-over';
+});
+window.addEventListener('pointerup', () => { isDrawing = false; });
+window.addEventListener('mousemove', e => {
+  if (drawOpen && drawTool === 'laser') {
+    const dot = document.getElementById('laserDot');
+    dot.style.display = 'block';
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+  }
+});
+
+// =========================================================================
+// KEYBOARD SHORTCUTS
+// =========================================================================
+window.addEventListener('keydown', e => {
+  if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  else if (e.key === 'l' || e.key === 'L') flipAllCards4D();
+  else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+  else if (e.key === 's' || e.key === 'S') toggleScriptPanel();
+  else if (e.key === 'p' || e.key === 'P') triggerSlideCelebration();
+  else if (e.key === 'Escape') { closeSpotlight(); toggleThumbDrawer(false); }
+  else if (e.key === '1') changeStyle('cinema');
+  else if (e.key === '2') changeStyle('sketch');
+  else if (e.key === '3') changeStyle('focus');
+  else if (e.key === '4') changeStyle('halong');
+});
+
+// =========================================================================
+// BOOT
+// =========================================================================
+try {
+  const savedStyle = localStorage.getItem('mh_4d_style');
+  if (savedStyle) changeStyle(savedStyle);
+} catch (e) {}
+populateMenus();
+applyFontScale();
+renderSlide();
+</script>
+</body>
+</html>

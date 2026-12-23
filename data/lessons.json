@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 10:25:31",
+  "updated_at": "2026-12-23 15:30:36",
   "groups": [
     {
       "id": "hoat-dong-trai-nghiem",
@@ -24,6 +24,29 @@
     }
   ],
   "lessons": [
+    {
+      "id": "bai-giang-4d-thay-doi-hay-la-chet",
+      "group_id": "phat-trien-ban-than",
+      "group_name": "Phát Triển Bản Thân & Thân – Tâm – Trí",
+      "title": "Bài Giảng 4D: Thay Đổi Hay Là Chết (Học Sinh / Sinh Viên)",
+      "updated_at": "2026-12-23",
+      "description": "Bài giảng tương tác 4D gồm 10 trang với bộ 4 thẻ lật 3D (Trước -> Trở Thành), hiệu ứng trình chiếu chuẩn TV 63 inch và kịch bản thuyết trình thực tế giúp học sinh, sinh viên vượt vùng an toàn, làm chủ tư duy phát triển và thích nghi thời đại AI.",
+      "summary_tts": "Bài giảng 4D Thay đổi hay là chết của cô Mai Hường dành cho học sinh, sinh viên. Gồm mười trang tương tác trực quan với bốn mươi thẻ lật chuyển hóa, giúp bạn trẻ bước ra khỏi vùng an toàn, làm chủ tư duy phát triển và kỷ luật bản thân.",
+      "html_url": "tai_lieu/html/bai-giang-4d-thay-doi-hay-la-chet.html",
+      "pptx_url": "",
+      "video_url": "",
+      "pdf_url": "",
+      "keywords": [
+        "Phát Triển Bản Thân & Thân – Tâm – Trí",
+        "Bài Giảng 4D",
+        "Thay Đổi Hay Là Chết",
+        "Học sinh",
+        "Sinh viên",
+        "Mai Hường"
+      ],
+      "audio_url": "tai_lieu/audio/lesson_bai-giang-4d-thay-doi-hay-la-chet.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
+    },
     {
       "id": "ren-luyen-than-tam-tri-tinh-thuc",
       "group_id": "phat-trien-ban-than",
