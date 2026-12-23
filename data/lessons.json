@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 00:03:20",
+  "updated_at": "2026-12-23 06:57:40",
   "groups": [
     {
       "id": "hoat-dong-trai-nghiem",
@@ -42,7 +42,9 @@
         "AI",
         "Than Tam Tri",
         "Trai nghiem"
-      ]
+      ],
+      "audio_url": "tai_lieu/audio/lesson_chuyen-de-trai-nghiem-long-biet-on.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
     },
     {
       "id": "ren-luyen-than-tam-tri-tinh-thuc",
@@ -62,7 +64,9 @@
         "AI",
         "Than Tam Tri",
         "Trai nghiem"
-      ]
+      ],
+      "audio_url": "tai_lieu/audio/lesson_ren-luyen-than-tam-tri-tinh-thuc.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
     },
     {
       "id": "lam-chu-tro-ly-ai-thuc-chien",
@@ -82,7 +86,9 @@
         "AI",
         "Than Tam Tri",
         "Trai nghiem"
-      ]
+      ],
+      "audio_url": "tai_lieu/audio/lesson_lam-chu-tro-ly-ai-thuc-chien.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
     }
   ]
 }

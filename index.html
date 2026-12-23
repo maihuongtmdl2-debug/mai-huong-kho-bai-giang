@@ -103,7 +103,7 @@
               </p>
 
               <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-                <button type="button" class="btn btn-cyan" onclick="speakText('hero_intro', 'Xin chào quý thầy cô, các em học sinh và các bạn! Tôi là Mai Hường, nhà giáo với hơn 20 năm gắn bó trên bục giảng. Với niềm say mê học tập và lan tỏa ứng dụng Trí tuệ nhân tạo AI, phát triển Thân Tâm Trí và sống tích cực, tôi xây dựng ngôi nhà số này để sẻ chia các sáng tác âm nhạc, kho tri thức mở và những hành trình trải nghiệm đầy cảm hứng. Chúc bạn luôn tràn đầy năng lượng bình an và niềm vui học tập mỗi ngày!')">
+                <button type="button" class="btn btn-cyan" id="heroListenBtn" onclick="playVietnameseAudio('hero_intro', 'tai_lieu/audio/hero_intro.mp3', 'Lời chào từ Cô giáo Mai Hường', 'Xin chào quý thầy cô, các em học sinh và các bạn! Tôi là Mai Hường, nhà giáo với hơn hai mươi năm gắn bó trên bục giảng.', this)">
                   🔊 Nghe lời chào giọng Việt
                 </button>
                 <a href="https://www.facebook.com/huong.tn.34518" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
@@ -306,13 +306,14 @@
     </div>
   </footer>
 
-  <!-- Thanh hiển thị đọc giọng nói tiếng Việt -->
-  <div class="tts-floating" id="ttsBar" role="status" aria-live="polite">
-    <div style="min-width:0;flex:1;">
-      <div style="font-size:0.76rem;font-weight:800;color:var(--gold);">🔊 ĐANG ĐỌC GIỌNG TIẾNG VIỆT</div>
-      <div id="ttsBarText" style="font-size:0.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+  <!-- Trình phát âm thanh HTML5 chuẩn giọng đọc tiếng Việt (.mp3) trên mọi thiết bị -->
+  <div class="tts-floating" id="ttsBar" role="region" aria-label="Trình phát giọng đọc tiếng Việt">
+    <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:0.35rem;">
+      <div id="ttsBarTitle" style="font-size:0.8rem;font-weight:800;color:var(--gold);">🎙️ Giọng đọc tiếng Việt chuẩn</div>
+      <audio id="vnAudioPlayer" controls preload="none" style="width:100%;height:36px;border-radius:999px;"></audio>
+      <div id="ttsBarText" style="font-size:0.84rem;font-weight:600;color:var(--txt-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none;"></div>
     </div>
-    <button type="button" class="s-btn red" style="flex:0 0 auto;" onclick="stopVoice()">⏹ Dừng đọc</button>
+    <button type="button" class="s-btn red" style="flex:0 0 auto;" onclick="stopVoice()">⏹ Đóng</button>
   </div>
 
   <!-- Cửa sổ Modal Đa Năng (Xem HTML / Xem trước PowerPoint & PDF Google Drive / Xem Video / Lightbox Ảnh Hành Trình) -->

@@ -64,7 +64,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. CHẾ ĐỘ SÁNG/TỐI, CỠ CHỮ A-/A+/A++ & GIỌNG ĐỌC TIẾNG VIỆT
+     1. CHẾ ĐỘ SÁNG/TỐI, CỠ CHỮ A-/A+/A++ & GIỌNG ĐỌC TIẾNG VIỆT CHUẨN (.MP3)
+        - Ưu tiên phát tệp .mp3 Neural tiếng Việt bằng HTML5 <audio>
+        - CẤM TUYỆT ĐỐI fallback sang giọng tiếng Anh hoặc giọng khác vi-VN
+        - Nếu bài chưa có .mp3 và thiết bị cũng không có giọng vi-VN thật -> ẨN NÚT NGHE
      ------------------------------------------------------------------------ */
   function setTheme(mode) {
     const m = mode === 'light' ? 'light' : 'dark';
@@ -95,47 +98,129 @@
     if (!quiet) toast('🔤 Cỡ chữ: ' + Math.round(n * 100) + '%');
   };
 
+  function getStrictVietnameseVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const viOnly = voices.filter(function (v) {
+      const lang = String(v.lang || '').toLowerCase();
+      const name = String(v.name || '').toLowerCase();
+      return (
+        lang.startsWith('vi') ||
+        name.includes('hoaimy') ||
+        name.includes('hoài my') ||
+        name.includes('namminh') ||
+        name.includes('nam minh') ||
+        name.includes('vietnamese')
+      );
+    });
+    if (!viOnly.length) return null;
+    return (
+      viOnly.find(function (v) {
+        return /hoaimy|hoài my|linh|female/i.test(v.name || '');
+      }) || viOnly[0]
+    );
+  }
+  window.getStrictVietnameseVoice = getStrictVietnameseVoice;
+
+  function canPlayVietnamese(audioUrl) {
+    return Boolean((audioUrl && String(audioUrl).trim()) || getStrictVietnameseVoice());
+  }
+  window.canPlayVietnamese = canPlayVietnamese;
+
   window.stopVoice = function () {
     activeVoiceKey = null;
-    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    const player = document.getElementById('vnAudioPlayer');
+    if (player) {
+      player.onerror = null;
+      player.onended = null;
+      try {
+        player.pause();
+        player.currentTime = 0;
+      } catch (e) {}
+    }
+    try {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
     const bar = document.getElementById('ttsBar');
     if (bar) bar.classList.remove('show');
   };
 
-  window.speakText = function (key, content) {
-    if (!('speechSynthesis' in window)) {
-      toast('⚠️ Trình duyệt hiện tại chưa hỗ trợ đọc giọng nói.');
+  function speakWithStrictViBrowserVoice(key, title, content, triggerBtn) {
+    const viVoice = getStrictVietnameseVoice();
+    if (!viVoice) {
+      // CẤM TUYỆT ĐỐI đọc bằng giọng tiếng Anh mặc định -> ẩn nút nghe ngay lập tức
+      window.stopVoice();
+      if (triggerBtn) triggerBtn.style.display = 'none';
       return;
     }
+    const txt = String(content || '').trim();
+    if (!txt) return;
+
+    const player = document.getElementById('vnAudioPlayer');
+    const titleEl = document.getElementById('ttsBarTitle');
+    const bTxt = document.getElementById('ttsBarText');
+    const bar = document.getElementById('ttsBar');
+
+    if (player) player.style.display = 'none';
+    if (titleEl) titleEl.textContent = '🎙️ Giọng đọc tiếng Việt (' + (viVoice.name || 'vi-VN') + '): ' + (title || '');
+    if (bTxt) {
+      bTxt.style.display = 'block';
+      bTxt.textContent = txt;
+    }
+    if (bar) bar.classList.add('show');
+
+    const u = new SpeechSynthesisUtterance(txt);
+    u.voice = viVoice;
+    u.lang = viVoice.lang || 'vi-VN';
+    u.rate = 1.0;
+    activeVoiceKey = key;
+    u.onend = window.stopVoice;
+    u.onerror = window.stopVoice;
+    window.speechSynthesis.speak(u);
+  }
+
+  window.playVietnameseAudio = function (key, audioUrl, title, fallbackText, triggerBtn) {
     if (activeVoiceKey === key) {
       window.stopVoice();
       return;
     }
     window.stopVoice();
-    const txt = String(content || '').trim();
-    if (!txt) return;
 
-    const u = new SpeechSynthesisUtterance(txt);
-    u.lang = 'vi-VN';
-    u.rate = 1.0;
-    const vs = (window.speechSynthesis.getVoices() || []).filter(function (v) {
-      return (v.lang || '').toLowerCase().startsWith('vi');
-    });
-    const fem = vs.find(function (v) {
-      const nm = (v.name || '').toLowerCase();
-      return nm.includes('hoaimy') || nm.includes('linh') || nm.includes('female');
-    });
-    if (fem || vs[0]) u.voice = fem || vs[0];
-
-    activeVoiceKey = key;
-    const bar = document.getElementById('ttsBar');
+    const cleanUrl = String(audioUrl || '').trim();
+    const player = document.getElementById('vnAudioPlayer');
+    const titleEl = document.getElementById('ttsBarTitle');
     const bTxt = document.getElementById('ttsBarText');
-    if (bTxt) bTxt.textContent = txt;
-    if (bar) bar.classList.add('show');
+    const bar = document.getElementById('ttsBar');
 
-    u.onend = window.stopVoice;
-    u.onerror = window.stopVoice;
-    window.speechSynthesis.speak(u);
+    if (cleanUrl && player) {
+      activeVoiceKey = key;
+      player.style.display = 'block';
+      if (bTxt) bTxt.style.display = 'none';
+      if (titleEl) titleEl.textContent = '🎙️ Giọng đọc tiếng Việt chuẩn: ' + (title || '');
+      if (bar) bar.classList.add('show');
+
+      player.onerror = null;
+      player.src = cleanUrl;
+      player.onerror = function () {
+        player.onerror = null;
+        speakWithStrictViBrowserVoice(key, title, fallbackText, triggerBtn);
+      };
+      player.onended = function () {
+        activeVoiceKey = null;
+      };
+      const playPromise = player.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function () {
+          // Nếu tệp MP3 không tồn tại -> chỉ dùng giọng vi-VN thật, nếu không có thì ẩn nút
+          if (player.error) {
+            speakWithStrictViBrowserVoice(key, title, fallbackText, triggerBtn);
+          }
+        });
+      }
+      return;
+    }
+
+    speakWithStrictViBrowserVoice(key, title, fallbackText, triggerBtn);
   };
 
   /* ------------------------------------------------------------------------
@@ -649,7 +734,12 @@
 
     grid.innerHTML = filtered
       .map(function (it) {
-        const tts = it.summary_tts || (it.title + '. ' + (it.description || ''));
+        const showListen = canPlayVietnamese(it.audio_url);
+        const listenHtml = showListen
+          ? '<div>' +
+            '<button type="button" class="s-btn ghost" style="width:auto;padding:0.38rem 0.78rem;font-size:0.78rem;" onclick="speakLessonItem(\'' + esc(it.id) + '\', this)">🔊 Nghe tóm tắt tiếng Việt</button>' +
+            '</div>'
+          : '';
         return (
           '<article class="lesson-item-card">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
@@ -658,9 +748,7 @@
           '</div>' +
           '<h3 class="card-h3" style="font-size:1.12rem;">' + esc(it.title) + '</h3>' +
           '<p class="card-p">' + esc(it.description) + '</p>' +
-          '<div>' +
-          '<button type="button" class="s-btn ghost" style="width:auto;padding:0.38rem 0.78rem;font-size:0.78rem;" onclick="speakLessonItem(\'' + esc(it.id) + '\')">🔊 Nghe tóm tắt giọng Việt</button>' +
-          '</div>' +
+          listenHtml +
           '<div class="action-row">' +
           buildSmartDocumentButtons(it) +
           '</div>' +
@@ -675,10 +763,16 @@
     renderKnowledgeView();
   };
 
-  window.speakLessonItem = function (id) {
+  window.speakLessonItem = function (id, btnEl) {
     const it = knowledgeLessons.find(function (x) { return x.id === id; });
     if (!it) return;
-    window.speakText('lesson_' + id, it.summary_tts || (it.title + '. ' + it.description));
+    window.playVietnameseAudio(
+      'lesson_' + id,
+      it.audio_url || '',
+      it.title,
+      it.summary_tts || (it.title + '. ' + (it.description || '')),
+      btnEl
+    );
   };
 
   /* ------------------------------------------------------------------------
@@ -775,6 +869,13 @@
           })
           .join('');
 
+        const showJourneyListen = canPlayVietnamese(entry.audio_url);
+        const journeyListenHtml = showJourneyListen
+          ? '<div style="margin-bottom:1.15rem;">' +
+            '<button type="button" class="s-btn ghost" style="width:auto;padding:0.42rem 0.88rem;font-size:0.8rem;" onclick="speakJourneyById(\'' + esc(entry.id) + '\', this)">🔊 Nghe đọc bài nhật ký cảm nhận</button>' +
+            '</div>'
+          : '';
+
         return (
           '<article class="magazine-article" id="jart-' + esc(entry.id) + '">' +
           '<div class="article-meta-bar">' +
@@ -783,9 +884,7 @@
           '</div>' +
           '<h2 class="article-title">' + esc(entry.title) + '</h2>' +
           '<p class="article-body">' + esc(entry.content) + '</p>' +
-          '<div style="margin-bottom:1.15rem;">' +
-          '<button type="button" class="s-btn ghost" style="width:auto;padding:0.42rem 0.88rem;font-size:0.8rem;" onclick="speakJourneyById(\'' + esc(entry.id) + '\')">🔊 Nghe đọc bài nhật ký cảm nhận</button>' +
-          '</div>' +
+          journeyListenHtml +
           '<div class="article-photos-grid">' +
           photosHtml +
           '</div>' +
@@ -795,10 +894,16 @@
       .join('');
   }
 
-  window.speakJourneyById = function (id) {
+  window.speakJourneyById = function (id, btnEl) {
     const e = journeyEntries.find(function (x) { return x.id === id; });
     if (!e) return;
-    window.speakText('journey_' + id, e.title + '. Ngày ' + fmtDateVN(e.event_date) + ' tại ' + e.location + '. ' + e.content);
+    window.playVietnameseAudio(
+      'journey_' + id,
+      e.audio_url || '',
+      e.title,
+      e.title + '. Ngày ' + fmtDateVN(e.event_date) + ' tại ' + e.location + '. ' + e.content,
+      btnEl
+    );
   };
 
   /* ------------------------------------------------------------------------
@@ -864,7 +969,11 @@
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); };
+      window.speechSynthesis.onvoiceschanged = function () {
+        window.speechSynthesis.getVoices();
+        renderKnowledgeView();
+        renderJourneyMagazine();
+      };
     }
 
     bindListeners();

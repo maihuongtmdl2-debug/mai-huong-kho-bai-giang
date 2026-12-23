@@ -1,5 +1,5 @@
 window.__MAI_HUONG_JOURNEY__ = {
-  "updated_at": "2026-12-23 00:03:20",
+  "updated_at": "2026-12-23 06:57:40",
   "groups": [
     "Học tập & Đào tạo AI (Thầy Trần Khánh Tư)",
     "Hành trình Xuyên Việt – Đời Mới XAI (Thầy Tuấn Tử Tế Từ Tâm)"
@@ -25,7 +25,9 @@ window.__MAI_HUONG_JOURNEY__ = {
           "src": "anh/web/anh_4.jpg",
           "caption": "Dấu ấn đáng nhớ cùng cộng đồng học tập tinh hoa — khẳng định tinh thần chủ động học hỏi không ngừng ở mọi lứa tuổi."
         }
-      ]
+      ],
+      "audio_url": "tai_lieu/audio/journey_hoc-tap-ai-offline-thay-tran-khanh-tu.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
     },
     {
       "id": "nhung-buoi-dao-tao-ai-truyen-lua",
@@ -43,7 +45,9 @@ window.__MAI_HUONG_JOURNEY__ = {
           "src": "anh/web/anh_10.jpg",
           "caption": "Niềm vui kết nối, hướng dẫn thực hành tạo video bằng AI dễ hiểu và lan tỏa tinh thần làm chủ công nghệ cùng mọi người."
         }
-      ]
+      ],
+      "audio_url": "tai_lieu/audio/journey_nhung-buoi-dao-tao-ai-truyen-lua.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
     },
     {
       "id": "tuong-dai-quang-trung-hanh-trinh-xuyen-viet",
@@ -57,7 +61,9 @@ window.__MAI_HUONG_JOURNEY__ = {
           "src": "anh/web/anh_5.jpg",
           "caption": "Khoảnh khắc tự hào cùng Thầy Tuấn Tử Tế Từ Tâm và cộng đồng lớp Đời Mới XAI tại Tượng đài Quang Trung trong hành trình Xuyên Việt."
         }
-      ]
+      ],
+      "audio_url": "tai_lieu/audio/journey_tuong-dai-quang-trung-hanh-trinh-xuyen-viet.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
     },
     {
       "id": "binh-minh-chay-bo-ben-song-hoai-hoi-an",
@@ -71,7 +77,9 @@ window.__MAI_HUONG_JOURNEY__ = {
           "src": "anh/web/anh_8.jpg",
           "caption": "Khoảnh khắc chạy bộ buổi sáng sớm tràn đầy năng lượng cùng Thầy Tuấn Tử Tế Từ Tâm và anh chị em lớp Đời Mới XAI bên Sông Hoài, Phố cổ Hội An."
         }
-      ]
+      ],
+      "audio_url": "tai_lieu/audio/journey_binh-minh-chay-bo-ben-song-hoai-hoi-an.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
     },
     {
       "id": "thanh-co-quang-tri-khoanh-khac-lang-dong-biet-on",
@@ -85,7 +93,9 @@ window.__MAI_HUONG_JOURNEY__ = {
           "src": "anh/web/anh_6.jpg",
           "caption": "Cộng đồng học tập Đời Mới XAI cùng Thầy Tuấn Tử Tế Từ Tâm trong chuyến viếng thăm vô cùng ý nghĩa tại Thành cổ Quảng Trị."
         }
-      ]
+      ],
+      "audio_url": "tai_lieu/audio/journey_thanh-co-quang-tri-khoanh-khac-lang-dong-biet-on.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
     }
   ]
 };
