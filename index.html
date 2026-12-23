@@ -248,7 +248,23 @@
           <button type="button" class="chip" data-fmt="html">🌐 HTML tương tác</button>
           <button type="button" class="chip" data-fmt="pptx">📊 PowerPoint</button>
           <button type="button" class="chip" data-fmt="video">🎬 Video</button>
+          <button type="button" data-fmt="doc" class="chip">📝 Word (.docx)</button>
           <button type="button" class="chip" data-fmt="pdf">📄 PDF / Bản trình bày</button>
+          <button type="button" data-fmt="image" class="chip">🖼️ Ảnh</button>
+        </div>
+        <div class="drive-sync-banner" id="driveSyncBanner" style="display:none;">
+          <div class="drive-sync-info">
+            <span class="drive-live-dot"></span>
+            <span id="driveSyncStatusText">Đồng bộ trực tiếp từ Google Drive: 9 Chủ đề (20 học liệu)</span>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="s-btn cyan-outline" style="flex:0 0 auto;padding:0.38rem 0.78rem;" onclick="refreshTraiNghiemFromDrive(true)">
+              🔄 Làm mới từ Google Drive
+            </button>
+            <a href="https://drive.google.com/drive/folders/19FKyobnWOwrnRLa4bhkr5deqThB1ootR" target="_blank" rel="noopener noreferrer" class="s-btn ghost" style="flex:0 0 auto;padding:0.38rem 0.78rem;">
+              📂 Thư mục Drive công khai ↗
+            </a>
+          </div>
         </div>
       </div>
 
@@ -335,6 +351,7 @@
   <div class="toast-pop" id="toastPop"></div>
 
   <!-- Dữ liệu dự phòng khi mở trực tiếp file:// trên máy tính -->
+  <script src="data/config_cache.js"></script>
   <script src="data/media_meta_cache.js"></script>
   <script src="data/creations_cache.js"></script>
   <script src="data/lessons_cache.js"></script>

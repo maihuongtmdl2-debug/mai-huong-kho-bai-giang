@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="cyber-edu">
+<head><script data-vi-guard="1">(function(){if(!("speechSynthesis"in window))return;var orig=window.speechSynthesis.speak.bind(window.speechSynthesis);window.speechSynthesis.speak=function(u){var vs=window.speechSynthesis.getVoices()||[];var vi=vs.find(function(v){var l=String(v.lang||"").toLowerCase(),n=String(v.name||"").toLowerCase();return l.indexOf("vi")===0||n.indexOf("hoaimy")!==-1||n.indexOf("namminh")!==-1||n.indexOf("vietnam")!==-1;});if(!vi){window.speechSynthesis.cancel();if(u&&typeof u.onend==="function"){try{u.onend();}catch(e){}}return;}u.voice=vi;u.lang=vi.lang||"vi-VN";orig(u);};})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bức Thư Từ Cổng Doanh Nghiệp | Bài Giảng Tương Tác THPT</title>
+  <!-- Google Fonts hỗ trợ 100% dấu tiếng Việt sắc nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Lora:ital,wght@0,600;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. HỆ THỐNG BIẾN GIAO DIỆN & 5 BẢNG MÀU CHUẨN MÁY CHIẾU LỚP HỌC
+       ========================================================================== */
+    :root {
+      --font-scale: 1.04;
+      --font-main: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Theme mặc định: Điện ảnh tối tương phản cao (cyber-edu) */
+      --bg-page: #070d1f;
+      --bg-gradient: radial-gradient(circle at 15% 15%, #132554 0%, #070d1f 55%, #040814 100%);
+      --surface: rgba(15, 25, 52, 0.86);
+      --surface-solid: #111c3a;
+      --surface-elevated: rgba(24, 39, 78, 0.94);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --gold: #fbbf24;
+      --success: #10b981;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.22);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --topbar-bg: rgba(7, 13, 31, 0.88);
+    }
+
+    /* Theme 2: Xanh thiên nhiên dịu mắt */
+    [data-theme="nature-fresh"] {
+      --bg-page: #ecfdf5;
+      --bg-gradient: radial-gradient(circle at 10% 10%, #d1fae5 0%, #f0fdf4 50%, #e0f2fe 100%);
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-elevated: #f0fdf4;
+      --text-main: #064e3b;
+      --text-muted: #3f6258;
+      --accent: #059669;
+      --accent-2: #d97706;
+      --accent-glow: rgba(5, 150, 105, 0.25);
+      --gold: #d97706;
+      --success: #047857;
+      --danger: #dc2626;
+      --border: rgba(5, 150, 105, 0.22);
+      --shadow: 0 14px 36px rgba(6, 78, 59, 0.12);
+      --topbar-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Theme 3: Sổ tay Sketchnote ban ngày */
+    [data-theme="sketchnote"] {
+      --font-main: 'Patrick Hand', 'Be Vietnam Pro', cursive, sans-serif;
+      --bg-page: #fdf6e3;
+      --bg-gradient: radial-gradient(circle at 80% 10%, #fef3c7 0%, #fdf6e3 60%, #faebd7 100%);
+      --surface: #fffdf7;
+      --surface-solid: #fffdf7;
+      --surface-elevated: #fef9e7;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #ea580c;
+      --accent-glow: rgba(37, 99, 235, 0.2);
+      --gold: #ca8a04;
+      --success: #15803d;
+      --danger: #dc2626;
+      --border: rgba(30, 41, 59, 0.35);
+      --shadow: 4px 5px 0px rgba(30, 41, 59, 0.2);
+      --topbar-bg: rgba(253, 246, 227, 0.95);
+    }
+
+    /* Theme 4: Năng động học đường Gen Z */
+    [data-theme="anime-school"] {
+      --bg-page: #1b1035;
+      --bg-gradient: linear-gradient(135deg, #1b1035 0%, #2e1065 45%, #1e1b4b 100%);
+      --surface: rgba(46, 22, 92, 0.85);
+      --surface-solid: #2b1557;
+      --surface-elevated: rgba(68, 35, 130, 0.92);
+      --text-main: #fdf4ff;
+      --text-muted: #d8b4fe;
+      --accent: #f472b6;
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(244, 114, 182, 0.35);
+      --gold: #fde047;
+      --success: #34d399;
+      --danger: #fb7185;
+      --border: rgba(244, 114, 182, 0.28);
+      --shadow: 0 18px 40px rgba(15, 5, 36, 0.55);
+      --topbar-bg: rgba(27, 16, 53, 0.9);
+    }
+
+    /* Theme 5: Cổ điển trang trọng */
+    [data-theme="classic-academy"] {
+      --font-main: 'Be Vietnam Pro', sans-serif;
+      --bg-page: #f8fafc;
+      --bg-gradient: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-solid: #ffffff;
+      --surface-elevated: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-2: #b45309;
+      --accent-glow: rgba(29, 78, 216, 0.22);
+      --gold: #b45309;
+      --success: #047857;
+      --danger: #b91c1c;
+      --border: rgba(15, 23, 42, 0.16);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+      --topbar-bg: rgba(248, 250, 252, 0.94);
+    }
+
+    /* ==========================================================================
+       2. RESET & BỐ CỤC CHUNG (RESPONSIVE + SCROLL-SNAP)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(15px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-page);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow: hidden;
+      line-height: 1.55;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    /* Thanh công cụ trên cùng */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      padding: 0.25rem 0.55rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn, .theme-select {
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.38rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-height: 36px;
+    }
+
+    .tool-btn:hover, .theme-select:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .tool-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .tool-btn.download-btn {
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: #fff;
+      border: none;
+    }
+
+    /* Thanh điều hướng chấm tròn bên phải */
+    .side-nav {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 850;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--topbar-bg);
+      padding: 10px 7px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .side-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.45;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .side-dot:hover, .side-dot.active {
+      opacity: 1;
+      background: var(--accent);
+      transform: scale(1.3);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .side-dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--surface-solid);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    .side-dot:hover::before {
+      opacity: 1;
+    }
+
+    /* Vùng cuộn 8 trạm (Scroll-Snap) */
+    #slides-container {
+      height: 100vh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .slide {
+      min-height: 100vh;
+      width: 100%;
+      scroll-snap-align: start;
+      padding: 5.2rem 3.4rem 5.4rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slide-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Thanh điều khiển dưới cùng */
+    .bottom-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 880;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--topbar-bg);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .dock-btn {
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.42rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 36px;
+    }
+
+    .dock-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .dock-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--accent);
+      min-width: 95px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       3. COMPONENT & TYPOGRAPHY DÙNG CHUNG
+       ========================================================================== */
+    .station-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.85rem;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.6rem;
+    }
+
+    .slide-title {
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-title span.highlight {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .slide-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 820px;
+      margin-bottom: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.65rem 1.2rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 8px 20px var(--accent-glow);
+      min-height: 44px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem 1rem;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 42px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    /* ==========================================================================
+       4. HIỆU ỨNG CHUYỂN ĐỘNG SVG & CSS KEYFRAMES
+       ========================================================================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes shipRock {
+      0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+      50% { transform: rotate(2.5deg) translateY(-5px); }
+    }
+
+    @keyframes waveShift {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-40px); }
+    }
+
+    @keyframes spinGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px var(--accent)); }
+      50% { filter: drop-shadow(0 0 16px var(--gold)); }
+    }
+
+    .anim-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .anim-ship { transform-origin: 50% 70%; animation: shipRock 3.6s ease-in-out infinite; }
+    .anim-wave { animation: waveShift 3s linear infinite; }
+    .anim-gear { transform-box: fill-box; transform-origin: center; animation: spinGear 6s linear infinite; }
+    .anim-gear-rev { transform-box: fill-box; transform-origin: center; animation: spinGear 6s linear infinite reverse; }
+
+    /* ==========================================================================
+       5. STYLE RIÊNG CHO TỪNG TRẠM
+       ========================================================================== */
+    /* Trạm 1: So sánh + Vòng quay gọi tên */
+    .compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 0.8rem;
+    }
+
+    .world-card {
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+    }
+
+    .world-card.school { border-left: 4px solid #38bdf8; }
+    .world-card.enterprise { border-left: 4px solid #f59e0b; }
+
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 245px;
+      height: 245px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid var(--gold);
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+    }
+
+    #wheel-svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.18, 1);
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.35));
+    }
+
+    .wheel-result {
+      width: 100%;
+      text-align: center;
+      padding: 0.65rem;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px dashed var(--gold);
+      font-weight: 800;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-input {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    /* Trạm 2: 6 Trụ cột kỷ luật */
+    .pillar-card {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      border-top: 4px solid var(--accent);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 40px var(--accent-glow);
+    }
+
+    .pillar-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .pillar-num {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 2rem;
+      font-weight: 900;
+      opacity: 0.13;
+    }
+
+    .pillar-cta {
+      margin-top: auto;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Modal chi tiết Trạm 2 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface-solid);
+      color: var(--text-main);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
+      position: relative;
+      animation: modalPop 0.28s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quote-banner {
+      margin: 0.9rem 0;
+      padding: 0.85rem 1rem;
+      border-left: 4px solid var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      border-radius: 0 12px 12px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+    }
+
+    /* Trạm 3: Phòng mô phỏng Slider */
+    .sim-slider-wrap {
+      margin: 0.8rem 0;
+      padding: 0.8rem;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin-top: 0.45rem;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .metric-pill {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .metric-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Trạm 4: Thẻ lật 3D */
+    .flip-card {
+      perspective: 1100px;
+      height: 235px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 1.1rem;
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .flip-front {
+      background: var(--surface);
+    }
+
+    .flip-front.red-line {
+      border-color: rgba(239, 68, 68, 0.65);
+      background: linear-gradient(150deg, var(--surface) 40%, rgba(239, 68, 68, 0.16) 100%);
+    }
+
+    .flip-back {
+      background: var(--surface-elevated);
+      border-color: var(--gold);
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    .red-badge {
+      display: inline-block;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 99px;
+      animation: pulseRed 2s infinite;
+    }
+
+    /* Trạm 5: Trò chơi phân loại */
+    .sort-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .drop-zone {
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      border: 2px dashed var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-height: 290px;
+      transition: var(--transition);
+    }
+
+    .drop-zone.stay-zone { border-color: rgba(16, 185, 129, 0.55); }
+    .drop-zone.fire-zone { border-color: rgba(239, 68, 68, 0.55); }
+    .drop-zone.drag-over { transform: scale(1.02); background: var(--surface-elevated); }
+
+    .sort-active-card {
+      background: var(--surface-elevated);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      text-align: center;
+      cursor: grab;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      min-height: 240px;
+    }
+
+    .sorted-chip {
+      font-size: 0.8rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border-left: 3px solid var(--success);
+      font-weight: 600;
+    }
+
+    .sorted-chip.bad {
+      border-left-color: var(--danger);
+    }
+
+    /* Trạm 6: Đấu trường Quiz */
+    .quiz-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hud-pill {
+      padding: 0.4rem 0.85rem;
+      border-radius: 99px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-top: 0.9rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 0.95rem 1.05rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      min-height: 54px;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--success);
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: var(--danger);
+    }
+
+    /* Trạm 7: 3 Cơ chế & Hít thở 4-4-4-4 */
+    .breath-ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .breath-circle {
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(37, 99, 235, 0.15));
+      border: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      transition: transform 3.8s ease-in-out, border-color 0.5s ease, box-shadow 0.5s ease;
+      box-shadow: 0 0 25px var(--accent-glow);
+    }
+
+    .phone-vault {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+      min-height: 42px;
+      padding: 0.45rem;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px dashed var(--accent);
+      align-items: center;
+    }
+
+    /* Trạm 8: Nghi thức tuyên thệ & Chứng nhận */
+    .oath-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 0.9rem 0;
+    }
+
+    .oath-line {
+      padding: 0.85rem 1.1rem;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      transition: all 0.4s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .oath-line.glowing {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.22);
+      transform: scale(1.02);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.45);
+      color: var(--gold);
+    }
+
+    .sig-canvas {
+      width: 100%;
+      height: 115px;
+      background: #ffffff;
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+    }
+
+    .cert-preview {
+      border: 3px double var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      background: linear-gradient(145deg, var(--surface-solid), rgba(245, 158, 11, 0.12));
+      text-align: center;
+      position: relative;
+    }
+
+    /* Toast thông báo không dùng alert() */
+    #toast-box {
+      position: fixed;
+      top: 74px;
+      right: 18px;
+      z-index: 1500;
+      max-width: 350px;
+      background: var(--surface-solid);
+      color: var(--text-main);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      box-shadow: var(--shadow);
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateX(30px);
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    #toast-box.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Canvas pháo hoa toàn màn hình */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1400;
+    }
+
+    /* ==========================================================================
+       6. RESPONSIVE CHO MOBILE & TABLET
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .sort-stage, .quiz-options, .compare-box {
+        grid-template-columns: 1fr;
+      }
+      .slide {
+        padding: 6.2rem 1rem 5.4rem 1rem;
+      }
+      .side-nav {
+        display: none;
+      }
+      .drop-zone {
+        min-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas hiệu ứng pháo hoa chúc mừng -->
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- Hộp thông báo Toast (thay thế hoàn toàn alert/confirm) -->
+  <div id="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- Thanh công cụ giáo viên trên cùng -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">HĐTN – HN THPT</span>
+      <span>Kỷ Luật Lao Động Doanh Nghiệp</span>
+    </div>
+
+    <div class="toolbar-controls">
+      <select id="theme-select" class="theme-select" aria-label="Chọn giao diện" onchange="window.setTheme(this.value)">
+        <option value="cyber-edu">🌌 Điện Ảnh Tối</option>
+        <option value="nature-fresh">🌿 Xanh Thiên Nhiên</option>
+        <option value="sketchnote">📐 Sổ Tay Sketchnote</option>
+        <option value="anime-school">🎨 Năng Động Học Đường</option>
+        <option value="classic-academy">🏛️ Cổ Điển Trang Trọng</option>
+      </select>
+
+      <button class="tool-btn" onclick="window.setFontScale(0.92)" title="Thu nhỏ chữ">A-</button>
+      <button class="tool-btn active" id="font-mid-btn" onclick="window.setFontScale(1.04)" title="Cỡ chữ chuẩn">A+</button>
+      <button class="tool-btn" onclick="window.setFontScale(1.2)" title="Phóng to chữ máy chiếu">A++</button>
+
+      <button class="tool-btn" id="ambient-btn" onclick="window.toggleAmbientAudio()" title="Nhạc nền tập trung sóng Alpha">🎵 Nhạc Nền: Tắt</button>
+      <button class="tool-btn" id="stop-tts-btn" onclick="window.stopSpeech()" title="Dừng giọng đọc">🔇 Dừng Đọc</button>
+      <button class="tool-btn download-btn" onclick="window.downloadLecture()" title="Tải bài giảng HTML về máy">💾 Tải Bài Giảng V01</button>
+    </div>
+  </header>
+
+  <!-- Thanh chấm điều hướng 8 trạm bên phải -->
+  <nav class="side-nav" aria-label="Điều hướng 8 trạm">
+    <button class="side-dot active" data-slide="0" data-label="1. Bức Thư & Vòng Quay" onclick="window.goToSlide(0)"></button>
+    <button class="side-dot" data-slide="1" data-label="2. 6 Trụ Cột Kỷ Luật" onclick="window.goToSlide(1)"></button>
+    <button class="side-dot" data-slide="2" data-label="3. Mô Phỏng Domino" onclick="window.goToSlide(2)"></button>
+    <button class="side-dot" data-slide="3" data-label="4. Lật Mở 3 Lằn Ranh Đỏ" onclick="window.goToSlide(3)"></button>
+    <button class="side-dot" data-slide="4" data-label="5. Trọng Dụng Hay Đào Thải" onclick="window.goToSlide(4)"></button>
+    <button class="side-dot" data-slide="5" data-label="6. Đấu Trường Bản Lĩnh" onclick="window.goToSlide(5)"></button>
+    <button class="side-dot" data-slide="6" data-label="7. 3 Cơ Chế & Tỉnh Thức" onclick="window.goToSlide(6)"></button>
+    <button class="side-dot" data-slide="7" data-label="8. Tuyên Thệ & Cam Kết" onclick="window.goToSlide(7)"></button>
+  </nav>
+
+  <!-- Vùng nội dung chính gồm 8 trạm tương tác -->
+  <main id="slides-container">
+
+    <!-- ======================================================================
+         TRẠM 1: BỨC THƯ TỪ CỔNG DOANH NGHIỆP & VÒNG QUAY GỌI TÊN
+         ====================================================================== -->
+    <section class="slide" id="slide-0">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 01 / 08 • Khởi Động Thực Chiến</div>
+        <h1 class="slide-title">Bức Thư Từ Cổng Doanh Nghiệp: <span class="highlight">Trọng Dụng Hay Đào Thải?</span></h1>
+        <p class="slide-subtitle">Sự thật trần trụi từ người trực tiếp trả lương dành cho tuổi 16–18: Khi bước qua cánh cổng trường học, bạn không còn là “khách hàng” mà trở thành “đối tác lao động” trên một con tàu vượt sóng ra khơi.</p>
+
+        <div class="grid-2">
+          <!-- Cột trái: Minh họa SVG 2 thế giới -->
+          <div class="card">
+            <svg viewBox="0 0 600 245" width="100%" height="auto" aria-label="So sánh trường học và con tàu doanh nghiệp">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.22" />
+                </linearGradient>
+                <linearGradient id="shipGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#ea580c" />
+                </linearGradient>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.8" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              <!-- Nền khung -->
+              <rect x="6" y="6" width="588" height="233" rx="18" fill="url(#skyGrad)" stroke="currentColor" stroke-opacity="0.18" />
+
+              <!-- Bên trái: Trường học -->
+              <g transform="translate(26, 30)">
+                <rect x="0" y="0" width="235" height="185" rx="14" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.5" />
+                <text x="118" y="26" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">TRƯỜNG HỌC (KHÁCH HÀNG)</text>
+                <!-- Ngôi trường SVG -->
+                <g class="anim-float">
+                  <polygon points="118,45 55,82 181,82" fill="#38bdf8" />
+                  <rect x="68" y="82" width="100" height="65" rx="4" fill="#0ea5e9" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2" />
+                  <rect x="103" y="108" width="30" height="39" rx="3" fill="#bae6fd" />
+                  <circle cx="118" cy="68" r="7" fill="#fef08a" />
+                </g>
+                <text x="118" y="168" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">Thầy cô bao dung • Cho làm lại</text>
+              </g>
+
+              <!-- Mũi tên chuyển giao -->
+              <g transform="translate(274, 108)">
+                <path d="M0,12 L34,12 M26,3 L38,12 L26,21" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="18" y="-4" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">18+</text>
+              </g>
+
+              <!-- Bên phải: Con tàu Doanh nghiệp -->
+              <g transform="translate(325, 30)">
+                <rect x="0" y="0" width="248" height="185" rx="14" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.55" />
+                <text x="124" y="26" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="800">DOANH NGHIỆP (ĐỐI TÁC)</text>
+                <!-- Con tàu vượt sóng -->
+                <g class="anim-ship">
+                  <rect x="105" y="56" width="18" height="22" rx="3" fill="#fbbf24" />
+                  <rect x="82" y="76" width="84" height="26" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+                  <circle cx="102" cy="89" r="5" fill="#0284c7" />
+                  <circle cx="124" cy="89" r="5" fill="#0284c7" />
+                  <circle cx="146" cy="89" r="5" fill="#0284c7" />
+                  <path d="M54,102 L194,102 L176,134 L72,134 Z" fill="url(#shipGrad)" />
+                  <polygon points="114,36 114,56 142,46" fill="#ef4444" />
+                </g>
+                <!-- Sóng biển chuyển động -->
+                <clipPath id="seaClip"><rect x="6" y="122" width="236" height="34" rx="8" /></clipPath>
+                <g clip-path="url(#seaClip)">
+                  <path class="anim-wave" d="M0,132 Q20,122 40,132 T80,132 T120,132 T160,132 T200,132 T240,132 T280,132 T320,132 L320,160 L0,160 Z" fill="url(#seaGrad)" />
+                </g>
+                <text x="124" y="170" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">Trả lương mua KẾT QUẢ • Kỷ luật sống còn</text>
+              </g>
+            </svg>
+
+            <div class="compare-box">
+              <div class="world-card school">
+                <strong>🎒 Ở Trường Học</strong>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">Gia đình đóng học phí để thầy cô chăm lo, nhắc nhở, bao dung khi bạn đi muộn hay quên bài.</p>
+              </div>
+              <div class="world-card enterprise">
+                <strong>🚢 Ở Doanh Nghiệp</strong>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">Không phải quỹ từ thiện. Một người thiếu kỷ luật có thể làm đắm cả con tàu hàng chục con người!</p>
+              </div>
+            </div>
+
+            <div style="margin-top:0.8rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="window.speakText('Các bạn trẻ tuổi 16, 17, 18 thân mến! Ở trường học, các bạn là khách hàng. Nhưng ở doanh nghiệp, các bạn là đối tác lao động. Doanh nghiệp là một con tàu đang vượt sóng ra khơi. Mỗi tháng, chủ doanh nghiệp trích tiền từ mồ hôi, công sức và rủi ro để trả lương cho bạn, đổi lấy kết quả công việc. Trên con tàu đó, một người thiếu kỷ luật không chỉ tự làm hại mình, mà còn có thể làm đắm cả con tàu.')">
+                🔊 Nghe Lời Mở Đầu Của CEO
+              </button>
+              <button class="btn-outline" onclick="window.goToSlide(1)">Khám Phá 6 Trụ Cột ➜</button>
+            </div>
+          </div>
+
+          <!-- Cột phải: Vòng Quay May Mắn gọi học sinh -->
+          <div class="card wheel-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:0.5rem;">
+              <h2 style="font-size:1.1rem; font-weight:800;">🎡 Vòng Quay Gọi Tên Khởi Động</h2>
+              <div style="display:flex; gap:0.35rem;">
+                <button class="tool-btn active" id="mode-num-btn" onclick="window.setWheelMode('number')">Số 1–45</button>
+                <button class="tool-btn" id="mode-name-btn" onclick="window.setWheelMode('names')">Nhập Tên</button>
+              </div>
+            </div>
+
+            <!-- Khung cấu hình số lượng hoặc danh sách tên -->
+            <div id="wheel-config-num" style="width:100%; display:flex; align-items:center; gap:0.6rem;">
+              <label for="student-count" style="font-size:0.84rem; font-weight:700; white-space:nowrap;">Sĩ số lớp:</label>
+              <input type="number" id="student-count" class="wheel-input" min="2" max="45" value="36" onchange="window.renderWheel()" />
+            </div>
+
+            <div id="wheel-config-names" style="width:100%; display:none;">
+              <input type="text" id="student-names" class="wheel-input" value="Minh Anh, Gia Bảo, Khánh Linh, Đức Huy, Thảo Vy, Hoàng Nam, Phương Nhi, Tuấn Kiệt" placeholder="Nhập tên cách nhau bằng dấu phẩy..." onchange="window.renderWheel()" />
+            </div>
+
+            <!-- Vòng quay SVG động -->
+            <div class="wheel-stage">
+              <div class="wheel-pointer"></div>
+              <svg id="wheel-svg" viewBox="0 0 260 260"></svg>
+            </div>
+
+            <div class="wheel-result" id="wheel-result">
+              <span>Bấm nút bên dưới để gọi học sinh trả lời câu hỏi đầu giờ!</span>
+            </div>
+
+            <button class="btn-primary btn-gold" style="width:100%;" id="spin-btn" onclick="window.spinWheel()">
+              🎲 QUAY VÒNG MAY MẮN
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 2: KHÁM PHÁ 6 TRỤ CỘT KỶ LUẬT THÉP
+         ====================================================================== -->
+    <section class="slide" id="slide-1">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 02 / 08 • Kiến Thức Cốt Lõi</div>
+        <h2 class="slide-title">6 Trụ Cột <span class="highlight">Kỷ Luật Thép</span> Nhà Tuyển Dụng Luôn Soi Kỹ</h2>
+        <p class="slide-subtitle">Khi tuyển dụng, quản lý không hỏi hồi cấp 3 bạn được mấy điểm Văn hay Toán. Hãy bấm vào từng trụ cột dưới đây để mở khóa “Luật ngầm doanh nghiệp” và nghe trực tiếp giọng chủ doanh nghiệp phân tích.</p>
+
+        <div class="grid-3" id="pillars-grid">
+          <!-- Được render tự động bằng JS với SVG hoạt họa riêng cho từng trụ cột -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 3: PHÒNG MÔ PHỎNG HIỆU ỨNG DOMINO & SỰ MẤT TẬP TRUNG
+         ====================================================================== -->
+    <section class="slide" id="slide-2">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 03 / 08 • Phòng Thí Nghiệm Tương Tác</div>
+        <h2 class="slide-title">Mô Phỏng Trực Quan: <span class="highlight">Hiệu Ứng Domino & Cái Giá Của Điện Thoại</span></h2>
+        <p class="slide-subtitle">Kéo 2 thanh trượt dưới đây để chứng kiến điều gì thực sự xảy ra trên dây chuyền sản xuất và não bộ của bạn chỉ từ những thói quen tưởng chừng “nhỏ xíu”.</p>
+
+        <div class="grid-2">
+          <!-- Mô phỏng 1: Số phút đi muộn -> Hiệu ứng Domino -->
+          <div class="card">
+            <h3 style="font-size:1.12rem; font-weight:800;">⏱️ Thí Nghiệm 1: Hiệu Ứng Domino Khi Đi Muộn</h3>
+            <div class="sim-slider-wrap">
+              <div style="display:flex; justify-content:space-between; font-weight:800;">
+                <label for="late-slider">Số phút bạn đến muộn sau 7h30:</label>
+                <span id="late-val-label" style="color:var(--success);">0 phút (Sớm 15p chuẩn)</span>
+              </div>
+              <input type="range" id="late-slider" min="0" max="15" value="0" oninput="window.updateDominoSim(this.value)" />
+            </div>
+
+            <!-- SVG Dây chuyền & Quân cờ Domino động -->
+            <svg id="domino-svg" viewBox="0 0 520 185" width="100%" height="auto">
+              <rect x="4" y="4" width="512" height="177" rx="14" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.16" />
+              <!-- Băng chuyền -->
+              <rect x="24" y="138" width="472" height="16" rx="8" fill="#334155" />
+              <!-- Bánh răng dây chuyền -->
+              <g id="conveyor-gear-1" class="anim-gear" transform="translate(54, 146)">
+                <circle r="11" fill="#38bdf8" stroke="#0f172a" stroke-width="2" />
+                <circle r="4" fill="#0f172a" />
+              </g>
+              <g id="conveyor-gear-2" class="anim-gear-rev" transform="translate(466, 146)">
+                <circle r="11" fill="#38bdf8" stroke="#0f172a" stroke-width="2" />
+                <circle r="4" fill="#0f172a" />
+              </g>
+
+              <!-- 5 Quân Domino đại diện 5 mắt xích doanh nghiệp -->
+              <g id="domino-1" style="transform-origin: 85px 136px; transition: transform 0.45s ease;">
+                <rect x="70" y="56" width="30" height="80" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="2" />
+                <text x="85" y="100" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">BẠN</text>
+              </g>
+              <g id="domino-2" style="transform-origin: 170px 136px; transition: transform 0.55s ease;">
+                <rect x="155" y="56" width="30" height="80" rx="6" fill="#818cf8" stroke="#fff" stroke-width="2" />
+                <text x="170" y="96" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">CA</text>
+                <text x="170" y="110" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">TRƯỚC</text>
+              </g>
+              <g id="domino-3" style="transform-origin: 255px 136px; transition: transform 0.65s ease;">
+                <rect x="240" y="56" width="30" height="80" rx="6" fill="#f59e0b" stroke="#fff" stroke-width="2" />
+                <text x="255" y="96" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">DÂY</text>
+                <text x="255" y="110" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">CHUYỀN</text>
+              </g>
+              <g id="domino-4" style="transform-origin: 340px 136px; transition: transform 0.75s ease;">
+                <rect x="325" y="56" width="30" height="80" rx="6" fill="#f97316" stroke="#fff" stroke-width="2" />
+                <text x="340" y="96" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">KHÁCH</text>
+                <text x="340" y="110" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">HÀNG</text>
+              </g>
+              <g id="domino-5" style="transform-origin: 425px 136px; transition: transform 0.85s ease;">
+                <rect x="410" y="56" width="30" height="80" rx="6" fill="#ef4444" stroke="#fff" stroke-width="2" />
+                <text x="425" y="96" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">UY</text>
+                <text x="425" y="110" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">TÍN</text>
+              </g>
+
+              <text id="domino-status-svg" x="260" y="30" text-anchor="middle" fill="#10b981" font-size="13.5" font-weight="800">✅ Dây chuyền vận hành trơn tru – Sẵn sàng trước ca 15 phút!</text>
+            </svg>
+
+            <div class="metric-row">
+              <div class="metric-pill">
+                <span class="metric-val" id="m-trust" style="color:var(--success);">100%</span>
+                <span class="metric-lbl">Điểm Uy Tín Cá Nhân</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-val" id="m-jam" style="color:var(--success);">0 người</span>
+                <span class="metric-lbl">Đồng Nghiệp Bị Ảnh Hưởng</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-val" id="m-mood">😊 Hài lòng</span>
+                <span class="metric-lbl">Thái Độ Khách Hàng</span>
+              </div>
+            </div>
+            <p id="domino-explain" style="margin-top:0.7rem; font-size:0.86rem; color:var(--text-muted);">
+              <strong>Luật ngầm:</strong> “Đúng giờ” nghĩa là đã có mặt, thay xong đồng phục và sẵn sàng làm việc trước giờ quy định 10–15 phút.
+            </p>
+          </div>
+
+          <!-- Mô phỏng 2: Lén mở điện thoại -> Não bộ mất tập trung -->
+          <div class="card">
+            <h3 style="font-size:1.12rem; font-weight:800;">📱 Thí Nghiệm 2: Lén Mở Điện Thoại Trong Ca 8 Tiếng</h3>
+            <div class="sim-slider-wrap">
+              <div style="display:flex; justify-content:space-between; font-weight:800;">
+                <label for="phone-slider">Số lần lén mở Zalo / TikTok (chỉ 1 phút/lần):</label>
+                <span id="phone-val-label" style="color:var(--success);">0 lần (Cất tủ cá nhân)</span>
+              </div>
+              <input type="range" id="phone-slider" min="0" max="5" value="0" oninput="window.updateFocusSim(this.value)" />
+            </div>
+
+            <!-- SVG Biểu đồ Sóng Tập Trung Não Bộ -->
+            <svg id="focus-svg" viewBox="0 0 520 185" width="100%" height="auto">
+              <rect x="4" y="4" width="512" height="177" rx="14" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.16" />
+              <!-- Lưới biểu đồ -->
+              <line x1="45" y1="40" x2="495" y2="40" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 4" />
+              <line x1="45" y1="90" x2="495" y2="90" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 4" />
+              <line x1="45" y1="140" x2="495" y2="140" stroke="currentColor" stroke-opacity="0.25" />
+              <text x="12" y="44" fill="currentColor" opacity="0.6" font-size="10">100%</text>
+              <text x="16" y="94" fill="currentColor" opacity="0.6" font-size="10">50%</text>
+              <text x="22" y="144" fill="currentColor" opacity="0.6" font-size="10">0%</text>
+
+              <!-- Đường năng suất não bộ động -->
+              <path id="focus-curve" d="M45,44 L495,44" fill="none" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <g id="focus-drops"></g>
+
+              <text id="focus-status-svg" x="270" y="24" text-anchor="middle" fill="#10b981" font-size="13" font-weight="800">🧠 Tập trung sâu 100% – Hiệu suất đỉnh cao & An toàn tuyệt đối</text>
+              <text x="270" y="166" text-anchor="middle" fill="currentColor" opacity="0.65" font-size="11">Trục thời gian ca làm việc 8 tiếng (Mỗi lần gián đoạn não mất ~25 phút hồi phục)</text>
+            </svg>
+
+            <div class="metric-row">
+              <div class="metric-pill">
+                <span class="metric-val" id="m-brain" style="color:var(--success);">100%</span>
+                <span class="metric-lbl">Năng Suất Não Bộ</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-val" id="m-lost" style="color:var(--success);">0 phút</span>
+                <span class="metric-lbl">Thời Gian Hồi Phục Bị Mất</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-val" id="m-risk" style="color:var(--success);">Thấp</span>
+                <span class="metric-lbl">Rủi Ro Hỏng Hàng / Tai Nạn</span>
+              </div>
+            </div>
+            <p id="focus-explain" style="margin-top:0.7rem; font-size:0.86rem; color:var(--text-muted);">
+              <strong>Kỷ luật thép:</strong> Doanh nghiệp mua 8 tiếng bộ óc và đôi bàn tay tập trung của bạn, không mua “cái xác không hồn”.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 4: LẬT MỞ BẢN CHẤT – "THÔNG MINH ẨU" & 3 LẰN RANH ĐỎ (3D FLIP CARDS)
+         ====================================================================== -->
+    <section class="slide" id="slide-3">
+      <div class="slide-inner">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.8rem; margin-bottom:0.8rem;">
+          <div>
+            <div class="station-tag">Trạm 04 / 08 • Thẻ Lật 3D Cảnh Báo Bẫy Công Sở</div>
+            <h2 class="slide-title">Lật Mở Bản Chất: <span class="highlight">“Thông Minh Ẩu” & 3 Lằn Ranh Đỏ</span></h2>
+            <p class="slide-subtitle" style="margin-bottom:0;">Bấm vào từng thẻ để xoay 180° khám phá hậu quả thực sự và cách ứng xử chuyên nghiệp. (<strong id="flip-progress">Đã lật 0/6 thẻ</strong>)</p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn-outline" onclick="window.flipAllCards(true)">🔄 Lật Tất Cả</button>
+            <button class="btn-outline" onclick="window.flipAllCards(false)">↩️ Úp Tất Cả</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="flip-cards-grid">
+          <!-- Render 6 thẻ 3D bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 5: TRÒ CHƠI PHÂN LOẠI – ĐƯỢC TRỌNG DỤNG HAY BỊ ĐÀO THẢI?
+         ====================================================================== -->
+    <section class="slide" id="slide-4">
+      <div class="slide-inner">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.7rem; margin-bottom:0.6rem;">
+          <div>
+            <div class="station-tag">Trạm 05 / 08 • Thực Hành Phân Loại Hành Vi</div>
+            <h2 class="slide-title">Thử Thách CEO: <span class="highlight">Được Trọng Dụng Hay Bị Đào Thải?</span></h2>
+          </div>
+          <div style="display:flex; gap:0.6rem; align-items:center;">
+            <span class="hud-pill">🎯 Điểm: <strong id="sort-score" style="color:var(--success);">0</strong> / 10</span>
+            <button class="btn-outline" onclick="window.resetSortGame()">🔄 Chơi Lại</button>
+          </div>
+        </div>
+        <p class="slide-subtitle">Bạn đang ngồi trên ghế Hội đồng Tuyển dụng! Hãy <strong>kéo thả thẻ hành vi</strong> ở giữa hoặc bấm nút tương ứng để quyết định ai được ở lại con tàu doanh nghiệp, ai bị loại ngay lập tức.</p>
+
+        <div class="sort-stage">
+          <!-- Vùng Ở Lại -->
+          <div class="drop-zone stay-zone" id="zone-stay" ondragover="window.allowDrop(event)" ondragleave="window.leaveDrop(event)" ondrop="window.handleDrop(event, 'stay')">
+            <div style="text-align:center; border-bottom:1px solid var(--border); padding-bottom:0.5rem;">
+              <div style="font-size:1.5rem;">🚢</div>
+              <strong style="color:var(--success);">Ở LẠI CON TÀU DOANH NGHIỆP</strong>
+              <div style="font-size:0.78rem; color:var(--text-muted);">Được tin tưởng & cất nhắc</div>
+            </div>
+            <div id="stay-list" style="display:flex; flex-direction:column; gap:0.4rem; overflow-y:auto; max-height:220px;"></div>
+          </div>
+
+          <!-- Thẻ đang xét duyệt ở giữa -->
+          <div style="display:flex; flex-direction:column; gap:0.75rem; justify-content:center;">
+            <div class="sort-active-card" id="sort-active-card" draggable="true" ondragstart="window.handleDragStart(event)">
+              <span class="brand-badge" id="sort-counter">Tình huống 1 / 10</span>
+              <div id="sort-card-text" style="font-size:1.08rem; font-weight:800; line-height:1.45;"></div>
+              <div style="display:flex; gap:0.6rem; width:100%; margin-top:0.5rem;">
+                <button class="btn-primary" style="flex:1; background:linear-gradient(135deg,#10b981,#047857);" onclick="window.sortChoice('stay')">✅ Trọng Dụng</button>
+                <button class="btn-primary btn-danger" style="flex:1;" onclick="window.sortChoice('fire')">🚨 Đào Thải</button>
+              </div>
+            </div>
+            <div id="sort-feedback" class="card" style="padding:0.75rem 1rem; font-size:0.86rem; min-height:66px; display:flex; align-items:center;">
+              💡 Chọn hoặc kéo thẻ vào đúng cột để nghe phân tích từ Giám đốc Nhân sự!
+            </div>
+          </div>
+
+          <!-- Vùng Đào Thải -->
+          <div class="drop-zone fire-zone" id="zone-fire" ondragover="window.allowDrop(event)" ondragleave="window.leaveDrop(event)" ondrop="window.handleDrop(event, 'fire')">
+            <div style="text-align:center; border-bottom:1px solid var(--border); padding-bottom:0.5rem;">
+              <div style="font-size:1.5rem;">🚨</div>
+              <strong style="color:var(--danger);">BỊ ĐÀO THẢI NGAY LẬP TỨC</strong>
+              <div style="font-size:0.78rem; color:var(--text-muted);">Phá vỡ kỷ luật / Chạm lằn ranh đỏ</div>
+            </div>
+            <div id="fire-list" style="display:flex; flex-direction:column; gap:0.4rem; overflow-y:auto; max-height:220px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 6: ĐẤU TRƯỜNG BẢN LĨNH DOANH NGHIỆP (GAMIFIED QUIZ ARENA)
+         ====================================================================== -->
+    <section class="slide" id="slide-5">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 06 / 08 • Đấu Trường Tình Huống Thực Chiến</div>
+        <h2 class="slide-title">Đấu Trường <span class="highlight">Bản Lĩnh Doanh Nghiệp</span></h2>
+        <p class="slide-subtitle">6 câu hỏi xử lý tình huống từ nhận biết đến thử thách thực tế tại xưởng sản xuất và quầy dịch vụ. Trả lời đúng liên tiếp để kích hoạt Combo Streak x2, x3!</p>
+
+        <div class="card" id="quiz-container">
+          <div class="quiz-hud">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <span class="hud-pill" id="quiz-q-num">Câu 1 / 6</span>
+              <span class="hud-pill" id="quiz-score-pill">🏆 Điểm: 0</span>
+              <span class="hud-pill" id="quiz-streak-pill" style="color:var(--gold);">🔥 Chuỗi: x1</span>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <span class="hud-pill" id="quiz-timer-pill" style="color:var(--accent);">⏳ 25s</span>
+              <button class="tool-btn" id="quiz-pause-btn" onclick="window.toggleQuizTimer()">⏸️ Tạm Dừng</button>
+              <button class="tool-btn" onclick="window.resetQuiz()">🔄 Làm Lại</button>
+            </div>
+          </div>
+
+          <div id="quiz-stage">
+            <h3 id="quiz-question" style="font-size:1.2rem; font-weight:800; line-height:1.4;"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div id="quiz-explain-box" style="display:none; margin-top:1rem; padding:0.9rem 1rem; border-radius:12px; background:var(--surface-elevated); border-left:4px solid var(--gold);">
+              <div id="quiz-explain-text" style="font-size:0.93rem;"></div>
+              <button class="btn-primary" style="margin-top:0.75rem;" id="quiz-next-btn" onclick="window.nextQuizQuestion()">Câu Tiếp Theo ➜</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 7: THỰC CHIẾN TẠI LỚP (3 CƠ CHẾ MÔ PHỎNG) & HÍT THỞ TỈNH THỨC
+         ====================================================================== -->
+    <section class="slide" id="slide-6">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 07 / 08 • Chuyển Hóa Ngay Tại Lớp Học</div>
+        <h2 class="slide-title">3 Cơ Chế Mô Phỏng Doanh Nghiệp & <span class="highlight">Làm Chủ Cảm Xúc</span></h2>
+        <p class="slide-subtitle">Kỷ luật không thể chỉ nằm trên giấy. Hãy biến chính lớp học trải nghiệm của chúng ta thành một “doanh nghiệp thu nhỏ” với 3 cơ chế thực chiến và bài tập hít thở 4-4-4-4.</p>
+
+        <div class="grid-2" style="grid-template-columns: 1.45fr 1fr;">
+          <!-- 3 Cơ chế mô phỏng -->
+          <div style="display:flex; flex-direction:column; gap:0.85rem;">
+            <!-- Cơ chế 1 -->
+            <div class="card" style="display:flex; gap:1rem; align-items:center;">
+              <svg width="64" height="64" viewBox="0 0 64 64" style="flex-shrink:0;">
+                <circle cx="32" cy="32" r="28" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-width="3" />
+                <path d="M32,14 L32,32 L44,38" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" fill="none" />
+                <text x="32" y="54" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="800">-15P</text>
+              </svg>
+              <div style="flex:1;">
+                <strong style="color:var(--gold); font-size:1.02rem;">1. Quy Tắc “Điểm Danh 15 Phút Vàng”</strong>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-top:3px;">Đến trước giờ vào lớp 10–15 phút được cộng điểm chuyên cần; đúng giờ là mức bình thường; muộn 1 phút phải đứng trình bày lý do trước lớp như báo cáo quản lý.</p>
+              </div>
+            </div>
+
+            <!-- Cơ chế 2: Chiếc hộp gửi điện thoại tương tác -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.8rem; flex-wrap:wrap;">
+                <div>
+                  <strong style="color:var(--accent); font-size:1.02rem;">2. Chiếc Hộp “Gửi Điện Thoại Đầu Ca”</strong>
+                  <p style="font-size:0.86rem; color:var(--text-muted); margin-top:3px;">Tắt chuông và cất điện thoại vào hộp chung trước tiết học (chỉ mở khi giải lao) để rèn tập trung sâu.</p>
+                </div>
+                <button class="btn-primary" style="padding:0.45rem 0.85rem; font-size:0.84rem;" onclick="window.depositPhone()">📥 Bỏ Điện Thoại Vào Hộp</button>
+              </div>
+              <div class="phone-vault" id="phone-vault">
+                <span style="font-size:0.82rem; color:var(--text-muted);">Hộp bảo quản đầu ca (0 máy đã gửi – bấm nút để thực hành!)</span>
+              </div>
+            </div>
+
+            <!-- Cơ chế 3: Sổ tay thực chiến & Báo cáo 3 câu -->
+            <div class="card">
+              <strong style="color:var(--success); font-size:1.02rem;">3. Sổ Tay Thực Chiến & Quy Trình Báo Cáo 3 Câu</strong>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin:4px 0 8px;">Bấm từng bước để luyện phản xạ giao tiếp chuyên nghiệp khi nhận nhiệm vụ:</p>
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <button class="tool-btn active" id="step3-1" onclick="window.showReportStep(1)">① Nhận Việc</button>
+                <button class="tool-btn" id="step3-2" onclick="window.showReportStep(2)">② Thực Hiện</button>
+                <button class="tool-btn" id="step3-3" onclick="window.showReportStep(3)">③ Báo Cáo</button>
+              </div>
+              <div id="report-step-box" style="margin-top:0.65rem; padding:0.7rem; border-radius:10px; background:var(--surface-elevated); font-size:0.88rem; font-weight:600;">
+                📝 <strong>Bước 1 – Nhận việc:</strong> Ghi ngay vào sổ tay và nhắc lại yêu cầu: <em>“Dạ, em xác nhận phần việc là..., hạn hoàn thành lúc..., đúng chưa ạ?”</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột phải: Vòng tròn Hít thở 4-4-4-4 làm chủ cảm xúc -->
+          <div class="card breath-ring-wrap">
+            <h3 style="font-size:1.08rem; font-weight:800; text-align:center;">🧘 Trạm Nạp Năng Lượng Tỉnh Thức (Box Breathing 4-4-4-4)</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">Trước khi nổi nóng hay tự ái vì bị góp ý, hãy dành 16 giây hít thở chuẩn doanh nhân để giữ cái đầu lạnh!</p>
+
+            <div class="breath-circle" id="breath-circle">
+              <span id="breath-phase" style="font-size:1.05rem;">Sẵn Sàng</span>
+              <span id="breath-count" style="font-size:1.7rem; color:var(--gold);">4</span>
+            </div>
+
+            <div style="display:flex; gap:0.5rem;">
+              <button class="btn-primary" id="breath-btn" onclick="window.toggleBreath()">▶ Bắt Đầu Hít Thở 4-4-4-4</button>
+            </div>
+
+            <div style="font-size:0.8rem; color:var(--text-muted); text-align:center; background:var(--surface-elevated); padding:0.65rem; border-radius:10px; width:100%;">
+              <strong>Chu kỳ 4 pha:</strong> Hít vào (4s) → Giữ hơi (4s) → Thở ra (4s) → Thả lỏng (4s). Giúp nhịp tim ổn định và kiểm soát cảm xúc tức thì.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 8: NGHI THỨC TUYÊN THỆ KỶ LUẬT & THẺ CAM KẾT HÀNH ĐỘNG
+         ====================================================================== -->
+    <section class="slide" id="slide-7">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 08 / 08 • Nghi Thức Kết Khóa & Cam Kết</div>
+        <h2 class="slide-title">Lời Tuyên Thệ Kỷ Luật & <span class="highlight">Thẻ Chứng Nhận Danh Dự</span></h2>
+        <p class="slide-subtitle">Kỷ luật ban đầu luôn mang lại cảm giác gò bó, giống như dậy sớm chạy bộ mỗi sáng. Nhưng chính sự gò bó đó là <strong>bộ khung thép</strong> giúp các em ngẩng cao đầu bước vào mọi doanh nghiệp.</p>
+
+        <div class="grid-2">
+          <!-- Cột trái: Nghi thức tuyên thệ 4 câu -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <h3 style="font-size:1.12rem; font-weight:800;">🔥 Lời Tuyên Thệ Kỷ Luật 4 Câu</h3>
+              <button class="btn-primary btn-gold" onclick="window.playOathCeremony()">🔊 Phát Nghi Thức Đọc Vang</button>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">Mời cả lớp cùng đứng dậy, đặt tay lên ngực trái và đọc vang theo nhịp sáng từng câu:</p>
+
+            <div class="oath-list" id="oath-list">
+              <div class="oath-line" id="oath-0"><span>⭐</span> “Tôi đến sớm hơn giờ hẹn để tôn trọng người khác.”</div>
+              <div class="oath-line" id="oath-1"><span>⭐</span> “Tôi cất điện thoại để toàn tâm cho công việc.”</div>
+              <div class="oath-line" id="oath-2"><span>⭐</span> “Tôi làm đúng quy trình và không bao giờ giấu lỗi.”</div>
+              <div class="oath-line" id="oath-3"><span>⭐</span> “Tôi mang thái độ tử tế đến mọi nơi tôi làm việc!”</div>
+            </div>
+
+            <div class="quote-banner" style="margin-bottom:0;">
+              “Kỷ luật hôm nay chính là tự do và bản lĩnh vững vàng của các bạn vào ngày mai!”
+            </div>
+          </div>
+
+          <!-- Cột phải: Ký tên & Khởi tạo Thẻ Chứng Nhận -->
+          <div class="card">
+            <h3 style="font-size:1.12rem; font-weight:800; margin-bottom:0.65rem;">✍️ Ký Cam Kết Kỷ Luật Doanh Nghiệp</h3>
+
+            <div id="cert-form-area" style="display:flex; flex-direction:column; gap:0.6rem;">
+              <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:0.6rem;">
+                <input type="text" id="cert-name" class="wheel-input" placeholder="Nhập Họ và Tên học sinh..." />
+                <input type="text" id="cert-class" class="wheel-input" placeholder="Lớp (VD: 11A1)..." />
+              </div>
+
+              <select id="cert-habit" class="wheel-input">
+                <option value="Đến sớm 15 phút trước mọi buổi học và ca trải nghiệm">⏱️ Cam kết 1: Đến sớm 15 phút vàng mỗi ngày</option>
+                <option value="Tắt chuông, cất điện thoại vào hộp chung trong giờ làm việc">📱 Cam kết 2: Cất điện thoại để toàn tâm tập trung</option>
+                <option value="Tuân thủ 100% quy trình SOP và không bao giờ giấu lỗi">⚙️ Cam kết 3: Làm đúng quy trình, trung thực nhận lỗi</option>
+                <option value="Mang sổ tay ghi chép, mỉm cười chào hỏi và chủ động nhận việc">🚀 Cam kết 4: Chủ động mang sổ tay & thái độ tử tế</option>
+              </select>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <span style="font-size:0.82rem; font-weight:700;">Ký tên trực tiếp bên dưới (chuột hoặc cảm ứng):</span>
+                  <button class="tool-btn" style="padding:0.2rem 0.55rem; min-height:28px;" onclick="window.clearSignature()">🧹 Xóa Chữ Ký</button>
+                </div>
+                <canvas id="sig-canvas" class="sig-canvas" width="460" height="115"></canvas>
+              </div>
+
+              <button class="btn-primary btn-gold" onclick="window.generateCertificate()">
+                🎖️ Khởi Tạo Thẻ Chứng Nhận & Bắn Pháo Hoa
+              </button>
+            </div>
+
+            <!-- Thẻ Chứng Nhận Danh Dự hiển thị sau khi ký -->
+            <div id="cert-result-area" style="display:none; margin-top:0.4rem;">
+              <div class="cert-preview" id="cert-card-dom">
+                <div style="font-size:0.78rem; font-weight:800; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase;">Chứng Nhận Danh Dự • Hoạt Động Trải Nghiệm THPT</div>
+                <h4 style="font-family:var(--font-serif); font-size:1.35rem; margin:0.35rem 0; color:var(--accent);">ĐỐI TÁC LAO ĐỘNG KỶ LUẬT</h4>
+                <p style="font-size:0.88rem;">Trân trọng chứng nhận bạn:</p>
+                <div id="out-cert-name" style="font-size:1.4rem; font-weight:900; color:var(--gold); margin:0.2rem 0;"></div>
+                <div id="out-cert-class" style="font-size:0.86rem; color:var(--text-muted); font-weight:700;"></div>
+                <p style="font-size:0.88rem; margin:0.65rem 0; padding:0.55rem; border-radius:10px; background:var(--surface-elevated);">
+                  <strong>Cam kết rèn luyện ngay hôm nay:</strong><br />
+                  <span id="out-cert-habit"></span>
+                </p>
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:0.6rem; padding:0 0.5rem;">
+                  <div style="font-size:0.76rem; color:var(--text-muted); text-align:left;">
+                    Ngày cam kết:<br /><strong id="out-cert-date"></strong>
+                  </div>
+                  <div style="text-align:center;">
+                    <img id="out-cert-sig" alt="Chữ ký học sinh" style="height:48px; background:#fff; border-radius:6px; padding:2px 8px; border:1px solid var(--border);" />
+                    <div style="font-size:0.72rem; color:var(--text-muted);">Chữ ký cam kết</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.5rem; margin-top:0.7rem;">
+                <button class="btn-primary" style="flex:1;" onclick="window.launchFireworks(5)">🎆 Bắn Pháo Hoa</button>
+                <button class="btn-outline" style="flex:1;" onclick="window.resetCertificateForm()">✍️ Ký Cho Bạn Khác</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Thanh điều hướng dưới cùng -->
+  <footer class="bottom-dock">
+    <button class="dock-btn" id="prev-slide-btn" onclick="window.prevSlide()">◀ Trạm Trước</button>
+    <span class="slide-counter" id="slide-counter">Trạm 1 / 8</span>
+    <button class="dock-btn" id="next-slide-btn" onclick="window.nextSlide()">Trạm Sau ▶</button>
+  </footer>
+
+  <!-- Cửa sổ Modal chi tiết cho 6 Trụ cột Kỷ luật (Trạm 2) -->
+  <div class="modal-backdrop" id="pillar-modal" onclick="window.closeModalOnBackdrop(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" onclick="window.closePillarModal()" aria-label="Đóng cửa sổ">✕</button>
+      <div id="modal-tag" class="station-tag" style="margin-bottom:0.4rem;">Trụ Cột Kỷ Luật</div>
+      <h3 id="modal-title" style="font-size:1.45rem; font-weight:900; margin-bottom:0.5rem;"></h3>
+      <div id="modal-body" style="font-size:0.96rem; display:flex; flex-direction:column; gap:0.7rem;"></div>
+      <div style="margin-top:1.1rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button class="btn-primary btn-gold" id="modal-speak-btn">🔊 Nghe Giọng Chủ Doanh Nghiệp</button>
+        <button class="btn-outline" onclick="window.closePillarModal()">Đóng Cửa Sổ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       7. JAVASCRIPT ZERO-TDZ (KHAI BÁO TOÀN BỘ BIẾN Ở ĐẦU & GẮN WINDOW.*)
+       ========================================================================== -->
+  <script>
+    /* --- KHAI BÁO TOÀN BỘ BIẾN TRẠNG THÁI Ở ĐẦU FILE (ZERO-TDZ) --- */
+    var currentSlide = 0;
+    var totalSlides = 8;
+    var wheelMode = 'number';
+    var wheelAngle = 0;
+    var wheelSpinning = false;
+    var wheelItems = [];
+    var audioCtx = null;
+    var ambientPlaying = false;
+    var ambientOsc1 = null;
+    var ambientOsc2 = null;
+    var ambientGain = null;
+    var toastTimer = null;
+    var flippedSet = {};
+    var sortIndex = 0;
+    var sortScore = 0;
+    var sortDone = false;
+    var quizIndex = 0;
+    var quizScore = 0;
+    var quizStreak = 0;
+    var quizAnswered = false;
+    var quizTimeLeft = 25;
+    var quizTimerId = null;
+    var quizPaused = false;
+    var phoneDepositCount = 0;
+    var breathRunning = false;
+    var breathInterval = null;
+    var breathPhaseIdx = 0;
+    var breathSec = 4;
+    var oathTimers = [];
+    var isDrawingSig = false;
+    var sigHasInk = false;
+    var fwParticles = [];
+    var fwAnimating = false;
+
+    /* --- DỮ LIỆU CHUYÊN SÂU TỪ TÀI LIỆU "KỶ LUẬT LĐ.docx" --- */
+    var starterQuestions = [
+      "Nếu bạn là chủ một quán trà sữa, bạn nghĩ sao khi nhân viên đi muộn 5 phút khiến khách phải đứng chờ ngoài cửa?",
+      "Theo bạn, sự khác biệt lớn nhất giữa 'Học sinh ở trường' và 'Nhân viên tại doanh nghiệp' là gì?",
+      "Bạn nghĩ việc lén mở điện thoại 1 phút trong giờ làm việc có thể gây ra hậu quả nghiêm trọng nào?",
+      "Nếu lỡ làm hỏng một sản phẩm trong ngày đầu thực tập, bạn sẽ giấu đi hay báo ngay cho quản lý? Vì sao?",
+      "Giữa một người rất giỏi kỹ năng nhưng hay tự ái cãi lý và một người chưa giỏi nhưng cầu thị ham học, bạn sẽ tuyển ai?"
+    ];
+
+    var pillarsData = [
+      {
+        id: 1,
+        title: "1. Kỷ Luật Về THỜI GIAN",
+        short: "5 phút đi muộn là 5 phút đánh mất danh dự và kích hoạt hiệu ứng Domino.",
+        rule: "“Đúng giờ” nghĩa là bạn đã có mặt, thay xong đồng phục, cất xong đồ cá nhân và sẵn sàng làm việc trước giờ quy định ít nhất 10 đến 15 phút.",
+        examples: [
+          "Đứng mắt xích trên dây chuyền sản xuất: 7h30 bạn chưa có mặt → người làm ca trước không thể về nghỉ, cả dây chuyền phía sau tắc nghẽn.",
+          "Đứng ca mở cửa hàng: Khách hàng đứng ngoài cửa chờ đợi và bực bội, làm mất uy tín cả tập thể hàng chục con người."
+        ],
+        quote: "“Người không quản lý nổi chiếc đồng hồ báo thức của chính mình thì không bao giờ quản lý được công việc lớn.”",
+        svg: `<svg width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3"/><path d="M24,11 L24,24 L34,29" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="24" cy="24" r="3" fill="#fff"/></svg>`
+      },
+      {
+        id: 2,
+        title: "2. Kỷ Luật Về SỰ TẬP TRUNG",
+        short: "Đừng bán cho công ty “cái xác không hồn”. Cất điện thoại khi vào ca.",
+        rule: "Bước vào ca làm việc là tắt chuông, cất điện thoại vào tủ cá nhân. Khi làm việc thì chỉ làm việc, khi nghỉ ngơi mới cầm điện thoại.",
+        examples: [
+          "Ở xưởng cơ khí/điện tử: 1 phút lén mở Zalo/TikTok khiến não mất hàng chục phút hồi phục → lắp nhầm linh kiện hỏng lô hàng trăm triệu, thậm chí tai nạn dập tay.",
+          "Ở quầy dịch vụ/bán hàng: Khách bước vào thấy nhân viên cúi gằm mặt bấm điện thoại → họ quay lưng đi ngay và không bao giờ quay lại."
+        ],
+        quote: "“Doanh nghiệp không mua 8 tiếng cái thân xác của bạn ngồi trên ghế. Họ mua 8 tiếng bộ óc và đôi bàn tay tập trung của bạn.”",
+        svg: `<svg width="46" height="46" viewBox="0 0 48 48"><rect x="13" y="6" width="22" height="36" rx="4" fill="#ef4444" fill-opacity="0.18" stroke="#ef4444" stroke-width="2.5"/><line x1="9" y1="9" x2="39" y2="39" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="36" r="2" fill="#ef4444"/></svg>`
+      },
+      {
+        id: 3,
+        title: "3. Kỷ Luật Về QUY TRÌNH (SOP)",
+        short: "Làm ĐÚNG trước khi nghĩ đến làm NHANH. Nói KHÔNG với “thông minh ẩu”.",
+        rule: "Tuân thủ tuyệt đối Quy trình vận hành chuẩn (SOP) – thứ được đúc kết bằng tiền bạc, thậm chí bằng xương máu của những người đi trước.",
+        examples: [
+          "Thợ lắp ráp phanh xe máy tự ý bỏ qua 1 bước siết ốc vì thấy 'chắc không sao đâu' → đe dọa tính mạng người lái xe ngoài đường.",
+          "Nhân viên hành chính hoặc kho hàng bỏ qua bước kiểm đếm vì 'tin nhau là chính' → thất thoát tiền bạc cuối tháng phải tự đền bù."
+        ],
+        quote: "“Làm đúng quy trình ngay từ đầu luôn nhanh hơn làm ẩu rồi sửa sai. Đỉnh cao kỷ luật là làm chuẩn xác ngay cả khi không có quản lý giám sát.”",
+        svg: `<svg width="46" height="46" viewBox="0 0 48 48"><g class="anim-gear"><circle cx="20" cy="24" r="10" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="6 4"/></g><g class="anim-gear-rev"><circle cx="34" cy="18" r="7" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="4 3"/></g><path d="M26,34 L31,39 L41,28" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 4,
+        title: "4. THÁI ĐỘ & CẢM XÚC",
+        short: "Trưởng thành là biết để cái “tôi” ở ngoài cổng công ty.",
+        rule: "Tuyển dụng vì thái độ, đào tạo về kỹ năng. Khách hàng và đồng nghiệp không có nghĩa vụ chịu đựng cơn nóng giận hay tự ái cá nhân của bạn.",
+        examples: [
+          "Gặp bất kỳ ai từ bác bảo vệ, cô lao công đến giám đốc: Luôn gật đầu mỉm cười chào hỏi.",
+          "Nghe cấp trên góp ý: Lắng nghe, ghi chép, nói 'Dạ, em cảm ơn anh/chị, em sẽ sửa ngay' thay vì xị mặt hay cãi tay đôi. Mắc lỗi thì nhận 100% thẳng thắn."
+        ],
+        quote: "“Chưa biết dùng máy công ty chỉ mất 2 tuần để dạy. Nhưng thái độ tự ái vặt, hay cãi lý, đổ lỗi thì không một chuyên gia nào đào tạo nổi.”",
+        svg: `<svg width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="2.5"/><circle cx="17" cy="20" r="2.5" fill="#fbbf24"/><circle cx="31" cy="20" r="2.5" fill="#fbbf24"/><path d="M15,29 Q24,38 33,29" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 5,
+        title: "5. TRUNG THỰC & BẢO MẬT",
+        short: "3 Lằn Ranh Đỏ: Chạm vào 1 lần là cánh cửa doanh nghiệp đóng sập vĩnh viễn.",
+        rule: "Lỗi lóng ngóng ngày đầu là 'học phí đào tạo', nhưng tuyệt đối KHÔNG: (1) Gian lận/trộm cắp, (2) Lộ bí mật kinh doanh, (3) Vi phạm An toàn & PCCC.",
+        examples: [
+          "Lấy 1 chiếc bút bi, con ốc vít, miếng bánh thừa hay chấm công hộ đều bị coi là bản chất không trung thực → sa thải ngay.",
+          "Quay TikTok dây chuyền, chụp bản vẽ/bảng giá/dữ liệu khách hàng → vi phạm pháp luật. Hút thuốc lá điện tử, quên đồ bảo hộ → đe dọa tính mạng cả nhà máy."
+        ],
+        quote: "“Trong mắt người sử dụng lao động, không có khái niệm 'lấy trộm đồ nhỏ' – chỉ có bản chất không trung thực.”",
+        svg: `<svg width="46" height="46" viewBox="0 0 48 48"><path d="M24,6 L40,12 V24 C40,34 32,40 24,43 C16,40 8,34 8,24 V12 Z" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444" stroke-width="2.5"/><rect x="19" y="22" width="10" height="9" rx="2" fill="#fbbf24"/><path d="M21,22 V18 A3,3 0 0 1 27,18 V22" fill="none" stroke="#fbbf24" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: 6,
+        title: "6. Kỷ Luật Về SỰ CHỦ ĐỘNG",
+        short: "Đừng biến mình thành “cây cảnh” nơi làm việc. Hãy tự tìm việc để làm!",
+        rule: "Luôn mang sổ tay nhỏ và cây bút trong túi áo. Ghi chép kỹ để không hỏi lại lần 2; làm xong việc phải chủ động báo cáo và xin việc mới.",
+        examples: [
+          "Người thụ động ('cây cảnh'): Đặt đâu ngồi đó, xong việc A thì ngồi bấm móng tay chờ hết giờ, không hiểu cũng im lặng → 5 năm vẫn lương cơ bản.",
+          "Người chủ động: Xong việc kiểm tra kỹ, báo cáo và hỏi ngay: 'Anh/chị ơi, phần việc này em xong rồi ạ, hiện còn việc gì cần em phụ giúp không ạ?'"
+        ],
+        quote: "“Doanh nghiệp luôn khát khao những người trẻ biết tự tìm việc để làm, chứ không phải người chờ được nhắc mới nhúc nhích.”",
+        svg: `<svg width="46" height="46" viewBox="0 0 48 48"><rect x="10" y="8" width="22" height="32" rx="3" fill="#818cf8" fill-opacity="0.22" stroke="#818cf8" stroke-width="2.5"/><line x1="15" y1="16" x2="27" y2="16" stroke="#38bdf8" stroke-width="2.5"/><line x1="15" y1="23" x2="25" y2="23" stroke="#38bdf8" stroke-width="2.5"/><path d="M30,36 L40,22 L43,25 L33,39 Z" fill="#fbbf24"/></svg>`
+      }
+    ];
+
+    var flipCardsData = [
+      {
+        badge: "⚠️ Bẫy Quy Trình",
+        isRed: false,
+        frontTitle: "“Thông Minh Ẩu” – Cắt Bớt 2/5 Bước",
+        frontDesc: "Thấy quy trình SOP có 5 bước rườm rà, bạn tự ý bỏ qua bước kiểm tra cuối để làm cho nhanh hơn đồng nghiệp.",
+        backTitle: "✅ Tư Duy Chuẩn SOP",
+        backDesc: "SOP được viết bằng tiền bạc và xương máu (như bước siết ốc phanh xe hay kiểm đếm kho). Làm đúng ngay từ đầu luôn nhanh hơn làm ẩu rồi đền bù và sửa sai!"
+      },
+      {
+        badge: "⚠️ Bẫy Cảm Xúc",
+        isRed: false,
+        frontTitle: "Tự Ái Vặt, Cãi Lý & Đổ Lỗi",
+        frontDesc: "Bị tổ trưởng nhắc nhở, bạn xị mặt cãi lại: “Tại máy hỏng, tại bạn kia không nhắc, tại hôm nay em mệt...”",
+        backTitle: "✅ Để Cái “Tôi” Ngoài Cổng",
+        backDesc: "Lắng nghe, ghi chép vào sổ tay và nói: “Dạ, em cảm ơn anh/chị, em sẽ sửa ngay”. Nhận lỗi 100% thẳng thắn luôn khiến cấp trên nể trọng."
+      },
+      {
+        badge: "🚨 LẰN RANH ĐỎ #1",
+        isRed: true,
+        frontTitle: "Quay TikTok / Chụp Ảnh Dây Chuyền",
+        frontDesc: "Thấy xưởng sản xuất hiện đại quá đẹp, bạn giơ điện thoại quay clip đăng TikTok hoặc chụp bảng giá, bản vẽ kỹ thuật khoe bạn bè.",
+        backTitle: "🛑 Lộ Bí Mật Kinh Doanh",
+        backDesc: "Đuổi việc NGAY LẬP TỨC! Đây là hành vi vi phạm pháp luật nghiêm trọng, có thể phải đền bù thiệt hại hàng trăm triệu hoặc vướng vào vòng lao lý."
+      },
+      {
+        badge: "🚨 LẰN RANH ĐỎ #2",
+        isRed: true,
+        frontTitle: "Lấy 1 Chiếc Bút / Chấm Công Hộ",
+        frontDesc: "Nghĩ rằng lấy 1 chiếc bút bi, 1 con ốc vít thừa hay quẹt thẻ chấm công giúp bạn thân đi muộn chẳng đáng là bao.",
+        backTitle: "🛑 Gian Lận & Trộm Cắp",
+        backDesc: "Không có khái niệm “lấy trộm đồ nhỏ” trong doanh nghiệp – chỉ có bản chất KHÔNG TRUNG THỰC. Cánh cửa doanh nghiệp đóng sập vĩnh viễn!"
+      },
+      {
+        badge: "🚨 LẰN RANH ĐỎ #3",
+        isRed: true,
+        frontTitle: "Hút Thuốc Lá Điện Tử / Quên Bảo Hộ",
+        frontDesc: "Lén hút vape trong góc kho, tháo kính bảo hộ cho đỡ vướng hoặc tò mò tự ý bấm nút một chiếc máy lạ chưa được học.",
+        backTitle: "🛑 Vi Phạm An Toàn & PCCC",
+        backDesc: "Doanh nghiệp không bao giờ đánh cược tính mạng con người và sự an toàn của cả nhà máy cho sự liều lĩnh vô kỷ luật. Sa thải ngay lập tức!"
+      },
+      {
+        badge: "🚀 Khác Biệt Thăng Tiến",
+        isRed: false,
+        frontTitle: "“Cây Cảnh” Nơi Công Sở",
+        frontDesc: "Giao việc A làm đúng việc A rồi ngồi bấm móng tay chờ hết giờ; không hiểu cũng im lặng, làm xong cũng chẳng báo cáo.",
+        backTitle: "✅ Người Lao Động Chủ Động",
+        backDesc: "Luôn có sổ tay & bút trong túi áo. Xong việc kiểm tra kỹ, chủ động báo cáo và hỏi: “Còn việc gì cần em phụ giúp nữa không ạ?” — 1 năm lên tổ trưởng!"
+      }
+    ];
+
+    var sortItemsData = [
+      { text: "Có mặt trước giờ vào ca 15 phút, thay xong đồng phục và cất đồ gọn gàng.", ans: "stay", why: "Đúng chuẩn luật ngầm doanh nghiệp: đến sớm 10–15 phút để sẵn sàng 100%." },
+      { text: "Quay video ngắn dây chuyền sản xuất công nghệ cao đăng TikTok cho vui.", ans: "fire", why: "Chạm Lằn Ranh Đỏ #1: Làm lộ bí mật kinh doanh/công nghệ, vi phạm pháp luật!" },
+      { text: "Lỡ làm rơi vỡ linh kiện ngày đầu, lập tức báo cáo thật với tổ trưởng và hỏi cách sửa.", ans: "stay", why: "Trung thực nhận lỗi 100% được xem là học phí đào tạo và rất được nể trọng." },
+      { text: "Quẹt thẻ chấm công hộ bạn thân vì bạn bị kẹt xe đến muộn 10 phút.", ans: "fire", why: "Chạm Lằn Ranh Đỏ #2: Gian lận chấm công bị coi là mất trung thực, sa thải ngay." },
+      { text: "Luôn mang sổ tay nhỏ và cây bút ghi chép kỹ mọi lời cấp trên hướng dẫn.", ans: "stay", why: "Biểu hiện xuất sắc của sự chủ động, cẩn trọng để không hỏi lại lần thứ hai." },
+      { text: "Lén hút thuốc lá điện tử (vape) trong góc nhà kho vì nghĩ không ai thấy.", ans: "fire", why: "Chạm Lằn Ranh Đỏ #3: Vi phạm nghiêm trọng quy định An toàn lao động & PCCC." },
+      { text: "Tắt chuông điện thoại, cất vào tủ đồ cá nhân suốt ca làm việc 8 tiếng.", ans: "stay", why: "Giữ vững kỷ luật tập trung sâu, không bán cho công ty 'cái xác không hồn'." },
+      { text: "Tự ý bỏ qua 2 bước kiểm tra trong quy trình SOP để hoàn thành sản phẩm cho nhanh.", ans: "fire", why: "Bệnh 'thông minh ẩu' gây nguy cơ hỏng cả lô hàng hoặc tai nạn cho khách hàng." },
+      { text: "Gật đầu mỉm cười chào hỏi từ bác bảo vệ, cô lao công đến ban giám đốc.", ans: "stay", why: "Thái độ văn minh, tử tế là điểm cộng cực lớn trong mắt nhà tuyển dụng." },
+      { text: "Tiện tay bỏ túi vài chiếc bút bi và con ốc vít thừa của công ty mang về nhà dùng.", ans: "fire", why: "Không có khái niệm 'lấy trộm đồ nhỏ' — trộm cắp tài sản công ty bị sa thải lập tức!" }
+    ];
+
+    var quizQuestionsData = [
+      {
+        q: "Theo góc nhìn của người chủ doanh nghiệp, khái niệm 'Đúng giờ' thực sự có nghĩa là gì?",
+        opts: [
+          "A. Bước chân qua cổng bảo vệ đúng lúc chuông báo 7h30 reo lên.",
+          "B. Có mặt, thay xong đồng phục, cất đồ và sẵn sàng làm việc trước 10–15 phút.",
+          "C. Đi muộn dưới 5 phút nhưng làm bù thêm 5 phút cuối buổi là được.",
+          "D. Miễn là có nhắn tin xin phép trước khi đi muộn thì ngày nào muộn cũng không sao."
+        ],
+        correct: 1,
+        explain: "Luật ngầm doanh nghiệp: 'Đúng giờ' là bạn đã sẵn sàng ở vị trí làm việc trước giờ quy định 10–15 phút để không kích hoạt hiệu ứng Domino làm chậm ca trước và dây chuyền."
+      },
+      {
+        q: "Tại sao doanh nghiệp cấm tuyệt đối việc lén mở điện thoại 1 phút trong ca làm việc?",
+        opts: [
+          "A. Vì sợ tốn wifi và tiền điện sạc pin của công ty.",
+          "B. Vì quản lý muốn kiểm soát đời tư cá nhân của nhân viên.",
+          "C. Vì não bộ mất hàng chục phút hồi phục tập trung, dễ gây hỏng lô hàng, tai nạn hoặc mất khách hàng.",
+          "D. Vì điện thoại sẽ làm hỏng máy chấm công vân tay."
+        ],
+        correct: 2,
+        explain: "Doanh nghiệp mua 8 tiếng bộ óc và đôi bàn tay tập trung của bạn. Một phút lơ là có thể làm hỏng lô hàng trăm triệu, gây tai nạn lao động hoặc khiến khách hàng quay lưng vĩnh viễn."
+      },
+      {
+        q: "Trong xưởng lắp ráp xe máy, một bạn thực tập tự ý bỏ qua 1 bước siết ốc kiểm tra để làm nhanh hơn quy trình SOP. Đây là biểu hiện của căn bệnh nào?",
+        opts: [
+          "A. Tư duy sáng tạo đột phá cần được khen thưởng.",
+          "B. Căn bệnh 'thông minh ẩu' cực kỳ nguy hiểm.",
+          "C. Kỹ năng tối ưu hóa thời gian của nhân sự xuất sắc.",
+          "D. Sự linh hoạt cần thiết của người mới đi làm."
+        ],
+        correct: 1,
+        explain: "Mọi Quy trình vận hành chuẩn (SOP) đều được viết bằng tiền bạc và xương máu. Làm đúng ngay từ đầu luôn nhanh hơn và an toàn hơn làm ẩu rồi sửa sai."
+      },
+      {
+        q: "Khi bị cấp trên góp ý thẳng thắn vì thao tác còn chậm hoặc làm sai, phản ứng nào thể hiện bạn là người trưởng thành, chuyên nghiệp?",
+        opts: [
+          "A. Giải thích ngay rằng tại máy cũ và tại bạn bên cạnh không hướng dẫn kỹ.",
+          "B. Im lặng xị mặt suốt buổi chiều để thể hiện sự không hài lòng.",
+          "C. Lắng nghe, ghi chép vào sổ tay và nói: 'Dạ, em cảm ơn anh/chị, em sẽ sửa ngay!'.",
+          "D. Lên mạng xã hội viết bài ẩn ý phàn nàn về môi trường làm việc khắt khe."
+        ],
+        correct: 2,
+        explain: "Triết lý nhân sự vàng: 'Tuyển dụng vì thái độ, đào tạo về kỹ năng.' Hãy để cái 'tôi' ở ngoài cổng công ty, cầu thị lắng nghe và nhận lỗi thẳng thắn 100%."
+      },
+      {
+        q: "Tình huống nào sau đây thuộc '3 Lằn Ranh Đỏ' khiến bạn bị chấm dứt hợp đồng / sa thải ngay lập tức mà KHÔNG có cơ hội thứ hai?",
+        opts: [
+          "A. Ngày đầu thực tập còn lóng ngóng, thao tác chậm hơn nhân viên cũ.",
+          "B. Chưa biết cách vận hành một phần mềm nội bộ mới của công ty.",
+          "C. Chụp ảnh bảng giá nội bộ & bản vẽ kỹ thuật đăng lên nhóm chat bên ngoài.",
+          "D. Hỏi lại quản lý cách thực hiện một bước khó trong quy trình trước khi làm."
+        ],
+        correct: 2,
+        explain: "Chụp ảnh bản vẽ, bảng giá, dây chuyền sản xuất phát tán ra ngoài là hành vi làm lộ bí mật kinh doanh – 1 trong 3 lằn ranh đỏ tuyệt đối không có cơ hội thứ hai!"
+      },
+      {
+        q: "Bạn hoàn thành nhiệm vụ được giao sớm hơn 30 phút. Là một người trẻ chủ động (không phải 'cây cảnh'), bạn nên làm gì?",
+        opts: [
+          "A. Ngồi im bấm móng tay, lướt web nhẹ nhàng chờ hết giờ cho đỡ mệt.",
+          "B. Kiểm tra lại kỹ kết quả, chủ động báo cáo cấp trên và hỏi xem còn việc gì cần phụ giúp không.",
+          "C. Tản bộ sang khu vực máy móc khác tự bấm thử nút xem máy chạy thế nào.",
+          "D. Xin về sớm 30 phút vì phần việc của mình đã làm xong rồi."
+        ],
+        correct: 1,
+        explain: "Báo cáo kết quả sau khi tự kiểm tra kỹ và hỏi 'Còn việc gì cần em phụ giúp nữa không ạ?' là bí quyết giúp nhiều người trẻ chỉ sau 1 năm đã được cất nhắc làm tổ trưởng, quản lý!"
+      }
+    ];
+
+    /* ==========================================================================
+       8. HỆ THỐNG ÂM THANH LỚP HỌC (WEB AUDIO API + SPEECH SYNTHESIS)
+       ========================================================================== */
+    window.ensureAudioCtx = function () {
+      try {
+        if (!audioCtx) {
+          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {
+        console.warn('Web Audio không khả dụng:', e);
+      }
+    };
+
+    window.playTone = function (freq, duration, type, vol) {
+      try {
+        window.ensureAudioCtx();
+        if (!audioCtx) return;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol || 0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.2));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (duration || 0.2));
+      } catch (e) {}
+    };
+
+    window.playSuccessSound = function () {
+      window.playTone(523.25, 0.14, 'triangle', 0.14);
+      setTimeout(function () { window.playTone(659.25, 0.14, 'triangle', 0.14); }, 95);
+      setTimeout(function () { window.playTone(783.99, 0.28, 'triangle', 0.16); }, 190);
+    };
+
+    window.playErrorSound = function () {
+      window.playTone(220, 0.18, 'sawtooth', 0.08);
+      setTimeout(function () { window.playTone(185, 0.25, 'sawtooth', 0.08); }, 120);
+    };
+
+    window.playVictoryFanfare = function () {
+      var notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach(function (n, idx) {
+        setTimeout(function () { window.playTone(n, 0.35, 'triangle', 0.16); }, idx * 120);
+      });
+    };
+
+    window.toggleAmbientAudio = function () {
+      var btn = document.getElementById('ambient-btn');
+      try {
+        window.ensureAudioCtx();
+        if (!audioCtx) {
+          window.showToast('Trình duyệt không hỗ trợ Web Audio API.');
+          return;
+        }
+        if (!ambientPlaying) {
+          /* Sóng Alpha nhẹ nhàng 210Hz & 220Hz (binaural 10Hz tập trung) */
+          ambientGain = audioCtx.createGain();
+          ambientGain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          ambientOsc1 = audioCtx.createOscillator();
+          ambientOsc2 = audioCtx.createOscillator();
+          ambientOsc1.type = 'sine';
+          ambientOsc2.type = 'sine';
+          ambientOsc1.frequency.setValueAtTime(210, audioCtx.currentTime);
+          ambientOsc2.frequency.setValueAtTime(220, audioCtx.currentTime);
+          ambientOsc1.connect(ambientGain);
+          ambientOsc2.connect(ambientGain);
+          ambientGain.connect(audioCtx.destination);
+          ambientOsc1.start();
+          ambientOsc2.start();
+          ambientPlaying = true;
+          btn.textContent = '🎵 Nhạc Nền: Bật';
+          btn.classList.add('active');
+          window.showToast('Đã bật âm nền sóng Alpha 10Hz giúp lớp học tập trung sâu.');
+        } else {
+          if (ambientOsc1) ambientOsc1.stop();
+          if (ambientOsc2) ambientOsc2.stop();
+          ambientPlaying = false;
+          btn.textContent = '🎵 Nhạc Nền: Tắt';
+          btn.classList.remove('active');
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+    };
+
+    window.speakText = function (text) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          window.showToast('Trình duyệt này chưa hỗ trợ giọng đọc tự động.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'vi-VN';
+        utter.rate = 0.98;
+        utter.pitch = 1.0;
+        var voices = window.speechSynthesis.getVoices();
+        var viVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('vi') !== -1; });
+        if (viVoice) utter.voice = viVoice;
+        window.speechSynthesis.speak(utter);
+        window.showToast('🔊 Đang phát giọng đọc tiếng Việt...');
+      } catch (e) {
+        console.warn('TTS error:', e);
+      }
+    };
+
+    window.stopSpeech = function () {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        window.showToast('🔇 Đã dừng giọng đọc.');
+      } catch (e) {}
+    };
+
+    /* --- THÔNG BÁO TOAST THAY THẾ ALERT() --- */
+    window.showToast = function (msg) {
+      var box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        box.classList.remove('show');
+      }, 3200);
+    };
+
+    /* ==========================================================================
+       9. ĐIỀU HƯỚNG 8 TRẠM, THEME & CỠ CHỮ MÁY CHIẾU
+       ========================================================================== */
+    window.setTheme = function (themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      window.playTone(540, 0.08, 'sine', 0.08);
+    };
+
+    window.setFontScale = function (scale) {
+      document.documentElement.style.setProperty('--font-scale', scale);
+      window.playTone(620, 0.07, 'sine', 0.07);
+      window.showToast('Đã chỉnh cỡ chữ máy chiếu: ' + Math.round(scale * 100) + '%');
+    };
+
+    window.updateSlideUI = function (idx) {
+      currentSlide = idx;
+      var counter = document.getElementById('slide-counter');
+      if (counter) counter.textContent = 'Trạm ' + (idx + 1) + ' / ' + totalSlides;
+      var prevBtn = document.getElementById('prev-slide-btn');
+      var nextBtn = document.getElementById('next-slide-btn');
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === totalSlides - 1);
+
+      var dots = document.querySelectorAll('.side-dot');
+      dots.forEach(function (d, i) {
+        d.classList.toggle('active', i === idx);
+      });
+    };
+
+    window.goToSlide = function (idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= totalSlides) idx = totalSlides - 1;
+      var target = document.getElementById('slide-' + idx);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.updateSlideUI(idx);
+      }
+    };
+
+    window.prevSlide = function () { window.goToSlide(currentSlide - 1); };
+    window.nextSlide = function () { window.goToSlide(currentSlide + 1); };
+
+    /* ==========================================================================
+       10. TRẠM 1: VÒNG QUAY MAY MẮN GỌI HỌC SINH
+       ========================================================================== */
+    window.setWheelMode = function (mode) {
+      wheelMode = mode;
+      document.getElementById('mode-num-btn').classList.toggle('active', mode === 'number');
+      document.getElementById('mode-name-btn').classList.toggle('active', mode === 'names');
+      document.getElementById('wheel-config-num').style.display = (mode === 'number') ? 'flex' : 'none';
+      document.getElementById('wheel-config-names').style.display = (mode === 'names') ? 'block' : 'none';
+      window.renderWheel();
+    };
+
+    window.renderWheel = function () {
+      var svg = document.getElementById('wheel-svg');
+      if (!svg) return;
+      if (wheelMode === 'number') {
+        var count = parseInt(document.getElementById('student-count').value, 10) || 30;
+        if (count < 2) count = 2;
+        if (count > 45) count = 45;
+        wheelItems = [];
+        for (var i = 1; i <= count; i++) wheelItems.push('Số ' + i);
+      } else {
+        var raw = document.getElementById('student-names').value || '';
+        wheelItems = raw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        if (wheelItems.length < 2) wheelItems = ['Học sinh 1', 'Học sinh 2', 'Học sinh 3', 'Học sinh 4'];
+      }
+
+      /* Hiển thị tối đa 16 múi trực quan trên SVG để chữ luôn rõ đẹp */
+      var displaySlices = wheelItems.length > 16 ? 16 : wheelItems.length;
+      var colors = ['#0284c7', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#ef4444', '#0ea5e9', '#14b8a6'];
+      var cx = 130, cy = 130, r = 122;
+      var html = '';
+      for (var s = 0; s < displaySlices; s++) {
+        var a1 = (s * 2 * Math.PI) / displaySlices - Math.PI / 2;
+        var a2 = ((s + 1) * 2 * Math.PI) / displaySlices - Math.PI / 2;
+        var x1 = cx + r * Math.cos(a1);
+        var y1 = cy + r * Math.sin(a1);
+        var x2 = cx + r * Math.cos(a2);
+        var y2 = cy + r * Math.sin(a2);
+        var largeArc = (a2 - a1) > Math.PI ? 1 : 0;
+        var d = 'M ' + cx + ' ' + cy + ' L ' + x1 + ' ' + y1 + ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' 1 ' + x2 + ' ' + y2 + ' Z';
+        var mid = (a1 + a2) / 2;
+        var tx = cx + (r * 0.67) * Math.cos(mid);
+        var ty = cy + (r * 0.67) * Math.sin(mid);
+        var label = wheelItems.length > 16 ? ('#' + Math.round(((s + 1) / displaySlices) * wheelItems.length)) : wheelItems[s].slice(0, 10);
+        html += '<path d="' + d + '" fill="' + colors[s % colors.length] + '" stroke="#ffffff" stroke-width="1.8" />';
+        html += '<text x="' + tx + '" y="' + ty + '" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(' + ((mid * 180 / Math.PI) + 90) + ' ' + tx + ' ' + ty + ')">' + label + '</text>';
+      }
+      html += '<circle cx="130" cy="130" r="24" fill="#0f172a" stroke="#fbbf24" stroke-width="4" />';
+      html += '<text x="130" y="134" fill="#fbbf24" font-size="12" font-weight="900" text-anchor="middle">GO!</text>';
+      svg.innerHTML = html;
+    };
+
+    window.spinWheel = function () {
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+      var btn = document.getElementById('spin-btn');
+      var res = document.getElementById('wheel-result');
+      btn.disabled = true;
+      res.innerHTML = '<span>⏳ Đang chọn ngẫu nhiên đối tác trẻ...</span>';
+
+      var chosenIdx = Math.floor(Math.random() * wheelItems.length);
+      var extraSpins = 1440 + Math.floor(Math.random() * 720);
+      wheelAngle += extraSpins;
+      document.getElementById('wheel-svg').style.transform = 'rotate(' + wheelAngle + 'deg)';
+
+      /* Tiếng tick-tock vui nhộn trong lúc quay */
+      for (var t = 0; t < 18; t++) {
+        (function (step) {
+          setTimeout(function () {
+            window.playTone(420 + (step % 4) * 75, 0.04, 'square', 0.05);
+          }, step * 195);
+        })(t);
+      }
+
+      setTimeout(function () {
+        wheelSpinning = false;
+        btn.disabled = false;
+        var winner = wheelItems[chosenIdx];
+        var q = starterQuestions[Math.floor(Math.random() * starterQuestions.length)];
+        res.innerHTML = '<div style="color:var(--gold); font-size:1.05rem;">🎉 Xin mời: ' + winner + '!</div><div style="font-size:0.8rem; color:var(--text-main); font-weight:600; margin-top:3px;">💬 ' + q + '</div>';
+        window.playSuccessSound();
+      }, 4250);
+    };
+
+    /* ==========================================================================
+       11. TRẠM 2: 6 TRỤ CỘT KỶ LUẬT & MODAL CHI TIẾT
+       ========================================================================== */
+    window.renderPillars = function () {
+      var grid = document.getElementById('pillars-grid');
+      if (!grid) return;
+      grid.innerHTML = pillarsData.map(function (p, i) {
+        return '<div class="card pillar-card" onclick="window.openPillarModal(' + i + ')" role="button" tabindex="0">' +
+          '<span class="pillar-num">0' + p.id + '</span>' +
+          '<div class="pillar-icon">' + p.svg + '</div>' +
+          '<h3 style="font-size:1.05rem; font-weight:900;">' + p.title + '</h3>' +
+          '<p style="font-size:0.88rem; color:var(--text-muted);">' + p.short + '</p>' +
+          '<span class="pillar-cta">🔍 Bấm để mở khóa chi tiết ➜</span>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.openPillarModal = function (index) {
+      var p = pillarsData[index];
+      if (!p) return;
+      document.getElementById('modal-tag').textContent = 'Trụ Cột 0' + p.id + ' / 06 • Chuẩn Doanh Nghiệp';
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-body').innerHTML =
+        '<div style="padding:0.8rem 1rem; border-radius:12px; background:var(--surface-elevated); border:1px solid var(--accent);">' +
+          '<strong style="color:var(--accent);">📌 Luật Ngầm Doanh Nghiệp:</strong><br/>' + p.rule +
+        '</div>' +
+        '<div><strong>🏭 Ví Dụ Thực Tế Tại Xưởng & Quầy Dịch Vụ:</strong><ul style="margin-left:1.25rem; margin-top:0.35rem; display:flex; flex-direction:column; gap:0.4rem;">' +
+          p.examples.map(function (ex) { return '<li>' + ex + '</li>'; }).join('') +
+        '</ul></div>' +
+        '<div class="quote-banner">' + p.quote + '</div>';
+
+      var speakBtn = document.getElementById('modal-speak-btn');
+      speakBtn.onclick = function () {
+        window.speakText(p.title + '. ' + p.rule + ' ' + p.examples.join(' ') + ' ' + p.quote);
+      };
+
+      document.getElementById('pillar-modal').classList.add('open');
+      window.playTone(580, 0.09, 'triangle', 0.1);
+    };
+
+    window.closePillarModal = function () {
+      document.getElementById('pillar-modal').classList.remove('open');
+      window.stopSpeech();
+    };
+
+    window.closeModalOnBackdrop = function (e) {
+      if (e.target && e.target.id === 'pillar-modal') {
+        window.closePillarModal();
+      }
+    };
+
+    /* ==========================================================================
+       12. TRẠM 3: MÔ PHỎNG HIỆU ỨNG DOMINO & SỰ MẤT TẬP TRUNG
+       ========================================================================== */
+    window.updateDominoSim = function (val) {
+      var mins = parseInt(val, 10) || 0;
+      var label = document.getElementById('late-val-label');
+      var statusSvg = document.getElementById('domino-status-svg');
+      var trustEl = document.getElementById('m-trust');
+      var jamEl = document.getElementById('m-jam');
+      var moodEl = document.getElementById('m-mood');
+      var explainEl = document.getElementById('domino-explain');
+
+      /* Góc đổ của 5 quân cờ Domino theo số phút đi muộn */
+      var fallAngles = [0, 0, 0, 0, 0];
+      if (mins >= 1) fallAngles[0] = Math.min(72, 22 + mins * 5);
+      if (mins >= 3) fallAngles[1] = Math.min(74, (mins - 2) * 12);
+      if (mins >= 5) fallAngles[2] = Math.min(76, (mins - 4) * 13);
+      if (mins >= 8) fallAngles[3] = Math.min(78, (mins - 7) * 14);
+      if (mins >= 11) fallAngles[4] = Math.min(82, (mins - 10) * 17);
+
+      for (var i = 0; i < 5; i++) {
+        var dom = document.getElementById('domino-' + (i + 1));
+        if (dom) dom.style.transform = 'rotate(' + fallAngles[i] + 'deg)';
+      }
+
+      var trust = Math.max(10, 100 - mins * 6);
+      var affected = mins === 0 ? 0 : Math.min(45, mins * 3);
+
+      trustEl.textContent = trust + '%';
+      jamEl.textContent = affected + ' người';
+
+      if (mins === 0) {
+        label.textContent = '0 phút (Sớm 15p chuẩn)';
+        label.style.color = 'var(--success)';
+        trustEl.style.color = 'var(--success)';
+        jamEl.style.color = 'var(--success)';
+        moodEl.textContent = '😊 Hài lòng';
+        statusSvg.textContent = '✅ Dây chuyền vận hành trơn tru – Sẵn sàng trước ca 15 phút!';
+        statusSvg.setAttribute('fill', '#10b981');
+        explainEl.innerHTML = '<strong>Tuyệt vời:</strong> Bạn có mặt sớm, nhận bàn giao ca nhẹ nhàng, đồng nghiệp tôn trọng và quản lý hoàn toàn tin tưởng.';
+      } else if (mins <= 5) {
+        label.textContent = 'Muộn ' + mins + ' phút (Cảnh báo Domino)';
+        label.style.color = 'var(--gold)';
+        trustEl.style.color = 'var(--gold)';
+        jamEl.style.color = 'var(--gold)';
+        moodEl.textContent = '😐 Sốt ruột';
+        statusSvg.textContent = '⚠️ Ca trước kẹt không thể về nghỉ – Dây chuyền bắt đầu ùn ứ!';
+        statusSvg.setAttribute('fill', '#fbbf24');
+        explainEl.innerHTML = '<strong>Hiệu ứng Domino bắt đầu:</strong> 5 phút không phải chuyện thời gian, mà là 5 phút bạn đánh mất niềm tin và làm liên lụy cả tập thể.';
+      } else {
+        label.textContent = 'Muộn ' + mins + ' phút (KHỦNG HOẢNG!)';
+        label.style.color = 'var(--danger)';
+        trustEl.style.color = 'var(--danger)';
+        jamEl.style.color = 'var(--danger)';
+        moodEl.textContent = '😡 Quay lưng bỏ đi';
+        statusSvg.textContent = '🚨 ĐỔ VỠ DÂY CHUYỀN! Khách hàng bỏ đi – Lập biên bản kỷ luật!';
+        statusSvg.setAttribute('fill', '#ef4444');
+        explainEl.innerHTML = '<strong>Báo động đỏ:</strong> Chỉ vì sự chậm trễ của một mình bạn, ' + affected + ' đồng nghiệp phải gánh hậu quả, khách hàng bực bội và bạn đứng trước nguy cơ bị loại.';
+      }
+    };
+
+    window.updateFocusSim = function (val) {
+      var checks = parseInt(val, 10) || 0;
+      var label = document.getElementById('phone-val-label');
+      var curve = document.getElementById('focus-curve');
+      var dropsGroup = document.getElementById('focus-drops');
+      var statusSvg = document.getElementById('focus-status-svg');
+      var brainEl = document.getElementById('m-brain');
+      var lostEl = document.getElementById('m-lost');
+      var riskEl = document.getElementById('m-risk');
+      var explainEl = document.getElementById('focus-explain');
+
+      var productivity = Math.max(22, 100 - checks * 15);
+      var lostMins = checks * 25;
+
+      /* Vẽ đường sóng não bộ sụt giảm tương ứng số lần mở điện thoại */
+      var d = 'M45,44';
+      var dotsHtml = '';
+      if (checks === 0) {
+        d = 'M45,44 L495,44';
+      } else {
+        var stepX = 450 / (checks + 1);
+        for (var i = 1; i <= checks; i++) {
+          var cx = Math.round(45 + stepX * i);
+          var dipY = Math.min(134, 88 + checks * 9);
+          var recY = Math.min(110, 48 + i * 10);
+          d += ' L' + (cx - 18) + ',' + (recY - 6) + ' L' + cx + ',' + dipY + ' L' + (cx + 34) + ',' + recY;
+          dotsHtml += '<circle cx="' + cx + '" cy="' + dipY + '" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />';
+        }
+        d += ' L495,' + Math.min(122, 54 + checks * 13);
+      }
+      curve.setAttribute('d', d);
+      dropsGroup.innerHTML = dotsHtml;
+
+      brainEl.textContent = productivity + '%';
+      lostEl.textContent = lostMins + ' phút';
+
+      if (checks === 0) {
+        label.textContent = '0 lần (Cất tủ cá nhân)';
+        label.style.color = 'var(--success)';
+        curve.setAttribute('stroke', '#10b981');
+        brainEl.style.color = 'var(--success)';
+        lostEl.style.color = 'var(--success)';
+        riskEl.textContent = 'Thấp';
+        riskEl.style.color = 'var(--success)';
+        statusSvg.textContent = '🧠 Tập trung sâu 100% – Hiệu suất đỉnh cao & An toàn tuyệt đối';
+        statusSvg.setAttribute('fill', '#10b981');
+        explainEl.innerHTML = '<strong>Kỷ luật thép:</strong> Cất điện thoại vào tủ giúp bạn làm việc nhanh, chính xác, an toàn và ghi điểm tuyệt đối với quản lý.';
+      } else if (checks <= 2) {
+        label.textContent = checks + ' lần (Mất mạch tập trung)';
+        label.style.color = 'var(--gold)';
+        curve.setAttribute('stroke', '#f59e0b');
+        brainEl.style.color = 'var(--gold)';
+        lostEl.style.color = 'var(--gold)';
+        riskEl.textContent = 'Trung bình';
+        riskEl.style.color = 'var(--gold)';
+        statusSvg.textContent = '⚠️ Não bộ bị ngắt quãng – Mất ' + lostMins + ' phút mới lấy lại tập trung!';
+        statusSvg.setAttribute('fill', '#fbbf24');
+        explainEl.innerHTML = '<strong>Cảnh báo:</strong> Bạn chỉ lướt Zalo 1 phút nhưng não bộ mất tới ' + lostMins + ' phút hồi phục, dễ bỏ sót khách hàng hoặc thao tác nhầm.';
+      } else {
+        label.textContent = checks + ' lần (NGUY HIỂM CAO!)';
+        label.style.color = 'var(--danger)';
+        curve.setAttribute('stroke', '#ef4444');
+        brainEl.style.color = 'var(--danger)';
+        lostEl.style.color = 'var(--danger)';
+        riskEl.textContent = 'RẤT CAO!';
+        riskEl.style.color = 'var(--danger)';
+        statusSvg.textContent = '🚨 HỎNG LÔ HÀNG / TAI NẠN DẬP TAY / KHÁCH BỎ ĐI!';
+        statusSvg.setAttribute('fill', '#ef4444');
+        explainEl.innerHTML = '<strong>Hậu quả nặng nề:</strong> Năng suất tụt còn ' + productivity + '%, lãng phí hơn ' + (lostMins / 60).toFixed(1) + ' giờ hồi phục! Nguy cơ lắp sai linh kiện trăm triệu hoặc mất khách vĩnh viễn.';
+      }
+    };
+
+    /* ==========================================================================
+       13. TRẠM 4: 6 THẺ LẬT 3D (THÔNG MINH ẨU & 3 LẰN RANH ĐỎ)
+       ========================================================================== */
+    window.renderFlipCards = function () {
+      var grid = document.getElementById('flip-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = flipCardsData.map(function (c, i) {
+        return '<div class="flip-card" id="flip-card-' + i + '" onclick="window.flipCard(' + i + ')" role="button" tabindex="0">' +
+          '<div class="flip-inner">' +
+            '<div class="flip-face flip-front ' + (c.isRed ? 'red-line' : '') + '">' +
+              '<div>' +
+                '<span class="' + (c.isRed ? 'red-badge' : 'brand-badge') + '">' + c.badge + '</span>' +
+                '<h3 style="font-size:1.05rem; font-weight:900; margin-top:0.55rem;">' + c.frontTitle + '</h3>' +
+                '<p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.35rem;">' + c.frontDesc + '</p>' +
+              '</div>' +
+              '<div style="font-size:0.8rem; font-weight:800; color:var(--accent);">👆 Bấm để lật mở hậu quả & giải pháp</div>' +
+            '</div>' +
+            '<div class="flip-face flip-back">' +
+              '<div>' +
+                '<h3 style="font-size:1.05rem; font-weight:900; color:' + (c.isRed ? 'var(--danger)' : 'var(--success)') + ';">' + c.backTitle + '</h3>' +
+                '<p style="font-size:0.88rem; margin-top:0.5rem; line-height:1.5;">' + c.backDesc + '</p>' +
+              '</div>' +
+              '<div style="font-size:0.78rem; color:var(--text-muted);">🔄 Bấm lại để úp thẻ</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.flipCard = function (idx) {
+      var el = document.getElementById('flip-card-' + idx);
+      if (!el) return;
+      el.classList.toggle('flipped');
+      flippedSet[idx] = true;
+      var count = Object.keys(flippedSet).length;
+      document.getElementById('flip-progress').textContent = 'Đã lật ' + count + '/6 thẻ';
+      window.playTone(490 + idx * 35, 0.08, 'triangle', 0.09);
+    };
+
+    window.flipAllCards = function (openAll) {
+      for (var i = 0; i < flipCardsData.length; i++) {
+        var el = document.getElementById('flip-card-' + i);
+        if (el) el.classList.toggle('flipped', openAll);
+        if (openAll) flippedSet[i] = true;
+      }
+      document.getElementById('flip-progress').textContent = 'Đã lật ' + (openAll ? 6 : Object.keys(flippedSet).length) + '/6 thẻ';
+      window.playTone(600, 0.1, 'sine', 0.08);
+    };
+
+    /* ==========================================================================
+       14. TRẠM 5: TRÒ CHƠI PHÂN LOẠI (KÉO THẢ & BẤM CHỌN)
+       ========================================================================== */
+    window.renderSortCard = function () {
+      var counter = document.getElementById('sort-counter');
+      var textEl = document.getElementById('sort-card-text');
+      var activeCard = document.getElementById('sort-active-card');
+      if (sortIndex >= sortItemsData.length) {
+        sortDone = true;
+        counter.textContent = 'HOÀN THÀNH 10/10!';
+        textEl.innerHTML = '🏆 Bạn đạt <span style="color:var(--gold);">' + sortScore + '/10</span> điểm chuẩn Giám đốc Nhân sự!<br/><span style="font-size:0.86rem; font-weight:600; color:var(--text-muted);">Bấm "Chơi Lại" nếu muốn thử thách thêm.</span>';
+        activeCard.setAttribute('draggable', 'false');
+        window.playVictoryFanfare();
+        window.launchFireworks(3);
+        return;
+      }
+      sortDone = false;
+      activeCard.setAttribute('draggable', 'true');
+      counter.textContent = 'Tình huống ' + (sortIndex + 1) + ' / ' + sortItemsData.length;
+      textEl.textContent = '“' + sortItemsData[sortIndex].text + '”';
+    };
+
+    window.handleDragStart = function (e) {
+      if (sortDone) { e.preventDefault(); return; }
+      e.dataTransfer.setData('text/plain', String(sortIndex));
+    };
+
+    window.allowDrop = function (e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    };
+
+    window.leaveDrop = function (e) {
+      e.currentTarget.classList.remove('drag-over');
+    };
+
+    window.handleDrop = function (e, zone) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      window.sortChoice(zone);
+    };
+
+    window.sortChoice = function (choice) {
+      if (sortDone || sortIndex >= sortItemsData.length) return;
+      var item = sortItemsData[sortIndex];
+      var fb = document.getElementById('sort-feedback');
+      var isCorrect = (choice === item.ans);
+
+      if (isCorrect) {
+        sortScore++;
+        document.getElementById('sort-score').textContent = sortScore;
+        fb.style.borderLeft = '4px solid var(--success)';
+        fb.innerHTML = '<div><strong style="color:var(--success);">✅ Chính xác!</strong> ' + item.why + '</div>';
+        window.playSuccessSound();
+      } else {
+        fb.style.borderLeft = '4px solid var(--danger)';
+        fb.innerHTML = '<div><strong style="color:var(--danger);">❌ Chưa chuẩn rồi!</strong> ' + item.why + '</div>';
+        window.playErrorSound();
+      }
+
+      /* Đưa thẻ vào cột đáp án đúng để học sinh dễ tổng kết */
+      var targetList = document.getElementById(item.ans === 'stay' ? 'stay-list' : 'fire-list');
+      var chip = document.createElement('div');
+      chip.className = 'sorted-chip' + (item.ans === 'fire' ? ' bad' : '');
+      chip.textContent = (item.ans === 'stay' ? '✅ ' : '🚨 ') + item.text;
+      targetList.prepend(chip);
+
+      sortIndex++;
+      window.renderSortCard();
+    };
+
+    window.resetSortGame = function () {
+      sortIndex = 0;
+      sortScore = 0;
+      sortDone = false;
+      document.getElementById('sort-score').textContent = '0';
+      document.getElementById('stay-list').innerHTML = '';
+      document.getElementById('fire-list').innerHTML = '';
+      var fb = document.getElementById('sort-feedback');
+      fb.style.borderLeft = 'none';
+      fb.textContent = '💡 Chọn hoặc kéo thẻ vào đúng cột để nghe phân tích từ Giám đốc Nhân sự!';
+      window.renderSortCard();
+    };
+
+    /* ==========================================================================
+       15. TRẠM 6: ĐẤU TRƯỜNG BẢN LĨNH DOANH NGHIỆP (QUIZ ARENA)
+       ========================================================================== */
+    window.renderQuizQuestion = function () {
+      var stage = document.getElementById('quiz-stage');
+      if (quizIndex >= quizQuestionsData.length) {
+        window.stopQuizTimer();
+        var rank = quizScore >= 700 ? '💎 NHÂN SỰ KIM CƯƠNG (Sẵn sàng làm lãnh đạo!)' :
+                   quizScore >= 400 ? '⭐ ĐỐI TÁC TIỀM NĂNG (Vững kỷ luật doanh nghiệp)' :
+                                      '🌱 TÂN BINH CẦN RÈN THÊM KỶ LUẬT THÉP';
+        stage.innerHTML =
+          '<div style="text-align:center; padding:1.2rem 0;">' +
+            '<div style="font-size:2.6rem;">🏆</div>' +
+            '<h3 style="font-size:1.5rem; font-weight:900; color:var(--gold); margin:0.4rem 0;">HOÀN THÀNH ĐẤU TRƯỜNG BẢN LĨNH!</h3>' +
+            '<p style="font-size:1.1rem; font-weight:800;">Tổng điểm: <span style="color:var(--accent);">' + quizScore + ' điểm</span></p>' +
+            '<p style="font-size:1rem; margin:0.5rem 0 1.1rem;">Danh hiệu: <strong>' + rank + '</strong></p>' +
+            '<button class="btn-primary btn-gold" onclick="window.resetQuiz()">🔄 Chơi Lại Đấu Trường</button>' +
+          '</div>';
+        window.playVictoryFanfare();
+        window.launchFireworks(5);
+        return;
+      }
+
+      /* Khôi phục cấu trúc DOM nếu vừa chơi lại */
+      if (!document.getElementById('quiz-question')) {
+        stage.innerHTML =
+          '<h3 id="quiz-question" style="font-size:1.2rem; font-weight:800; line-height:1.4;"></h3>' +
+          '<div class="quiz-options" id="quiz-options"></div>' +
+          '<div id="quiz-explain-box" style="display:none; margin-top:1rem; padding:0.9rem 1rem; border-radius:12px; background:var(--surface-elevated); border-left:4px solid var(--gold);">' +
+            '<div id="quiz-explain-text" style="font-size:0.93rem;"></div>' +
+            '<button class="btn-primary" style="margin-top:0.75rem;" id="quiz-next-btn" onclick="window.nextQuizQuestion()">Câu Tiếp Theo ➜</button>' +
+          '</div>';
+      }
+
+      var item = quizQuestionsData[quizIndex];
+      quizAnswered = false;
+      quizTimeLeft = 25;
+      document.getElementById('quiz-q-num').textContent = 'Câu ' + (quizIndex + 1) + ' / ' + quizQuestionsData.length;
+      document.getElementById('quiz-score-pill').textContent = '🏆 Điểm: ' + quizScore;
+      document.getElementById('quiz-streak-pill').textContent = '🔥 Chuỗi: x' + Math.max(1, Math.min(3, quizStreak + 1));
+      document.getElementById('quiz-timer-pill').textContent = '⏳ 25s';
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-explain-box').style.display = 'none';
+
+      var optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = item.opts.map(function (opt, idx) {
+        return '<button class="quiz-opt" id="q-opt-' + idx + '" onclick="window.selectQuizOption(' + idx + ')">' + opt + '</button>';
+      }).join('');
+
+      window.startQuizTimer();
+    };
+
+    window.startQuizTimer = function () {
+      window.stopQuizTimer();
+      quizPaused = false;
+      var pauseBtn = document.getElementById('quiz-pause-btn');
+      if (pauseBtn) pauseBtn.textContent = '⏸️ Tạm Dừng';
+      quizTimerId = setInterval(function () {
+        if (quizPaused || quizAnswered) return;
+        /* Chỉ đếm ngược khi giáo viên đang ở Trạm 6 */
+        if (currentSlide !== 5) return;
+        quizTimeLeft--;
+        var pill = document.getElementById('quiz-timer-pill');
+        if (pill) pill.textContent = '⏳ ' + quizTimeLeft + 's';
+        if (quizTimeLeft <= 0) {
+          window.selectQuizOption(-1);
+        }
+      }, 1000);
+    };
+
+    window.stopQuizTimer = function () {
+      if (quizTimerId) {
+        clearInterval(quizTimerId);
+        quizTimerId = null;
+      }
+    };
+
+    window.toggleQuizTimer = function () {
+      quizPaused = !quizPaused;
+      var btn = document.getElementById('quiz-pause-btn');
+      if (btn) btn.textContent = quizPaused ? '▶ Tiếp Tục' : '⏸️ Tạm Dừng';
+    };
+
+    window.selectQuizOption = function (choiceIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      window.stopQuizTimer();
+
+      var item = quizQuestionsData[quizIndex];
+      var btns = document.querySelectorAll('.quiz-opt');
+      btns.forEach(function (b, idx) {
+        b.disabled = true;
+        if (idx === item.correct) b.classList.add('correct');
+        else if (idx === choiceIdx) b.classList.add('wrong');
+      });
+
+      var explainBox = document.getElementById('quiz-explain-box');
+      var explainText = document.getElementById('quiz-explain-text');
+      if (choiceIdx === item.correct) {
+        quizStreak++;
+        var mult = Math.min(3, quizStreak);
+        var gained = (100 + quizTimeLeft * 2) * mult;
+        quizScore += gained;
+        explainText.innerHTML = '<strong style="color:var(--success);">🎉 TUYỆT VỜI! (+' + gained + ' điểm • Combo x' + mult + ')</strong><br/>' + item.explain;
+        window.playSuccessSound();
+      } else {
+        quizStreak = 0;
+        var prefix = choiceIdx === -1 ? '⏰ Hết giờ rồi!' : '💡 Chưa chính xác!';
+        explainText.innerHTML = '<strong style="color:var(--danger);">' + prefix + '</strong><br/>' + item.explain;
+        window.playErrorSound();
+      }
+
+      document.getElementById('quiz-score-pill').textContent = '🏆 Điểm: ' + quizScore;
+      document.getElementById('quiz-streak-pill').textContent = '🔥 Chuỗi: x' + Math.max(1, Math.min(3, quizStreak + 1));
+      document.getElementById('quiz-next-btn').textContent = (quizIndex === quizQuestionsData.length - 1) ? 'Xem Bảng Vinh Danh 🏆' : 'Câu Tiếp Theo ➜';
+      explainBox.style.display = 'block';
+    };
+
+    window.nextQuizQuestion = function () {
+      quizIndex++;
+      window.renderQuizQuestion();
+    };
+
+    window.resetQuiz = function () {
+      quizIndex = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizAnswered = false;
+      window.renderQuizQuestion();
+    };
+
+    /* ==========================================================================
+       16. TRẠM 7: 3 CƠ CHẾ MÔ PHỎNG & BOX BREATHING 4-4-4-4
+       ========================================================================== */
+    window.depositPhone = function () {
+      phoneDepositCount++;
+      var vault = document.getElementById('phone-vault');
+      if (phoneDepositCount === 1) vault.innerHTML = '';
+      var chip = document.createElement('span');
+      chip.style.cssText = 'padding:0.25rem 0.55rem; border-radius:8px; background:rgba(16,185,129,0.2); border:1px solid var(--success); font-size:0.8rem; font-weight:800;';
+      chip.textContent = '📱 Máy #' + phoneDepositCount + ' 🔒';
+      vault.appendChild(chip);
+      window.playTone(680, 0.08, 'sine', 0.1);
+      window.showToast('Đã gửi điện thoại #' + phoneDepositCount + ' vào hộp đầu ca! Toàn tâm tập trung 100%!');
+    };
+
+    window.showReportStep = function (step) {
+      for (var i = 1; i <= 3; i++) {
+        var b = document.getElementById('step3-' + i);
+        if (b) b.classList.toggle('active', i === step);
+      }
+      var box = document.getElementById('report-step-box');
+      if (step === 1) {
+        box.innerHTML = '📝 <strong>Bước 1 – Nhận việc:</strong> Ghi ngay vào sổ tay và nhắc lại yêu cầu: <em>“Dạ, em xác nhận phần việc là..., hạn hoàn thành lúc..., đúng chưa ạ?”</em>';
+      } else if (step === 2) {
+        box.innerHTML = '⚙️ <strong>Bước 2 – Thực hiện:</strong> Làm chuẩn từng bước quy trình SOP; nếu gặp vướng mắc hoặc làm sai lập tức hỏi và báo cáo ngay, tuyệt đối không giấu lỗi.';
+      } else {
+        box.innerHTML = '🚀 <strong>Bước 3 – Báo cáo:</strong> Tự kiểm tra kỹ sản phẩm rồi báo cáo: <em>“Anh/chị ơi, phần việc này em đã hoàn thành và kiểm tra kỹ rồi ạ, còn việc gì cần em phụ giúp nữa không ạ?”</em>';
+      }
+      window.playTone(520 + step * 60, 0.07, 'triangle', 0.08);
+    };
+
+    window.toggleBreath = function () {
+      var btn = document.getElementById('breath-btn');
+      var circle = document.getElementById('breath-circle');
+      var phaseEl = document.getElementById('breath-phase');
+      var countEl = document.getElementById('breath-count');
+      var phases = [
+        { name: 'Hít Vào Sâu', scale: 1.24, color: '#38bdf8', freq: 440 },
+        { name: 'Giữ Hơi', scale: 1.24, color: '#fbbf24', freq: 523 },
+        { name: 'Thở Ra Chậm', scale: 0.86, color: '#10b981', freq: 392 },
+        { name: 'Thả Lỏng', scale: 0.86, color: '#a78bfa', freq: 349 }
+      ];
+
+      if (!breathRunning) {
+        breathRunning = true;
+        breathPhaseIdx = 0;
+        breathSec = 4;
+        btn.textContent = '⏹ Dừng Bài Tập Hít Thở';
+        var applyPhase = function () {
+          var p = phases[breathPhaseIdx];
+          phaseEl.textContent = p.name;
+          countEl.textContent = breathSec;
+          circle.style.transform = 'scale(' + p.scale + ')';
+          circle.style.borderColor = p.color;
+          window.playTone(p.freq, 0.16, 'sine', 0.06);
+        };
+        applyPhase();
+        breathInterval = setInterval(function () {
+          breathSec--;
+          if (breathSec <= 0) {
+            breathPhaseIdx = (breathPhaseIdx + 1) % 4;
+            breathSec = 4;
+            applyPhase();
+          } else {
+            countEl.textContent = breathSec;
+          }
+        }, 1000);
+      } else {
+        breathRunning = false;
+        clearInterval(breathInterval);
+        btn.textContent = '▶ Bắt Đầu Hít Thở 4-4-4-4';
+        phaseEl.textContent = 'Sẵn Sàng';
+        countEl.textContent = '4';
+        circle.style.transform = 'scale(1)';
+        circle.style.borderColor = 'var(--accent)';
+      }
+    };
+
+    /* ==========================================================================
+       17. TRẠM 8: NGHI THỨC TUYÊN THỆ, CHỮ KÝ CANVAS & CHỨNG NHẬN
+       ========================================================================== */
+    window.playOathCeremony = function () {
+      oathTimers.forEach(function (t) { clearTimeout(t); });
+      oathTimers = [];
+      var lines = [
+        "Tôi đến sớm hơn giờ hẹn để tôn trọng người khác.",
+        "Tôi cất điện thoại để toàn tâm cho công việc.",
+        "Tôi làm đúng quy trình và không bao giờ giấu lỗi.",
+        "Tôi mang thái độ tử tế đến mọi nơi tôi làm việc!"
+      ];
+      for (var i = 0; i < 4; i++) {
+        var el = document.getElementById('oath-' + i);
+        if (el) el.classList.remove('glowing');
+      }
+
+      window.speakText("Lời tuyên thệ kỷ luật! " + lines.join(" "));
+
+      lines.forEach(function (_, idx) {
+        var t = setTimeout(function () {
+          for (var j = 0; j < 4; j++) {
+            var el = document.getElementById('oath-' + j);
+            if (el) el.classList.toggle('glowing', j === idx);
+          }
+          window.playTone(523 + idx * 80, 0.18, 'triangle', 0.12);
+          if (idx === 3) {
+            setTimeout(function () { window.launchFireworks(3); }, 1800);
+          }
+        }, idx * 2900);
+        oathTimers.push(t);
+      });
+    };
+
+    window.initSignaturePad = function () {
+      var canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      var getPos = function (evt) {
+        var rect = canvas.getBoundingClientRect();
+        var clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        var clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      };
+
+      var start = function (evt) {
+        evt.preventDefault();
+        isDrawingSig = true;
+        sigHasInk = true;
+        var pos = getPos(evt);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      };
+
+      var move = function (evt) {
+        if (!isDrawingSig) return;
+        evt.preventDefault();
+        var pos = getPos(evt);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      };
+
+      var stop = function () {
+        isDrawingSig = false;
+      };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', stop);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', stop);
+    };
+
+    window.clearSignature = function () {
+      var canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      sigHasInk = false;
+    };
+
+    window.generateCertificate = function () {
+      var name = (document.getElementById('cert-name').value || '').trim();
+      var cls = (document.getElementById('cert-class').value || '').trim() || 'Lớp Trải Nghiệm THPT';
+      var habit = document.getElementById('cert-habit').value;
+      if (!name) {
+        window.showToast('⚠️ Vui lòng nhập Họ và Tên học sinh trước khi tạo thẻ chứng nhận!');
+        document.getElementById('cert-name').focus();
+        return;
+      }
+
+      var canvas = document.getElementById('sig-canvas');
+      if (!sigHasInk) {
+        /* Tự động ký đẹp bằng chữ nghiêng nếu học sinh chưa vẽ tay */
+        var ctx = canvas.getContext('2d');
+        ctx.font = 'italic 700 28px Lora, Georgia, serif';
+        ctx.fillStyle = '#1e3a8a';
+        ctx.textAlign = 'center';
+        ctx.fillText(name, canvas.width / 2, 68);
+      }
+
+      document.getElementById('out-cert-name').textContent = name.toUpperCase();
+      document.getElementById('out-cert-class').textContent = 'Đơn vị: ' + cls;
+      document.getElementById('out-cert-habit').textContent = habit;
+      var now = new Date();
+      document.getElementById('out-cert-date').textContent = now.toLocaleDateString('vi-VN');
+      document.getElementById('out-cert-sig').src = canvas.toDataURL('image/png');
+
+      document.getElementById('cert-form-area').style.display = 'none';
+      document.getElementById('cert-result-area').style.display = 'block';
+      window.playVictoryFanfare();
+      window.launchFireworks(6);
+      window.showToast('🎖️ Chúc mừng ' + name + ' đã nhận Thẻ Chứng Nhận Danh Dự!');
+    };
+
+    window.resetCertificateForm = function () {
+      document.getElementById('cert-form-area').style.display = 'flex';
+      document.getElementById('cert-result-area').style.display = 'none';
+      document.getElementById('cert-name').value = '';
+      window.clearSignature();
+    };
+
+    /* ==========================================================================
+       18. PHÁO HOA CANVAS & TẢI FILE HTML VỀ MÁY
+       ========================================================================== */
+    window.resizeFireworks = function () {
+      var c = document.getElementById('fireworks-canvas');
+      if (!c) return;
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    };
+
+    window.launchFireworks = function (bursts) {
+      var c = document.getElementById('fireworks-canvas');
+      if (!c) return;
+      var count = bursts || 3;
+      var palette = ['#38bdf8', '#fbbf24', '#10b981', '#f472b6', '#ef4444', '#a78bfa'];
+      for (var b = 0; b < count; b++) {
+        (function (delay) {
+          setTimeout(function () {
+            var cx = Math.random() * c.width * 0.7 + c.width * 0.15;
+            var cy = Math.random() * c.height * 0.45 + c.height * 0.12;
+            for (var i = 0; i < 42; i++) {
+              var ang = (Math.PI * 2 * i) / 42 + Math.random() * 0.2;
+              var spd = 2.2 + Math.random() * 4.8;
+              fwParticles.push({
+                x: cx, y: cy,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                alpha: 1,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                size: 2.5 + Math.random() * 2.5
+              });
+            }
+            if (!fwAnimating) window.animateFireworks();
+          }, delay * 320);
+        })(b);
+      }
+    };
+
+    window.animateFireworks = function () {
+      var c = document.getElementById('fireworks-canvas');
+      if (!c) return;
+      var ctx = c.getContext('2d');
+      fwAnimating = true;
+      var tick = function () {
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (var i = fwParticles.length - 1; i >= 0; i--) {
+          var p = fwParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.alpha -= 0.018;
+          if (p.alpha <= 0) {
+            fwParticles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (fwParticles.length > 0) {
+          requestAnimationFrame(tick);
+        } else {
+          fwAnimating = false;
+        }
+      };
+      requestAnimationFrame(tick);
+    };
+
+    window.downloadLecture = function () {
+      try {
+        var htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        var blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '1209_TraiNghiem_Ky_Luat_Doanh_Nghiep_V01.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        window.showToast('💾 Đang tải file 1209_TraiNghiem_Ky_Luat_Doanh_Nghiep_V01.html về máy!');
+      } catch (e) {
+        window.showToast('Không thể tải tự động, bạn có thể nhấn Ctrl+S để lưu trang.');
+      }
+    };
+
+    /* ==========================================================================
+       19. KHỞI CHẠY ỨNG DỤNG KHI TRANG TẢI XONG (WINDOW.ONLOAD)
+       ========================================================================== */
+    window.onload = function () {
+      window.renderWheel();
+      window.renderPillars();
+      window.updateDominoSim(0);
+      window.updateFocusSim(0);
+      window.renderFlipCards();
+      window.renderSortCard();
+      window.renderQuizQuestion();
+      window.initSignaturePad();
+      window.resizeFireworks();
+
+      window.addEventListener('resize', window.resizeFireworks);
+
+      /* Theo dõi trạm đang hiển thị khi cuộn chuột */
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+              var idNum = parseInt(entry.target.id.replace('slide-', ''), 10);
+              if (!isNaN(idNum)) window.updateSlideUI(idNum);
+            }
+          });
+        }, { threshold: 0.5 });
+
+        for (var i = 0; i < totalSlides; i++) {
+          var s = document.getElementById('slide-' + i);
+          if (s) obs.observe(s);
+        }
+      }
+
+      /* Hỗ trợ điều hướng bằng phím mũi tên trên bàn phím */
+      window.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          window.nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          window.prevSlide();
+        } else if (e.key === 'Escape') {
+          window.closePillarModal();
+        }
+      });
+    };
+  </script>
+</body>
+</html>

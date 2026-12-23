@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trị Bệnh Lề Mề & Rèn Tác Phong Công Nghiệp</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro cho tiếng Việt sắc nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #090d16;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Khung sân khấu trình chiếu giữ tỷ lệ 16:9 tự động co giãn theo màn hình */
+    #presentation-stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+    }
+
+    #slide-scaler {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.75);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    /* Từng trang slide */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(30px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      z-index: 10;
+    }
+
+    /* Thanh điều khiển nổi phía dưới */
+    .nav-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #ea580c;
+      transform: scale(1.08);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Chế độ in toàn bộ slide */
+    @media print {
+      body {
+        overflow: visible;
+        background: #ffffff;
+      }
+      #presentation-stage {
+        display: block;
+        height: auto;
+        background: none;
+      }
+      #slide-scaler {
+        transform: none !important;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        margin-bottom: 20px;
+        border: 1px solid #e2e8f0;
+      }
+      .nav-bar {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="presentation-stage">
+    <div id="slide-scaler">
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 1: TRANG BÌA (TITLE SLIDE)                          -->
+      <!-- ========================================================= -->
+      <section class="slide active bg-slate-900 text-white p-16 justify-between relative overflow-hidden" data-slide="1">
+        <!-- Họa tiết trang trí nền -->
+        <div class="absolute -right-24 -top-24 w-[520px] h-[520px] rounded-full bg-orange-600/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute right-12 bottom-12 w-[380px] h-[380px] rounded-3xl overflow-hidden border-4 border-slate-700/80 shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80"
+               onerror="this.src='https://placehold.co/800x800/1e293b/ea580c?text=Tac+Phong+Cong+Nghiep'"
+               alt="Kỹ thuật viên trẻ tác phong chuyên nghiệp"
+               class="w-full h-full object-cover">
+        </div>
+
+        <div class="z-10 max-w-3xl mt-4">
+          <span class="inline-block bg-orange-600 text-white text-lg font-extrabold uppercase tracking-wider px-5 py-2 rounded-full mb-7 shadow-lg">
+            <i class="fa-solid fa-fire-flame-curved mr-2"></i>Kỹ Năng Nghề Nghiệp & Kỷ Luật Nội Trú
+          </span>
+          <h1 class="text-[60px] font-black leading-[1.15] tracking-tight text-white mb-7">
+            Trị Bệnh Lề Mề, Trì Hoãn &amp; Rèn Tác Phong Nhanh Nhẹn
+          </h1>
+          <p class="text-[26px] font-medium text-slate-300 leading-relaxed max-w-2xl">
+            Hành trang sống còn giúp học sinh học nghề chinh phục môi trường doanh nghiệp khắc nghiệt.
+          </p>
+        </div>
+
+        <div class="z-10 flex items-center gap-4">
+          <div class="w-24 h-2 bg-orange-500 rounded-full"></div>
+          <span class="text-slate-400 text-lg font-semibold">Chuyên đề rèn luyện thực chiến dành cho học sinh trung cấp</span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 2: CHUYỂN PHẦN 01                                   -->
+      <!-- ========================================================= -->
+      <section class="slide bg-slate-50 p-16 justify-center relative" data-slide="2">
+        <div class="flex items-center gap-10 max-w-5xl mx-auto">
+          <div class="w-4 h-44 bg-orange-600 rounded-full shrink-0 shadow-md"></div>
+          <div>
+            <p class="text-2xl font-extrabold text-orange-600 uppercase tracking-widest mb-3">
+              Phần 01 • Nhận Thức Cốt Lõi
+            </p>
+            <h2 class="text-[56px] font-black text-slate-900 leading-[1.15] mb-5">
+              Sự Thật Khắc Nghiệt Tại Doanh Nghiệp
+            </h2>
+            <p class="text-[26px] font-medium text-slate-600 leading-relaxed">
+              Doanh nghiệp trả lương để mua <strong class="text-slate-900">kết quả và tiến độ</strong>, không trả tiền cho sự thông cảm hay lý do chậm trễ.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 3: 3 SỰ THẬT Ở DOANH NGHIỆP                         -->
+      <!-- ========================================================= -->
+      <section class="slide bg-white p-14 justify-between" data-slide="3">
+        <div class="flex items-center justify-between border-b-2 border-slate-100 pb-4">
+          <h2 class="text-[40px] font-black text-slate-900">
+            3 Quy Luật Sinh Tồn Khi Bước Chân Đi Làm
+          </h2>
+          <span class="bg-orange-100 text-orange-700 font-extrabold text-lg px-4 py-1.5 rounded-xl">Phần 01</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-10 items-center my-auto">
+          <!-- Ảnh minh họa bên trái -->
+          <div class="col-span-5 h-[490px] rounded-2xl overflow-hidden shadow-xl border border-slate-200 relative">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80"
+                 onerror="this.src='https://placehold.co/600x700/0f172a/ffffff?text=Day+Chuyen+San+Xuat'"
+                 alt="Dây chuyền sản xuất công nghiệp"
+                 class="w-full h-full object-cover">
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/90 via-slate-900/50 to-transparent p-6">
+              <p class="text-white text-xl font-bold leading-snug">
+                "Trong nhà máy, 1 phút đứng dây chuyền là thiệt hại hàng chục triệu đồng."
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 Luận điểm lớn bên phải -->
+          <div class="col-span-7 flex flex-col gap-6">
+            <div class="bg-orange-50 border-l-8 border-orange-600 p-6 rounded-r-2xl">
+              <h3 class="text-[26px] font-extrabold text-orange-800 mb-2">
+                1. Một mắt xích chậm = Tê liệt cả dây chuyền
+              </h3>
+              <p class="text-[22px] font-medium text-slate-700 leading-snug">
+                Người lề mề không chỉ tự hại mình mà kéo lùi cả tổ sản xuất — và bị sa thải ngay tuần thử việc đầu tiên.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 border-l-8 border-slate-800 p-6 rounded-r-2xl">
+              <h3 class="text-[26px] font-extrabold text-slate-900 mb-2">
+                2. Tác phong quyết định mức lương &amp; thăng tiến
+              </h3>
+              <p class="text-[22px] font-medium text-slate-700 leading-snug">
+                Cùng tay nghề, quản lý luôn tăng lương cho người <strong>đúng giờ, nhận việc dứt khoát, trả kết quả sớm</strong>.
+              </p>
+            </div>
+
+            <div class="bg-teal-50 border-l-8 border-teal-600 p-6 rounded-r-2xl">
+              <h3 class="text-[26px] font-extrabold text-teal-900 mb-2">
+                3. Thói quen không tự sinh ra ngày đi làm
+              </h3>
+              <p class="text-[22px] font-medium text-slate-700 leading-snug">
+                Muốn trụ vững ở doanh nghiệp, phải rèn tác phong công nghiệp ngay từ <strong>phòng nội trú &amp; xưởng trường</strong> hôm nay.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 4: BÓC TRẦN 3 CÁI BẪY TRÌ HOÃN                      -->
+      <!-- ========================================================= -->
+      <section class="slide bg-slate-50 p-14 justify-between" data-slide="4">
+        <div class="flex items-center justify-between border-b-2 border-slate-200 pb-4">
+          <h2 class="text-[40px] font-black text-slate-900">
+            Vì Sao Chúng Ta Hay Lề Mề, Trì Hoãn?
+          </h2>
+          <span class="bg-slate-200 text-slate-800 font-extrabold text-lg px-4 py-1.5 rounded-xl">Bắt Đúng Bệnh</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-8 my-auto">
+          <!-- Card 1 -->
+          <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-100 flex flex-col justify-between h-[470px]">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-3xl mb-6">
+                <i class="fa-solid fa-hourglass-half"></i>
+              </div>
+              <h3 class="text-[28px] font-black text-slate-900 mb-4 leading-tight">
+                Bẫy "Tí Nữa Làm"
+              </h3>
+              <p class="text-[22px] font-medium text-slate-600 leading-relaxed">
+                Chủ quan nghĩ còn nhiều thời gian, đợi nước đến chân mới nhảy nên làm qua loa, sai sót và hoảng loạn.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 text-orange-600 font-extrabold text-xl">
+              <i class="fa-solid fa-triangle-exclamation mr-2"></i>Luôn trễ hạn chót
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-100 flex flex-col justify-between h-[470px]">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-3xl mb-6">
+                <i class="fa-solid fa-signs-post"></i>
+              </div>
+              <h3 class="text-[28px] font-black text-slate-900 mb-4 leading-tight">
+                Bẫy Mù Mờ Việc
+              </h3>
+              <p class="text-[22px] font-medium text-slate-600 leading-relaxed">
+                Thấy cả đống việc nhưng không biết làm việc nào trước. Não bộ bị rối nên tự chọn cách né tránh.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 text-teal-700 font-extrabold text-xl">
+              <i class="fa-solid fa-circle-question mr-2"></i>Loay hoay mất giờ
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-100 flex flex-col justify-between h-[470px]">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-3xl mb-6">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+              </div>
+              <h3 class="text-[28px] font-black text-slate-900 mb-4 leading-tight">
+                Bẫy Vui Tức Thì
+              </h3>
+              <p class="text-[22px] font-medium text-slate-600 leading-relaxed">
+                Lướt TikTok, cày game mang lại niềm vui sau 3 giây, trong khi học nghề phải rèn luyện bền bỉ mới giỏi.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 text-slate-800 font-extrabold text-xl">
+              <i class="fa-solid fa-ban mr-2"></i>Đánh mất tương lai
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 5: CHUYỂN PHẦN 02                                   -->
+      <!-- ========================================================= -->
+      <section class="slide bg-white p-16 justify-center relative" data-slide="5">
+        <div class="flex items-center gap-10 max-w-5xl mx-auto">
+          <div class="w-4 h-44 bg-teal-600 rounded-full shrink-0 shadow-md"></div>
+          <div>
+            <p class="text-2xl font-extrabold text-teal-600 uppercase tracking-widest mb-3">
+              Phần 02 • Kỹ Năng Quản Lý Thời Gian
+            </p>
+            <h2 class="text-[56px] font-black text-slate-900 leading-[1.15] mb-5">
+              Sắp Xếp Công Việc Theo Mức Độ Ưu Tiên
+            </h2>
+            <p class="text-[26px] font-medium text-slate-600 leading-relaxed">
+              Không bao giờ để rơi vào cảnh <strong class="text-slate-900">"việc quan trọng thì quên, việc vô bổ lại làm cả buổi"</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 6: QUY TẮC 3 CHIẾC ĐÈN TÍN HIỆU                     -->
+      <!-- ========================================================= -->
+      <section class="slide bg-slate-50 p-14 justify-between" data-slide="6">
+        <div class="flex items-center justify-between border-b-2 border-slate-200 pb-4">
+          <h2 class="text-[40px] font-black text-slate-900">
+            Bộ Lọc "3 Chiếc Đèn Tín Hiệu" Trước Khi Làm Việc
+          </h2>
+          <span class="bg-teal-100 text-teal-800 font-extrabold text-lg px-4 py-1.5 rounded-xl">Công Cụ Vàng</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-8 my-auto">
+          <!-- ĐÈN ĐỎ -->
+          <div class="bg-red-50 border-2 border-red-200 rounded-3xl p-8 flex flex-col justify-between h-[480px] shadow-md">
+            <div>
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 rounded-full bg-red-600 shadow-lg shadow-red-600/40 flex items-center justify-center text-white text-2xl font-black">1</div>
+                <h3 class="text-[30px] font-black text-red-800">ĐÈN ĐỎ</h3>
+              </div>
+              <p class="text-[22px] font-extrabold text-red-700 mb-4">
+                Việc sống còn — Làm NGAY LẬP TỨC
+              </p>
+              <p class="text-[21px] font-medium text-slate-800 leading-relaxed">
+                Gấp &amp; rất quan trọng. Không làm ngay sẽ bị kỷ luật hoặc mất quyền lợi.
+              </p>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-4 border border-red-200">
+              <p class="text-[19px] font-bold text-red-900">
+                <i class="fa-solid fa-check-circle mr-1.5"></i>Ví dụ: Điểm danh lớp, nộp bài kiểm tra, báo cáo xin phép.
+              </p>
+            </div>
+          </div>
+
+          <!-- ĐÈN VÀNG -->
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-8 flex flex-col justify-between h-[480px] shadow-md">
+            <div>
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 rounded-full bg-amber-500 shadow-lg shadow-amber-500/40 flex items-center justify-center text-white text-2xl font-black">2</div>
+                <h3 class="text-[30px] font-black text-amber-800">ĐÈN VÀNG</h3>
+              </div>
+              <p class="text-[22px] font-extrabold text-amber-700 mb-4">
+                Việc tương lai — Lên LỊCH CỐ ĐỊNH
+              </p>
+              <p class="text-[21px] font-medium text-slate-800 leading-relaxed">
+                Chưa cháy nhà hôm nay nhưng quyết định tay nghề &amp; thu nhập sau này.
+              </p>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-4 border border-amber-200">
+              <p class="text-[19px] font-bold text-amber-900">
+                <i class="fa-solid fa-calendar-check mr-1.5"></i>Ví dụ: Tự học 19h30–21h00, luyện tay nghề, tập thể dục.
+              </p>
+            </div>
+          </div>
+
+          <!-- ĐÈN XÁM -->
+          <div class="bg-slate-200/70 border-2 border-slate-300 rounded-3xl p-8 flex flex-col justify-between h-[480px] shadow-md">
+            <div>
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 rounded-full bg-slate-600 shadow-lg flex items-center justify-center text-white text-2xl font-black">3</div>
+                <h3 class="text-[30px] font-black text-slate-800">ĐÈN XÁM</h3>
+              </div>
+              <p class="text-[22px] font-extrabold text-slate-700 mb-4">
+                Việc gây nhiễu — CẮT BỎ KHÔNG TIẾC
+              </p>
+              <p class="text-[21px] font-medium text-slate-700 leading-relaxed">
+                Không giúp ích cho tương lai nhưng ngốn hàng giờ mỗi ngày. Chỉ dùng sau khi xong Đỏ &amp; Vàng.
+              </p>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-4 border border-slate-300">
+              <p class="text-[19px] font-bold text-slate-800">
+                <i class="fa-solid fa-trash-can mr-1.5"></i>Ví dụ: Lướt mạng vô thức, buôn chuyện, cày game đêm.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 7: TỔNG QUAN QUY TRÌNH 5 BƯỚC NỘI TRÚ               -->
+      <!-- ========================================================= -->
+      <section class="slide bg-white p-14 justify-between" data-slide="7">
+        <div class="flex items-center justify-between border-b-2 border-slate-100 pb-4">
+          <h2 class="text-[40px] font-black text-slate-900">
+            Quy Trình 5 Bước Rèn Kỷ Luật Nội Trú (21 Ngày)
+          </h2>
+          <span class="bg-orange-600 text-white font-extrabold text-lg px-4 py-1.5 rounded-xl">Cầm Tay Chỉ Việc</span>
+        </div>
+
+        <div class="grid grid-cols-5 gap-5 my-auto">
+          <!-- Bước 1 -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 flex flex-col items-center text-center h-[450px] justify-between">
+            <div class="w-16 h-16 rounded-full bg-slate-900 text-white text-2xl font-black flex items-center justify-center shadow-md">01</div>
+            <div>
+              <h3 class="text-[24px] font-black text-slate-900 mb-3">Chốt 21h30 Tối</h3>
+              <p class="text-[19px] font-medium text-slate-600 leading-snug">
+                Soạn sẵn đồng phục, thẻ, dụng cụ &amp; ghi 3 việc Đèn Đỏ ngày mai.
+              </p>
+            </div>
+            <span class="text-sm font-extrabold uppercase tracking-wider text-slate-500 bg-slate-200 px-3 py-1 rounded-full">10 Phút Tối</span>
+          </div>
+
+          <!-- Bước 2 -->
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-6 flex flex-col items-center text-center h-[450px] justify-between">
+            <div class="w-16 h-16 rounded-full bg-orange-600 text-white text-2xl font-black flex items-center justify-center shadow-md">02</div>
+            <div>
+              <h3 class="text-[24px] font-black text-orange-900 mb-3">Đếm 5-4-3-2-1</h3>
+              <p class="text-[19px] font-medium text-slate-700 leading-snug">
+                Chuông reo bật dậy ngay lập tức, cấm nằm nán ngủ nướng.
+              </p>
+            </div>
+            <span class="text-sm font-extrabold uppercase tracking-wider text-orange-700 bg-orange-200 px-3 py-1 rounded-full">5 Giây Sáng</span>
+          </div>
+
+          <!-- Bước 3 -->
+          <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-6 flex flex-col items-center text-center h-[450px] justify-between">
+            <div class="w-16 h-16 rounded-full bg-teal-600 text-white text-2xl font-black flex items-center justify-center shadow-md">03</div>
+            <div>
+              <h3 class="text-[24px] font-black text-teal-900 mb-3">Luật 2 Phút</h3>
+              <p class="text-[19px] font-medium text-slate-700 leading-snug">
+                Gấp chăn, rửa bát, cất đồ xưởng: dưới 2 phút làm liền tay.
+              </p>
+            </div>
+            <span class="text-sm font-extrabold uppercase tracking-wider text-teal-800 bg-teal-200 px-3 py-1 rounded-full">Làm Tại Chỗ</span>
+          </div>
+
+          <!-- Bước 4 -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 flex flex-col items-center text-center h-[450px] justify-between">
+            <div class="w-16 h-16 rounded-full bg-slate-900 text-white text-2xl font-black flex items-center justify-center shadow-md">04</div>
+            <div>
+              <h3 class="text-[24px] font-black text-slate-900 mb-3">Hiệp 25 Phút</h3>
+              <p class="text-[19px] font-medium text-slate-600 leading-snug">
+                Khóa điện thoại, tập trung 100% giải quyết việc khó trong 25 phút.
+              </p>
+            </div>
+            <span class="text-sm font-extrabold uppercase tracking-wider text-slate-500 bg-slate-200 px-3 py-1 rounded-full">Tập Trung Sâu</span>
+          </div>
+
+          <!-- Bước 5 -->
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-6 flex flex-col items-center text-center h-[450px] justify-between">
+            <div class="w-16 h-16 rounded-full bg-orange-600 text-white text-2xl font-black flex items-center justify-center shadow-md">05</div>
+            <div>
+              <h3 class="text-[24px] font-black text-orange-900 mb-3">Sớm 10 Phút</h3>
+              <p class="text-[19px] font-medium text-slate-700 leading-snug">
+                Đến lớp/xưởng sớm 10 phút &amp; rèn phản xạ 3 Nhanh.
+              </p>
+            </div>
+            <span class="text-sm font-extrabold uppercase tracking-wider text-orange-700 bg-orange-200 px-3 py-1 rounded-full">Chuẩn Thợ Giỏi</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 8: CHI TIẾT BƯỚC 1 & 2                              -->
+      <!-- ========================================================= -->
+      <section class="slide bg-slate-50 p-14 justify-between" data-slide="8">
+        <div class="flex items-center justify-between border-b-2 border-slate-200 pb-4">
+          <h2 class="text-[40px] font-black text-slate-900">
+            Bước 1 &amp; Bước 2: Đánh Bại Cơn Lười Buổi Sáng
+          </h2>
+          <span class="bg-slate-900 text-white font-extrabold text-lg px-4 py-1.5 rounded-xl">Hành Động Cụ Thể</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-10 items-center my-auto">
+          <div class="col-span-7 flex flex-col gap-7">
+            <div class="bg-white p-8 rounded-3xl shadow-md border-l-8 border-teal-600">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="bg-teal-600 text-white font-black px-3 py-1 rounded-lg text-lg">BƯỚC 1</span>
+                <h3 class="text-[28px] font-black text-slate-900">Chốt "Lệnh Chuẩn Bị" lúc 21h30 tối</h3>
+              </div>
+              <p class="text-[22px] font-medium text-slate-700 leading-relaxed">
+                Xếp sẵn đồng phục, thẻ học sinh, sách vở, dụng cụ ngay đầu giường. Viết ra <strong>3 việc Đèn Đỏ</strong> của ngày mai để sáng dậy không mất 15 phút tìm đồ.
+              </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-md border-l-8 border-orange-600">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="bg-orange-600 text-white font-black px-3 py-1 rounded-lg text-lg">BƯỚC 2</span>
+                <h3 class="text-[28px] font-black text-slate-900">Đếm ngược 5 - 4 - 3 - 2 - 1 bật dậy</h3>
+              </div>
+              <p class="text-[22px] font-medium text-slate-700 leading-relaxed">
+                Đặt chuông báo thức <strong>xa tầm tay</strong>. Chuông reo là đếm ngược 5 giây và đặt hai chân chạm sàn ngay lập tức trước khi não kịp xin "ngủ thêm 5 phút".
+              </p>
+            </div>
+          </div>
+
+          <div class="col-span-5 h-[480px] rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+            <img src="https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=900&q=80"
+                 onerror="this.src='https://placehold.co/600x700/ea580c/ffffff?text=5-4-3-2-1+Bat+Day'"
+                 alt="Đồng hồ báo thức buổi sáng"
+                 class="w-full h-full object-cover">
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 9: CHI TIẾT BƯỚC 3 (LUẬT 2 PHÚT)                    -->
+      <!-- ========================================================= -->
+      <section class="slide bg-white p-14 justify-between" data-slide="9">
+        <div class="flex items-center justify-between border-b-2 border-slate-100 pb-4">
+          <h2 class="text-[40px] font-black text-slate-900">
+            Bước 3: Kỷ Luật "Dưới 2 Phút Là Làm Liền Tay"
+          </h2>
+          <span class="bg-teal-600 text-white font-extrabold text-lg px-4 py-1.5 rounded-xl">Xóa Sổ Chần Chừ</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-10 items-center my-auto">
+          <div class="col-span-5 h-[480px] rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+            <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80"
+                 onerror="this.src='https://placehold.co/600x700/0d9488/ffffff?text=Phong+Noi+Tru+Gon+Gang'"
+                 alt="Phòng ký túc xá gọn gàng ngăn nắp"
+                 class="w-full h-full object-cover">
+          </div>
+
+          <div class="col-span-7 grid grid-cols-1 gap-5">
+            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 flex items-center gap-5">
+              <div class="w-14 h-14 rounded-2xl bg-orange-600 text-white flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-bed"></i>
+              </div>
+              <div>
+                <h3 class="text-[24px] font-black text-slate-900">Vừa rời giường: Gấp chăn màn ngay</h3>
+                <p class="text-[20px] font-medium text-slate-600">Chiến thắng đầu tiên trong ngày chỉ mất đúng 90 giây.</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 flex items-center gap-5">
+              <div class="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-utensils"></i>
+              </div>
+              <div>
+                <h3 class="text-[24px] font-black text-slate-900">Ăn cơm xong: Rửa bát đũa ngay</h3>
+                <p class="text-[20px] font-medium text-slate-600">Tuyệt đối không ngâm chậu, không đùn đẩy sang bữa sau.</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 flex items-center gap-5">
+              <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+              </div>
+              <div>
+                <h3 class="text-[24px] font-black text-slate-900">Hết giờ xưởng: Thu dọn dụng cụ tại chỗ</h3>
+                <p class="text-[20px] font-medium text-slate-600">Lau sạch thiết bị, trả đúng vị trí quy định (Chuẩn 5S).</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 flex items-center gap-5">
+              <div class="w-14 h-14 rounded-2xl bg-orange-600 text-white flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-comment-dots"></i>
+              </div>
+              <div>
+                <h3 class="text-[24px] font-black text-slate-900">Nhận tin nhắn thầy cô: Phản hồi liền</h3>
+                <p class="text-[20px] font-medium text-slate-600">Xác nhận rõ ràng ngay trong 2 phút, không xem rồi để đó.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 10: CHI TIẾT BƯỚC 4 (ĐỒNG HỒ 25 PHÚT)               -->
+      <!-- ========================================================= -->
+      <section class="slide bg-slate-900 text-white p-14 justify-between relative overflow-hidden" data-slide="10">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#ea580c33,transparent_60%)] pointer-events-none"></div>
+
+        <div class="flex items-center justify-between border-b border-slate-700 pb-4 z-10">
+          <h2 class="text-[40px] font-black text-white">
+            Bước 4: Dùng "Đồng Hồ 25 Phút" Trị Ngại Việc Khó
+          </h2>
+          <span class="bg-orange-600 text-white font-extrabold text-lg px-4 py-1.5 rounded-xl">Kỹ Thuật Pomodoro</span>
+        </div>
+
+        <div class="my-auto flex flex-col items-center text-center z-10">
+          <div class="inline-flex items-baseline gap-4 bg-slate-800/90 border-2 border-orange-500/50 px-12 py-6 rounded-3xl shadow-2xl mb-8">
+            <span class="text-[110px] font-black text-orange-500 leading-none">25</span>
+            <span class="text-[48px] font-black text-white uppercase">Phút</span>
+          </div>
+
+          <h3 class="text-[32px] font-extrabold text-white max-w-4xl mb-6 leading-snug">
+            Cất điện thoại vào tủ khóa — Chỉ tập trung làm <span class="text-orange-400 underline">1 việc duy nhất</span> cho đến khi hết chuông!
+          </h3>
+
+          <div class="grid grid-cols-3 gap-6 max-w-5xl w-full mt-2">
+            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
+              <p class="text-orange-400 font-black text-xl mb-1">1. Cắt cám dỗ</p>
+              <p class="text-slate-300 text-lg font-medium">Bật chế độ máy bay hoặc khóa điện thoại vào ngăn tủ.</p>
+            </div>
+            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
+              <p class="text-orange-400 font-black text-xl mb-1">2. Cắt nhỏ việc lớn</p>
+              <p class="text-slate-300 text-lg font-medium">Chia bài thực hành dài thành từng chặng 25 phút dễ nuốt.</p>
+            </div>
+            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
+              <p class="text-orange-400 font-black text-xl mb-1">3. Nghỉ 5 phút</p>
+              <p class="text-slate-300 text-lg font-medium">Hết 25 phút đứng dậy vươn vai uống nước rồi làm hiệp 2.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 11: CHI TIẾT BƯỚC 5 (3 NHANH & SỚM 10 PHÚT)         -->
+      <!-- ========================================================= -->
+      <section class="slide bg-slate-50 p-14 justify-between" data-slide="11">
+        <div class="flex items-center justify-between border-b-2 border-slate-200 pb-4">
+          <h2 class="text-[40px] font-black text-slate-900">
+            Bước 5: Phản Xạ "3 Nhanh" &amp; Quy Tắc Sớm 10 Phút
+          </h2>
+          <span class="bg-orange-100 text-orange-800 font-extrabold text-lg px-4 py-1.5 rounded-xl">Tác Phong Chuyên Nghiệp</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-6 my-auto">
+          <!-- Nghe nhanh -->
+          <div class="bg-white rounded-3xl p-7 shadow-md border-t-8 border-teal-600 flex flex-col justify-between h-[460px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-ear-listen"></i>
+              </div>
+              <h3 class="text-[26px] font-black text-slate-900 mb-3">1. Nghe Nhanh</h3>
+              <p class="text-[20px] font-medium text-slate-600 leading-relaxed">
+                Nhìn thẳng người giao việc, nghe trọn yêu cầu, chưa rõ phải hỏi dứt điểm ngay lúc đó.
+              </p>
+            </div>
+            <span class="text-teal-700 font-extrabold text-lg">Không hỏi lại lần 2</span>
+          </div>
+
+          <!-- Đáp nhanh -->
+          <div class="bg-white rounded-3xl p-7 shadow-md border-t-8 border-orange-600 flex flex-col justify-between h-[460px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-bullhorn"></i>
+              </div>
+              <h3 class="text-[26px] font-black text-slate-900 mb-3">2. Đáp Nhanh</h3>
+              <p class="text-[20px] font-medium text-slate-600 leading-relaxed">
+                Trả lời to, rõ ràng: <strong>"Dạ em rõ ạ"</strong>, <strong>"Em nhận nhiệm vụ"</strong>. Cấm im lặng hay ậm ừ.
+              </p>
+            </div>
+            <span class="text-orange-600 font-extrabold text-lg">Khí thế dứt khoát</span>
+          </div>
+
+          <!-- Làm nhanh -->
+          <div class="bg-white rounded-3xl p-7 shadow-md border-t-8 border-slate-900 flex flex-col justify-between h-[460px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h3 class="text-[26px] font-black text-slate-900 mb-3">3. Làm Nhanh</h3>
+              <p class="text-[20px] font-medium text-slate-600 leading-relaxed">
+                Bắt tay làm ngay sau lệnh. Xong việc chủ động <strong>báo cáo kết quả</strong> cho người giao.
+              </p>
+            </div>
+            <span class="text-slate-900 font-extrabold text-lg">Có đầu có đuôi</span>
+          </div>
+
+          <!-- Sớm 10 phút -->
+          <div class="bg-orange-600 text-white rounded-3xl p-7 shadow-xl flex flex-col justify-between h-[460px]">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-white/20 text-white flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-stopwatch"></i>
+              </div>
+              <h3 class="text-[26px] font-black mb-3">Sớm 10 Phút</h3>
+              <p class="text-[20px] font-medium text-orange-50 leading-relaxed">
+                Vào lớp 7h00 thì <strong>6h50 phải có mặt</strong> để ổn định tâm thế &amp; kiểm tra dụng cụ.
+              </p>
+            </div>
+            <span class="bg-white text-orange-700 font-black text-center py-2 px-3 rounded-xl text-lg">
+              Chuẩn giờ doanh nghiệp
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 12: KẾT THÚC & CAM KẾT HÀNH ĐỘNG                    -->
+      <!-- ========================================================= -->
+      <section class="slide bg-slate-900 text-white p-16 justify-center items-center text-center relative overflow-hidden" data-slide="12">
+        <div class="absolute -left-24 -bottom-24 w-[450px] h-[450px] rounded-full bg-teal-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -right-24 -top-24 w-[450px] h-[450px] rounded-full bg-orange-500/20 blur-3xl pointer-events-none"></div>
+
+        <div class="z-10 max-w-4xl flex flex-col items-center">
+          <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-orange-500 shadow-2xl mb-8">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=500&q=80"
+                 onerror="this.src='https://placehold.co/300x300/ea580c/ffffff?text=Thanh+Cong'"
+                 alt="Kỹ thuật viên tự tin thành công"
+                 class="w-full h-full object-cover">
+          </div>
+
+          <h2 class="text-[48px] font-black leading-[1.2] mb-6">
+            "Sự Nhanh Nhẹn &amp; Đúng Giờ Là Tấm Vé Thông Hành Giá Trị Nhất Vào Doanh Nghiệp!"
+          </h2>
+
+          <p class="text-[25px] font-medium text-slate-300 mb-10 max-w-3xl leading-relaxed">
+            Kiến thức có thể bắt đầu từ số 0, nhưng thái độ chuyên nghiệp là thứ bạn hoàn toàn có thể tự rèn ngay hôm nay.
+          </p>
+
+          <div class="bg-orange-600 text-white text-[24px] font-black px-10 py-4 rounded-2xl shadow-xl">
+            <i class="fa-solid fa-rocket mr-3"></i>Bắt đầu thử thách 21 ngày ngay lúc 21h30 tối nay!
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Thanh điều hướng trình chiếu -->
+  <div class="nav-bar" id="nav-bar">
+    <button class="nav-btn" id="btn-prev" title="Slide trước (Mũi tên trái)">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <span class="text-white font-bold text-base px-2 tracking-wide" id="slide-counter">1 / 12</span>
+    <button class="nav-btn" id="btn-next" title="Slide tiếp theo (Mũi tên phải / Space)">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <div class="w-px h-6 bg-white/20 mx-1"></div>
+    <button class="nav-btn" id="btn-fullscreen" title="Toàn màn hình (F)">
+      <i class="fa-solid fa-expand"></i>
+    </button>
+    <button class="nav-btn" id="btn-print" title="In hoặc lưu PDF">
+      <i class="fa-solid fa-print"></i>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const scaler = document.getElementById('slide-scaler');
+      const counterEl = document.getElementById('slide-counter');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      const btnPrint = document.getElementById('btn-print');
+
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+
+      // Tự động co giãn khung 1280x720 vừa khít mọi kích thước màn hình chiếu
+      function resizeStage() {
+        const padding = 24;
+        const availW = window.innerWidth - padding;
+        const availH = window.innerHeight - padding;
+        const scaleX = availW / 1280;
+        const scaleY = availH / 720;
+        const scale = Math.min(scaleX, scaleY);
+        scaler.style.transform = `scale(${scale})`;
+      }
+
+      // Hiển thị slide theo chỉ số
+      function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        currentIndex = index;
+
+        slides.forEach((slide, idx) => {
+          if (idx === currentIndex) {
+            slide.classList.add('active');
+          } else {
+            slide.classList.remove('active');
+          }
+        });
+
+        counterEl.textContent = `${currentIndex + 1} / ${totalSlides}`;
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex === totalSlides - 1;
+      }
+
+      // Sự kiện nút bấm
+      btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+      btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      btnPrint.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Điều khiển bằng bàn phím
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+        } else if (e.key.toLowerCase() === 'f') {
+          btnFullscreen.click();
+        }
+      });
+
+      // Hỗ trợ vuốt cảm ứng trên điện thoại/máy tính bảng
+      let touchStartX = 0;
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 50) {
+          if (diff < 0) goToSlide(currentIndex + 1);
+          else goToSlide(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', resizeStage);
+      resizeStage();
+      goToSlide(0);
+    })();
+  </script>
+</body>
+</html>

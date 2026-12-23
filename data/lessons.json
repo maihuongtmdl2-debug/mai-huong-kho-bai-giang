@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-23 06:57:40",
+  "updated_at": "2026-12-23 10:25:31",
   "groups": [
     {
       "id": "hoat-dong-trai-nghiem",
       "name": "Hoạt Động Trải Nghiệm",
       "icon": "🌟",
-      "tagline": "Chuyên đề sinh hoạt & trải nghiệm thực tế",
-      "description": "Mỗi buổi là một chủ đề trải nghiệm giàu cảm hứng gồm slide trình chiếu, video dẫn dắt và học liệu tương tác trên lớp."
+      "tagline": "Đồng bộ trực tiếp từ Google Drive • Tự động cập nhật Chủ đề mới",
+      "description": "Hệ thống chuyên đề kỹ năng nghề nghiệp & hoạt động trải nghiệm đồng bộ trực tiếp từ Google Drive: xem trực tiếp HTML tương tác, PowerPoint, Video MP4, Word, PDF ngay trên web."
     },
     {
       "id": "phat-trien-ban-than",
@@ -24,28 +24,6 @@
     }
   ],
   "lessons": [
-    {
-      "id": "chuyen-de-trai-nghiem-long-biet-on",
-      "group_id": "hoat-dong-trai-nghiem",
-      "group_name": "Hoạt Động Trải Nghiệm",
-      "title": "Chuyên Đề Trải Nghiệm: Đánh Thức Lòng Biết Ơn & Năng Lượng Kết Nối Học Đường",
-      "updated_at": "2026-12-20",
-      "description": "Thiết kế hoạt động trải nghiệm sinh động dành cho học sinh: khởi động kết nối cảm xúc, lắng nghe thấu cảm và viết thông điệp tri ân gia đình, thầy cô.",
-      "summary_tts": "Chuyên đề hoạt động trải nghiệm Đánh thức lòng biết ơn và năng lượng kết nối học đường của cô giáo Mai Hường, giúp tổ chức tiết sinh hoạt truyền cảm hứng, gắn kết tập thể lớp.",
-      "html_url": "tai_lieu/html/hoat-dong-trai-nghiem-ket-noi-yeu-thuong.html",
-      "pptx_url": "",
-      "video_url": "",
-      "pdf_url": "tai_lieu/pdf/hoat-dong-trai-nghiem-ket-noi-yeu-thuong.pdf",
-      "keywords": [
-        "Hoạt Động Trải Nghiệm",
-        "Mai Huong",
-        "AI",
-        "Than Tam Tri",
-        "Trai nghiem"
-      ],
-      "audio_url": "tai_lieu/audio/lesson_chuyen-de-trai-nghiem-long-biet-on.mp3",
-      "voice_id": "vi-VN-HoaiMyNeural"
-    },
     {
       "id": "ren-luyen-than-tam-tri-tinh-thuc",
       "group_id": "phat-trien-ban-than",
@@ -90,5 +68,372 @@
       "audio_url": "tai_lieu/audio/lesson_lam-chu-tro-ly-ai-thuc-chien.mp3",
       "voice_id": "vi-VN-HoaiMyNeural"
     }
-  ]
+  ],
+  "trai_nghiem_snapshot": {
+    "ok": true,
+    "folder_id": "19FKyobnWOwrnRLa4bhkr5deqThB1ootR",
+    "updated_at": "2026-12-23T10:25:31Z",
+    "total_topics": 9,
+    "total_files": 20,
+    "topics": [
+      {
+        "topic_number": 1,
+        "label": "Chủ đề 1",
+        "title": "Mở đầu: Hành trang bước vào doanh nghiệp",
+        "full_title": "Chủ đề 1 — Mở đầu: Hành trang bước vào doanh nghiệp",
+        "total_files": 1,
+        "html_files": [],
+        "pptx_files": [
+          {
+            "id": "1AsmIMa7f86reEBSf4v88yYhKAoMVoj4-",
+            "name": "Mở đầu – Hành Trang Bước Vào Doanh Nghiệp",
+            "raw_name": "1. Mở đầu ---Hành_Trang_Bước_Vào_Doanh_Nghiệp.pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "size": 16690093,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1AsmIMa7f86reEBSf4v88yYhKAoMVoj4-/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1AsmIMa7f86reEBSf4v88yYhKAoMVoj4-",
+            "view_url": "https://drive.google.com/file/d/1AsmIMa7f86reEBSf4v88yYhKAoMVoj4-/view"
+          }
+        ],
+        "video_files": [],
+        "doc_files": [],
+        "pdf_files": [],
+        "image_files": []
+      },
+      {
+        "topic_number": 2,
+        "label": "Chủ đề 2",
+        "title": "Kỷ luật lao động doanh nghiệp",
+        "full_title": "Chủ đề 2 — Kỷ luật lao động doanh nghiệp",
+        "total_files": 1,
+        "html_files": [
+          {
+            "id": "1X0O4nfnyl5qnlrW2dkpTmZ-yaVa1kJVn",
+            "name": "Kỷ Luật Lao Động Doanh Nghiệp (THPT)",
+            "raw_name": "2. Kỷ Luật Lao Động Doanh Nghiệp (THPT).html",
+            "mime": "text/html",
+            "size": 143606,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1X0O4nfnyl5qnlrW2dkpTmZ-yaVa1kJVn/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1X0O4nfnyl5qnlrW2dkpTmZ-yaVa1kJVn",
+            "view_url": "https://drive.google.com/file/d/1X0O4nfnyl5qnlrW2dkpTmZ-yaVa1kJVn/view",
+            "static_url": "tai_lieu/trai_nghiem/chu-de-02-ky-luat-lao-dong.html"
+          }
+        ],
+        "pptx_files": [],
+        "video_files": [],
+        "doc_files": [],
+        "pdf_files": [],
+        "image_files": []
+      },
+      {
+        "topic_number": 3,
+        "label": "Chủ đề 3",
+        "title": "Trị bệnh lề mề & rèn tác phong công nghiệp",
+        "full_title": "Chủ đề 3 — Trị bệnh lề mề & rèn tác phong công nghiệp",
+        "total_files": 1,
+        "html_files": [
+          {
+            "id": "10QLfh6PogRudzIlutgptpwPNg-Fr0QzK",
+            "name": "Slide Bài Giảng Trị Bệnh Lề Mề & Rèn Tác Phong Công Nghiệp",
+            "raw_name": "3. Slide Bài Giảng Trị Bệnh Lề Mề & Rèn Tác Phong Công Nghiệp.html",
+            "mime": "text/html",
+            "size": 44205,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/10QLfh6PogRudzIlutgptpwPNg-Fr0QzK/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=10QLfh6PogRudzIlutgptpwPNg-Fr0QzK",
+            "view_url": "https://drive.google.com/file/d/10QLfh6PogRudzIlutgptpwPNg-Fr0QzK/view",
+            "static_url": "tai_lieu/trai_nghiem/chu-de-03-tac-phong-cong-nghiep.html"
+          }
+        ],
+        "pptx_files": [],
+        "video_files": [],
+        "doc_files": [],
+        "pdf_files": [],
+        "image_files": []
+      },
+      {
+        "topic_number": 4,
+        "label": "Chủ đề 4",
+        "title": "Tiêu chuẩn 5S Nhật Bản",
+        "full_title": "Chủ đề 4 — Tiêu chuẩn 5S Nhật Bản",
+        "total_files": 4,
+        "html_files": [
+          {
+            "id": "1eYMFAV5M-WZ3BoaiUr8hWRNbOyQsN0Li",
+            "name": "Thực - chiến - 5s - nhật - bản – bài - giảng - giáo - dục - nghề - nghiệp",
+            "raw_name": "4. thực-chiến-5s-nhật-bản---bài-giảng-giáo-dục-nghề-nghiệp (1).html",
+            "mime": "text/html",
+            "size": 62544,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1eYMFAV5M-WZ3BoaiUr8hWRNbOyQsN0Li/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1eYMFAV5M-WZ3BoaiUr8hWRNbOyQsN0Li",
+            "view_url": "https://drive.google.com/file/d/1eYMFAV5M-WZ3BoaiUr8hWRNbOyQsN0Li/view",
+            "static_url": "tai_lieu/trai_nghiem/chu-de-04-thuc-chien-5s.html"
+          },
+          {
+            "id": "1rfs4nOvTz0M-4wIt02S0UyX2xmSYEPFZ",
+            "name": "Tiêu chuẩn 5S",
+            "raw_name": "4. Tiêu chuẩn 5S.html",
+            "mime": "text/html",
+            "size": 151167,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1rfs4nOvTz0M-4wIt02S0UyX2xmSYEPFZ/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1rfs4nOvTz0M-4wIt02S0UyX2xmSYEPFZ",
+            "view_url": "https://drive.google.com/file/d/1rfs4nOvTz0M-4wIt02S0UyX2xmSYEPFZ/view",
+            "static_url": "tai_lieu/trai_nghiem/chu-de-04-tieu-chuan-5s.html"
+          }
+        ],
+        "pptx_files": [
+          {
+            "id": "1_fz4RwIzdgxjkXWQFBVs1iOjIb96lXyH",
+            "name": "Tiêu chuẩn - 5S Nhật Bản",
+            "raw_name": "4. Tiêu chuẩn -5S_Nhật_Bản.pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "size": 24060456,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1_fz4RwIzdgxjkXWQFBVs1iOjIb96lXyH/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1_fz4RwIzdgxjkXWQFBVs1iOjIb96lXyH",
+            "view_url": "https://drive.google.com/file/d/1_fz4RwIzdgxjkXWQFBVs1iOjIb96lXyH/view"
+          }
+        ],
+        "video_files": [
+          {
+            "id": "1furtLNYhL2ArkJjQ8YzFt6uSICf3oWD-",
+            "name": "Tiêu chuẩn 5S Nhật Bản",
+            "raw_name": "4. Tiêu_chuẩn_5S_Nhật_Bản.mp4",
+            "mime": "video/mp4",
+            "size": 22250782,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1furtLNYhL2ArkJjQ8YzFt6uSICf3oWD-/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1furtLNYhL2ArkJjQ8YzFt6uSICf3oWD-",
+            "view_url": "https://drive.google.com/file/d/1furtLNYhL2ArkJjQ8YzFt6uSICf3oWD-/view"
+          }
+        ],
+        "doc_files": [],
+        "pdf_files": [],
+        "image_files": []
+      },
+      {
+        "topic_number": 5,
+        "label": "Chủ đề 5",
+        "title": "An toàn lao động thực chiến",
+        "full_title": "Chủ đề 5 — An toàn lao động thực chiến",
+        "total_files": 2,
+        "html_files": [],
+        "pptx_files": [
+          {
+            "id": "1NnsADVWT_wUReyaF8IC5cZAQT8JbkYrg",
+            "name": "An toàn lao động",
+            "raw_name": "5. An_toàn_lao_động.pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "size": 16722014,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1NnsADVWT_wUReyaF8IC5cZAQT8JbkYrg/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1NnsADVWT_wUReyaF8IC5cZAQT8JbkYrg",
+            "view_url": "https://drive.google.com/file/d/1NnsADVWT_wUReyaF8IC5cZAQT8JbkYrg/view"
+          }
+        ],
+        "video_files": [
+          {
+            "id": "1oh9uxUFew7jHCi_Te7GXW5p9Bifq0KwJ",
+            "name": "An toàn lao động Thực chiến",
+            "raw_name": "5. An_toàn_lao_động__Thực_chiến.mp4",
+            "mime": "video/mp4",
+            "size": 41118389,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1oh9uxUFew7jHCi_Te7GXW5p9Bifq0KwJ/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1oh9uxUFew7jHCi_Te7GXW5p9Bifq0KwJ",
+            "view_url": "https://drive.google.com/file/d/1oh9uxUFew7jHCi_Te7GXW5p9Bifq0KwJ/view"
+          }
+        ],
+        "doc_files": [],
+        "pdf_files": [],
+        "image_files": []
+      },
+      {
+        "topic_number": 6,
+        "label": "Chủ đề 6",
+        "title": "Kỹ năng giao tiếp nơi công sở",
+        "full_title": "Chủ đề 6 — Kỹ năng giao tiếp nơi công sở",
+        "total_files": 2,
+        "html_files": [],
+        "pptx_files": [
+          {
+            "id": "1PtUbnr5LYpzEeH_Tjej5JRM7rbYr05GN",
+            "name": "Kỹ năng Giao tiếp Công sở",
+            "raw_name": "6. Kỹ_năng_Giao_tiếp_Công_sở.pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "size": 17168400,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1PtUbnr5LYpzEeH_Tjej5JRM7rbYr05GN/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1PtUbnr5LYpzEeH_Tjej5JRM7rbYr05GN",
+            "view_url": "https://drive.google.com/file/d/1PtUbnr5LYpzEeH_Tjej5JRM7rbYr05GN/view"
+          }
+        ],
+        "video_files": [
+          {
+            "id": "1_fnZTffuzX_aQV_WXU2OA1_wLdyGSZE-",
+            "name": "Giao Tiếp Nơi Công Sở",
+            "raw_name": "6. Giao_Tiếp_Nơi_Công_Sở.mp4",
+            "mime": "video/mp4",
+            "size": 37862694,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1_fnZTffuzX_aQV_WXU2OA1_wLdyGSZE-/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1_fnZTffuzX_aQV_WXU2OA1_wLdyGSZE-",
+            "view_url": "https://drive.google.com/file/d/1_fnZTffuzX_aQV_WXU2OA1_wLdyGSZE-/view"
+          }
+        ],
+        "doc_files": [],
+        "pdf_files": [],
+        "image_files": []
+      },
+      {
+        "topic_number": 7,
+        "label": "Chủ đề 7",
+        "title": "Làm chủ tài chính tuổi tự lập",
+        "full_title": "Chủ đề 7 — Làm chủ tài chính tuổi tự lập",
+        "total_files": 3,
+        "html_files": [],
+        "pptx_files": [
+          {
+            "id": "1UHmLD31AAAiYRhS67WhOIjvq_TEpNkFr",
+            "name": "Làm Chủ Tài Chính Tuổi Tự Lập",
+            "raw_name": "7. Làm_Chủ_Tài_Chính_Tuổi_Tự_Lập.pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "size": 23792495,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1UHmLD31AAAiYRhS67WhOIjvq_TEpNkFr/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1UHmLD31AAAiYRhS67WhOIjvq_TEpNkFr",
+            "view_url": "https://drive.google.com/file/d/1UHmLD31AAAiYRhS67WhOIjvq_TEpNkFr/view"
+          },
+          {
+            "id": "1bh9WNeVQYRHBgiEKzU35-OmPNwTOXv8g",
+            "name": "Làm Chủ Đồng Tiền Tuổi 16–18 – chi tiết",
+            "raw_name": "7. Làm_Chủ_Đồng_Tiền_Tuổi_16–18---chi tiết.pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "size": 33941918,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1bh9WNeVQYRHBgiEKzU35-OmPNwTOXv8g/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1bh9WNeVQYRHBgiEKzU35-OmPNwTOXv8g",
+            "view_url": "https://drive.google.com/file/d/1bh9WNeVQYRHBgiEKzU35-OmPNwTOXv8g/view"
+          }
+        ],
+        "video_files": [
+          {
+            "id": "1AmN-Bw2a58NeykI5HdczmcMf-D8eUnJ9",
+            "name": "Quản Trị Tài Chính",
+            "raw_name": "7. Quản_Trị_Tài_Chính.mp4",
+            "mime": "video/mp4",
+            "size": 30582018,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1AmN-Bw2a58NeykI5HdczmcMf-D8eUnJ9/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1AmN-Bw2a58NeykI5HdczmcMf-D8eUnJ9",
+            "view_url": "https://drive.google.com/file/d/1AmN-Bw2a58NeykI5HdczmcMf-D8eUnJ9/view"
+          }
+        ],
+        "doc_files": [],
+        "pdf_files": [],
+        "image_files": []
+      },
+      {
+        "topic_number": 8,
+        "label": "Chủ đề 8",
+        "title": "Định vị bản thân & viết CV xin việc từ con số 0",
+        "full_title": "Chủ đề 8 — Định vị bản thân & viết CV xin việc từ con số 0",
+        "total_files": 4,
+        "html_files": [],
+        "pptx_files": [
+          {
+            "id": "1LyiiRWc7Xy1oLwr5ME9PKpb6BdDb4iCA",
+            "name": "Thương hiệu cá nhân - CV xin việc – ngắn gọn",
+            "raw_name": "8. Thương hiệu cá nhân - CV xin việc --- ngắn gọn.pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "size": 15276637,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1LyiiRWc7Xy1oLwr5ME9PKpb6BdDb4iCA/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1LyiiRWc7Xy1oLwr5ME9PKpb6BdDb4iCA",
+            "view_url": "https://drive.google.com/file/d/1LyiiRWc7Xy1oLwr5ME9PKpb6BdDb4iCA/view"
+          },
+          {
+            "id": "1v2CTcQlZ6p1RcZg9tD6XXrA8Gk52SgQY",
+            "name": "Định vị bản thân và viết CV từ con số 0",
+            "raw_name": "8. Định_vị_bản_thân_và_viết_CV_từ_con_số_0.pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "size": 35330308,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1v2CTcQlZ6p1RcZg9tD6XXrA8Gk52SgQY/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1v2CTcQlZ6p1RcZg9tD6XXrA8Gk52SgQY",
+            "view_url": "https://drive.google.com/file/d/1v2CTcQlZ6p1RcZg9tD6XXrA8Gk52SgQY/view"
+          }
+        ],
+        "video_files": [
+          {
+            "id": "1ZZNkxaeG-asZgBbgRjJDGJd2WsPhlLiR",
+            "name": "Từ Con Số 0 Đến Ghi Điểm",
+            "raw_name": "8. Từ_Con_Số_0_Đến_Ghi_Điểm.mp4",
+            "mime": "video/mp4",
+            "size": 37899406,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1ZZNkxaeG-asZgBbgRjJDGJd2WsPhlLiR/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1ZZNkxaeG-asZgBbgRjJDGJd2WsPhlLiR",
+            "view_url": "https://drive.google.com/file/d/1ZZNkxaeG-asZgBbgRjJDGJd2WsPhlLiR/view"
+          }
+        ],
+        "doc_files": [
+          {
+            "id": "1IktWgTYdp8gIU4UTFZB1ByVFQTGAI5wq",
+            "name": "HD viết CV - chi tiết",
+            "raw_name": "8. HD viết CV - chi tiết.docx",
+            "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "size": 27158,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1IktWgTYdp8gIU4UTFZB1ByVFQTGAI5wq/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1IktWgTYdp8gIU4UTFZB1ByVFQTGAI5wq",
+            "view_url": "https://drive.google.com/file/d/1IktWgTYdp8gIU4UTFZB1ByVFQTGAI5wq/view"
+          }
+        ],
+        "pdf_files": [],
+        "image_files": []
+      },
+      {
+        "topic_number": 9,
+        "label": "Chủ đề 9",
+        "title": "Chinh phục phỏng vấn tuổi 18",
+        "full_title": "Chủ đề 9 — Chinh phục phỏng vấn tuổi 18",
+        "total_files": 2,
+        "html_files": [],
+        "pptx_files": [
+          {
+            "id": "1-j-8KuI11VjePzrCQzfJZ6vNFlLk5FWg",
+            "name": "Chinh Phục Phỏng Vấn Tuổi 18",
+            "raw_name": "9. Chinh_Phục_Phỏng_Vấn_Tuổi_18.pptx",
+            "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "size": 18350382,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1-j-8KuI11VjePzrCQzfJZ6vNFlLk5FWg/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1-j-8KuI11VjePzrCQzfJZ6vNFlLk5FWg",
+            "view_url": "https://drive.google.com/file/d/1-j-8KuI11VjePzrCQzfJZ6vNFlLk5FWg/view"
+          }
+        ],
+        "video_files": [
+          {
+            "id": "1XyrqTj-p8hsSokP26Q8AemgmpJzI8u3g",
+            "name": "CHINH PHỤC PHỎNG VẤN",
+            "raw_name": "9. CHINH_PHỤC_PHỎNG_VẤN.mp4",
+            "mime": "video/mp4",
+            "size": 27527024,
+            "updated": "2026-12-23T10:25:31Z",
+            "preview_url": "https://drive.google.com/file/d/1XyrqTj-p8hsSokP26Q8AemgmpJzI8u3g/preview",
+            "download_url": "https://drive.google.com/uc?export=download&id=1XyrqTj-p8hsSokP26Q8AemgmpJzI8u3g",
+            "view_url": "https://drive.google.com/file/d/1XyrqTj-p8hsSokP26Q8AemgmpJzI8u3g/view"
+          }
+        ],
+        "doc_files": [],
+        "pdf_files": [],
+        "image_files": []
+      }
+    ]
+  }
 }

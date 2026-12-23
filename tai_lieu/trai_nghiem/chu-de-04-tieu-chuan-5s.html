@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="cyber-edu">
+<head><script data-vi-guard="1">(function(){if(!("speechSynthesis"in window))return;var orig=window.speechSynthesis.speak.bind(window.speechSynthesis);window.speechSynthesis.speak=function(u){var vs=window.speechSynthesis.getVoices()||[];var vi=vs.find(function(v){var l=String(v.lang||"").toLowerCase(),n=String(v.name||"").toLowerCase();return l.indexOf("vi")===0||n.indexOf("hoaimy")!==-1||n.indexOf("namminh")!==-1||n.indexOf("vietnam")!==-1;});if(!vi){window.speechSynthesis.cancel();if(u&&typeof u.onend==="function"){try{u.onend();}catch(e){}}return;}u.voice=vi;u.lang=vi.lang||"vi-VN";orig(u);};})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thực Chiến 5S Nhật Bản | Bài Giảng Tương Tác Học Sinh Học Nghề</title>
+  <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt chuẩn máy chiếu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Lora:ital,wght@0,600;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. HỆ THỐNG BIẾN GIAO DIỆN & 5 BẢNG MÀU CHUẨN MÁY CHIẾU LỚP HỌC
+       ========================================================================== */
+    :root {
+      --font-scale: 1.04;
+      --font-main: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Theme 1: Điện ảnh tối tương phản cao (cyber-edu) */
+      --bg-page: #070d1f;
+      --bg-gradient: radial-gradient(circle at 12% 18%, #102a43 0%, #070d1f 55%, #040814 100%);
+      --surface: rgba(15, 25, 52, 0.88);
+      --surface-solid: #101b38;
+      --surface-elevated: rgba(24, 39, 78, 0.94);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --accent-glow: rgba(56, 189, 248, 0.34);
+      --gold: #fbbf24;
+      --success: #10b981;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.24);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.48);
+      --topbar-bg: rgba(7, 13, 31, 0.9);
+    }
+
+    /* Theme 2: Xanh thiên nhiên dịu mắt */
+    [data-theme="nature-fresh"] {
+      --bg-page: #ecfdf5;
+      --bg-gradient: radial-gradient(circle at 10% 10%, #d1fae5 0%, #f0fdf4 52%, #e0f2fe 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-elevated: #ecfdf5;
+      --text-main: #064e3b;
+      --text-muted: #3f6258;
+      --accent: #059669;
+      --accent-2: #d97706;
+      --accent-glow: rgba(5, 150, 105, 0.25);
+      --gold: #d97706;
+      --success: #047857;
+      --danger: #dc2626;
+      --border: rgba(5, 150, 105, 0.24);
+      --shadow: 0 14px 34px rgba(6, 78, 59, 0.12);
+      --topbar-bg: rgba(255, 255, 255, 0.93);
+    }
+
+    /* Theme 3: Sổ tay Sketchnote ban ngày */
+    [data-theme="sketchnote"] {
+      --font-main: 'Patrick Hand', 'Be Vietnam Pro', cursive, sans-serif;
+      --bg-page: #fdf6e3;
+      --bg-gradient: radial-gradient(circle at 80% 10%, #fef3c7 0%, #fdf6e3 60%, #faebd7 100%);
+      --surface: #fffdf7;
+      --surface-solid: #fffdf7;
+      --surface-elevated: #fef9e7;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #ea580c;
+      --accent-glow: rgba(37, 99, 235, 0.2);
+      --gold: #ca8a04;
+      --success: #15803d;
+      --danger: #dc2626;
+      --border: rgba(30, 41, 59, 0.36);
+      --shadow: 4px 5px 0px rgba(30, 41, 59, 0.2);
+      --topbar-bg: rgba(253, 246, 227, 0.95);
+    }
+
+    /* Theme 4: Năng động học đường */
+    [data-theme="anime-school"] {
+      --bg-page: #1b1035;
+      --bg-gradient: linear-gradient(135deg, #1b1035 0%, #2e1065 45%, #1e1b4b 100%);
+      --surface: rgba(46, 22, 92, 0.86);
+      --surface-solid: #2b1557;
+      --surface-elevated: rgba(68, 35, 130, 0.94);
+      --text-main: #fdf4ff;
+      --text-muted: #d8b4fe;
+      --accent: #f472b6;
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(244, 114, 182, 0.35);
+      --gold: #fde047;
+      --success: #34d399;
+      --danger: #fb7185;
+      --border: rgba(244, 114, 182, 0.28);
+      --shadow: 0 18px 40px rgba(15, 5, 36, 0.55);
+      --topbar-bg: rgba(27, 16, 53, 0.92);
+    }
+
+    /* Theme 5: Cổ điển trang trọng */
+    [data-theme="classic-academy"] {
+      --bg-page: #f8fafc;
+      --bg-gradient: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%);
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-solid: #ffffff;
+      --surface-elevated: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-2: #b45309;
+      --accent-glow: rgba(29, 78, 216, 0.22);
+      --gold: #b45309;
+      --success: #047857;
+      --danger: #b91c1c;
+      --border: rgba(15, 23, 42, 0.16);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+      --topbar-bg: rgba(248, 250, 252, 0.95);
+    }
+
+    /* ==========================================================================
+       2. RESET, LAYOUT CHÍNH & SCROLL-SNAP 8 TRẠM
+       ========================================================================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: calc(15px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-page);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow: hidden;
+      line-height: 1.52;
+      transition: background 0.35s ease, color 0.3s ease;
+    }
+
+    /* Thanh công cụ trên cùng */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      color: #fff;
+      padding: 0.24rem 0.55rem;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn, .theme-select {
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.35rem 0.62rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      min-height: 36px;
+    }
+
+    .tool-btn:hover, .theme-select:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .tool-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .tool-btn.download-btn {
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: #fff;
+      border: none;
+    }
+
+    /* Chấm điều hướng bên phải */
+    .side-nav {
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 850;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--topbar-bg);
+      padding: 10px 7px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .side-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.45;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .side-dot:hover, .side-dot.active {
+      opacity: 1;
+      background: var(--accent);
+      transform: scale(1.3);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .side-dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--surface-solid);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    .side-dot:hover::before { opacity: 1; }
+
+    /* Container Scroll-Snap */
+    #slides-container {
+      height: 100vh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .slide {
+      min-height: 100vh;
+      width: 100%;
+      scroll-snap-align: start;
+      padding: 5rem 3.2rem 5.2rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slide-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Thanh điều hướng đáy màn hình */
+    .bottom-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 880;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--topbar-bg);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .dock-btn {
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.38rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 36px;
+    }
+
+    .dock-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .dock-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .slide-counter {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--accent);
+      min-width: 92px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       3. COMPONENT & TYPOGRAPHY DÙNG CHUNG
+       ========================================================================== */
+    .station-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.82rem;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-title {
+      font-size: clamp(1.5rem, 2.85vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-title span.highlight {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .slide-subtitle {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      max-width: 860px;
+      margin-bottom: 1.1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.6rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      box-shadow: 0 8px 20px var(--accent-glow);
+      min-height: 44px;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35); }
+    .btn-danger { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .btn-success { background: linear-gradient(135deg, #10b981, #047857); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.5rem 0.95rem;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 42px;
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.85rem; }
+
+    .hud-pill {
+      padding: 0.38rem 0.82rem;
+      border-radius: 99px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .quote-banner {
+      margin: 0.8rem 0;
+      padding: 0.8rem 1rem;
+      border-left: 4px solid var(--gold);
+      background: rgba(245, 158, 11, 0.13);
+      border-radius: 0 12px 12px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       4. CSS KEYFRAMES CHO ĐỒ HỌA SVG CHUYỂN ĐỘNG
+       ========================================================================== */
+    @keyframes spinGear { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes sparkBlink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.25; transform: scale(1.25); } }
+    @keyframes pulseRing { 0% { r: 10; opacity: 0.9; } 100% { r: 28; opacity: 0; } }
+    @keyframes sweepAnim { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+
+    .anim-gear { transform-box: fill-box; transform-origin: center; animation: spinGear 6.5s linear infinite; }
+    .anim-gear-rev { transform-box: fill-box; transform-origin: center; animation: spinGear 6.5s linear infinite reverse; }
+    .anim-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .anim-spark { transform-box: fill-box; transform-origin: center; animation: sparkBlink 1.1s ease-in-out infinite; }
+    .anim-sweep { transform-box: fill-box; transform-origin: top center; animation: sweepAnim 2.2s ease-in-out infinite; }
+
+    /* ==========================================================================
+       5. STYLE CHI TIẾT TỪNG TRẠM
+       ========================================================================== */
+    /* Trạm 1: Vòng quay Đôi Mắt Cú Vọ */
+    .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
+    .wheel-stage { position: relative; width: 238px; height: 238px; }
+    .wheel-pointer {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 5;
+      width: 0; height: 0;
+      border-left: 13px solid transparent; border-right: 13px solid transparent;
+      border-top: 24px solid var(--gold);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    }
+    #wheel-svg { width: 100%; height: 100%; transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.18, 1); filter: drop-shadow(0 10px 20px rgba(0,0,0,0.35)); }
+    .wheel-input {
+      width: 100%; padding: 0.5rem 0.72rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-solid);
+      color: var(--text-main); font-family: inherit; font-size: 0.86rem;
+    }
+    .wheel-result {
+      width: 100%; text-align: center; padding: 0.6rem; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14); border: 1px dashed var(--gold);
+      font-weight: 800; min-height: 54px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+
+    /* Trạm 2: 5 Thẻ 5S Nhật Bản */
+    .s-card {
+      cursor: pointer; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      border-top: 4px solid var(--accent); padding: 1.05rem;
+    }
+    .s-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 18px 36px var(--accent-glow); }
+    .s-badge-jp { font-size: 0.74rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; }
+    .s-icon-box {
+      width: 62px; height: 62px; border-radius: 16px;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Modal Trạm 2 */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(8px); z-index: 1200;
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface-solid); color: var(--text-main);
+      border: 1.5px solid var(--accent); border-radius: var(--radius-lg);
+      max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto;
+      padding: 1.45rem; box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
+      position: relative; animation: modalPop 0.28s ease;
+    }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px;
+      border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-elevated); color: var(--text-main);
+      font-size: 1.1rem; font-weight: 800; cursor: pointer;
+    }
+
+    /* Trạm 3: Phòng thực hành khảo sát Gemba & Dán Thẻ Đỏ */
+    .gemba-hotspot { cursor: pointer; transition: opacity 0.25s ease; }
+    .gemba-hotspot:hover { filter: brightness(1.18); }
+    .progress-bar-bg {
+      width: 100%; height: 14px; border-radius: 99px;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      overflow: hidden; margin: 0.45rem 0;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gemba-log-item {
+      padding: 0.65rem 0.8rem; border-radius: 12px;
+      background: var(--surface-elevated); border-left: 4px solid var(--border);
+      font-size: 0.84rem; transition: var(--transition);
+    }
+    .gemba-log-item.tagged {
+      border-left-color: var(--danger);
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    /* Trạm 4: Thẻ lật 3D */
+    .flip-card { perspective: 1100px; height: 228px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg); padding: 1.05rem;
+      border: 1.5px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .flip-front { background: var(--surface); }
+    .flip-back { background: var(--surface-elevated); border-color: var(--gold); transform: rotateY(180deg); overflow-y: auto; }
+
+    /* Trạm 5: Trò chơi 2 Chế độ (3 Giỏ Thẻ Đỏ & 30 Giây Tìm Đồ) */
+    .mode-tabs { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .baskets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; margin-top: 0.85rem; }
+    .basket-zone {
+      border-radius: var(--radius-md); padding: 0.85rem;
+      border: 2px dashed var(--border); background: var(--surface-elevated);
+      min-height: 175px; display: flex; flex-direction: column; gap: 0.4rem;
+      transition: var(--transition);
+    }
+    .basket-zone.b1 { border-color: rgba(239, 68, 68, 0.6); }
+    .basket-zone.b2 { border-color: rgba(56, 189, 248, 0.6); }
+    .basket-zone.b3 { border-color: rgba(245, 158, 11, 0.6); }
+    .basket-zone.drag-over { transform: scale(1.03); box-shadow: 0 0 20px var(--accent-glow); }
+
+    .bench-board {
+      position: relative; width: 100%; height: 270px;
+      border-radius: var(--radius-md); border: 2px solid var(--border);
+      background: var(--surface-solid); overflow: hidden;
+    }
+    .bench-item {
+      position: absolute; padding: 0.35rem 0.62rem; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--surface-elevated);
+      color: var(--text-main); font-family: inherit; font-weight: 800; font-size: 0.82rem;
+      cursor: pointer; transition: transform 0.2s, opacity 0.25s;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      user-select: none;
+    }
+    .bench-item:hover { border-color: var(--gold); z-index: 20 !important; }
+    .bench-item.found { opacity: 0.2; pointer-events: none; border-color: var(--success); }
+    .bench-slot-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem;
+      padding: 1rem; height: 100%; align-items: center;
+    }
+    .bench-slot {
+      height: 175px; border: 2.5px dashed #fbbf24; border-radius: 14px;
+      background: rgba(251, 191, 36, 0.08);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.45rem; cursor: pointer; transition: var(--transition);
+      padding: 0.5rem; text-align: center;
+    }
+    .bench-slot:hover { background: rgba(16, 185, 129, 0.16); border-color: var(--success); transform: translateY(-3px); }
+    .bench-slot.found { border-color: var(--success); background: rgba(16, 185, 129, 0.22); }
+
+    /* Trạm 6: Quiz Arena */
+    .quiz-hud { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 0.85rem; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.85rem; }
+    .quiz-opt {
+      text-align: left; padding: 0.9rem 1rem; border-radius: 14px;
+      border: 1.5px solid var(--border); background: var(--surface-elevated);
+      color: var(--text-main); font-family: inherit; font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; transition: var(--transition); min-height: 54px;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+    .quiz-opt.correct { background: rgba(16, 185, 129, 0.24); border-color: var(--success); }
+    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.24); border-color: var(--danger); }
+
+    /* Trạm 7: 4 Giải pháp & Hít thở 4-4-4-4 */
+    .sol-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 0.85rem; }
+    .sol-tab {
+      padding: 0.55rem 0.6rem; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--surface-elevated); color: var(--text-main);
+      font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      transition: var(--transition); text-align: center;
+    }
+    .sol-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .breath-circle {
+      width: 148px; height: 148px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.42), rgba(37, 99, 235, 0.14));
+      border: 3px solid var(--accent);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 900; transition: transform 3.8s ease-in-out, border-color 0.4s ease;
+      box-shadow: 0 0 24px var(--accent-glow); margin: 0.6rem auto;
+    }
+
+    /* Trạm 8: Thông điệp & Thẻ Chứng Nhận 5S */
+    .mantra-line {
+      padding: 0.85rem 1.05rem; border-radius: 14px;
+      background: var(--surface-elevated); border: 1.5px solid var(--border);
+      font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700;
+      transition: all 0.4s ease; margin-bottom: 0.65rem;
+    }
+    .mantra-line.glowing {
+      border-color: var(--gold); background: rgba(245, 158, 11, 0.22);
+      transform: scale(1.02); box-shadow: 0 0 24px rgba(245, 158, 11, 0.45); color: var(--gold);
+    }
+    .sig-canvas {
+      width: 100%; height: 105px; background: #ffffff;
+      border: 2px dashed var(--accent); border-radius: 12px;
+      cursor: crosshair; touch-action: none; display: block;
+    }
+    .cert-preview {
+      border: 3px double var(--gold); border-radius: var(--radius-lg);
+      padding: 1.05rem; background: linear-gradient(145deg, var(--surface-solid), rgba(16, 185, 129, 0.12));
+      text-align: center;
+    }
+
+    /* Toast & Fireworks */
+    #toast-box {
+      position: fixed; top: 72px; right: 16px; z-index: 1500; max-width: 360px;
+      background: var(--surface-solid); color: var(--text-main);
+      border-left: 5px solid var(--accent); border-radius: 12px;
+      padding: 0.8rem 1rem; box-shadow: var(--shadow); font-weight: 700; font-size: 0.86rem;
+      opacity: 0; transform: translateX(28px); pointer-events: none; transition: all 0.3s ease;
+    }
+    #toast-box.show { opacity: 1; transform: translateX(0); }
+    #fireworks-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1400; }
+
+    /* ==========================================================================
+       6. RESPONSIVE MOBILE & TABLET
+       ========================================================================== */
+    @media (max-width: 1040px) {
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sol-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .baskets-grid, .quiz-options, .bench-slot-grid { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: 1fr; }
+      .slide { padding: 6.2rem 1rem 5.4rem 1rem; }
+      .side-nav { display: none; }
+      .bench-slot { height: auto; padding: 0.65rem; }
+      .bench-board { height: auto; min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks-canvas"></canvas>
+  <div id="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- Thanh công cụ giáo viên trên cùng -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">LEAN 5S NHẬT BẢN</span>
+      <span>Thực Chiến 5S Cho Học Sinh Học Nghề</span>
+    </div>
+
+    <div class="toolbar-controls">
+      <select id="theme-select" class="theme-select" aria-label="Chọn giao diện" onchange="window.setTheme(this.value)">
+        <option value="cyber-edu">🌌 Điện Ảnh Tối</option>
+        <option value="nature-fresh">🌿 Xanh Thiên Nhiên</option>
+        <option value="sketchnote">📐 Sổ Tay Sketchnote</option>
+        <option value="anime-school">🎨 Năng Động Học Đường</option>
+        <option value="classic-academy">🏛️ Cổ Điển Trang Trọng</option>
+      </select>
+
+      <button class="tool-btn" onclick="window.setFontScale(0.92)" title="Thu nhỏ chữ">A-</button>
+      <button class="tool-btn active" onclick="window.setFontScale(1.04)" title="Cỡ chữ chuẩn">A+</button>
+      <button class="tool-btn" onclick="window.setFontScale(1.2)" title="Phóng to chữ máy chiếu">A++</button>
+
+      <button class="tool-btn" id="ambient-btn" onclick="window.toggleAmbientAudio()" title="Bật/Tắt nhạc nền tập trung">🎵 Nhạc Nền: Tắt</button>
+      <button class="tool-btn" onclick="window.stopSpeech()" title="Dừng giọng đọc">🔇 Dừng Đọc</button>
+      <button class="tool-btn download-btn" onclick="window.downloadLecture()" title="Tải file bài giảng HTML">💾 Tải Bài Giảng V01</button>
+    </div>
+  </header>
+
+  <!-- Điều hướng chấm tròn bên phải -->
+  <nav class="side-nav" aria-label="Điều hướng 8 trạm">
+    <button class="side-dot active" data-slide="0" data-label="1. Góc Nhìn Doanh Nghiệp & Vòng Quay" onclick="window.goToSlide(0)"></button>
+    <button class="side-dot" data-slide="1" data-label="2. 5 Bước 5S & 5 Kỹ Năng Cốt Lõi" onclick="window.goToSlide(1)"></button>
+    <button class="side-dot" data-slide="2" data-label="3. Phòng Khảo Sát & Dán Thẻ Đỏ" onclick="window.goToSlide(2)"></button>
+    <button class="side-dot" data-slide="3" data-label="4. Không Ngại Việc Tay Chân (3D)" onclick="window.goToSlide(3)"></button>
+    <button class="side-dot" data-slide="4" data-label="5. 3 Giỏ Thẻ Đỏ & 30s Tìm Đồ" onclick="window.goToSlide(4)"></button>
+    <button class="side-dot" data-slide="5" data-label="6. Đấu Trường Bản Lĩnh 5S" onclick="window.goToSlide(5)"></button>
+    <button class="side-dot" data-slide="6" data-label="7. 4 Giải Pháp & Hít Thở 4-4-4-4" onclick="window.goToSlide(6)"></button>
+    <button class="side-dot" data-slide="7" data-label="8. Thông Điệp & Chứng Nhận 5S" onclick="window.goToSlide(7)"></button>
+  </nav>
+
+  <!-- Nội dung 8 Trạm Tương Tác -->
+  <main id="slides-container">
+
+    <!-- ======================================================================
+         TRẠM 1: GÓC NHÌN NHÀ TUYỂN DỤNG & VÒNG QUAY "ĐÔI MẮT CÚ VỌ"
+         ====================================================================== -->
+    <section class="slide" id="slide-0">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 01 / 08 • Góc Nhìn Nhà Tuyển Dụng Nhật Bản</div>
+        <h1 class="slide-title">Thực Chiến 5S Nhật Bản: <span class="highlight">Đôi Mắt Quan Sát – Bàn Tay Hành Động</span></h1>
+        <p class="slide-subtitle">5S không phải “lao công dọn dẹp”, mà là hệ thống quản trị năng suất và an toàn lao động khởi nguồn từ tập đoàn <strong>Toyota</strong>, chuẩn bắt buộc tại các nhà máy <strong>ISO 9001 &amp; ISO 45001</strong>.</p>
+
+        <div class="grid-2">
+          <!-- Cột trái: SVG So sánh 2 xưởng thực hành -->
+          <div class="card">
+            <svg viewBox="0 0 600 245" width="100%" height="auto" aria-label="So sánh xưởng bừa bộn và xưởng chuẩn 5S Nhật Bản">
+              <defs>
+                <linearGradient id="bgBad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ef4444" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0.1" />
+                </linearGradient>
+                <linearGradient id="bgGood" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.14" />
+                </linearGradient>
+              </defs>
+
+              <rect x="4" y="4" width="592" height="237" rx="18" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.18" />
+
+              <!-- BÊN TRÁI: XƯỞNG BỪA BỘN -->
+              <g transform="translate(18, 18)">
+                <rect x="0" y="0" width="268" height="209" rx="14" fill="url(#bgBad)" stroke="#ef4444" stroke-opacity="0.65" stroke-width="1.8" />
+                <rect x="14" y="10" width="240" height="24" rx="8" fill="#ef4444" />
+                <text x="134" y="26" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">❌ XƯỞNG BỪA BỘN – BỊ LOẠI NGAY</text>
+
+                <!-- Bàn thực hành lộn xộn -->
+                <rect x="24" y="110" width="220" height="14" rx="3" fill="#64748b" />
+                <rect x="34" y="124" width="10" height="44" fill="#475569" />
+                <rect x="224" y="124" width="10" height="44" fill="#475569" />
+
+                <!-- Dụng cụ vứt nghiêng ngả, vỏ chai, giấy rác -->
+                <rect x="42" y="92" width="38" height="18" rx="3" fill="#94a3b8" transform="rotate(-18 60 100)" />
+                <polygon points="105,108 122,76 138,108" fill="#f59e0b" opacity="0.85" />
+                <circle cx="168" cy="100" r="11" fill="#475569" />
+                <rect x="195" y="84" width="26" height="26" rx="4" fill="#dc2626" transform="rotate(24 208 97)" />
+
+                <!-- Dây điện rối + Tia lửa nguy hiểm nhấp nháy -->
+                <path d="M22,162 Q75,138 118,164 T215,155" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-dasharray="6 3" />
+                <g class="anim-spark" transform="translate(132, 152)">
+                  <polygon points="0,-13 4,-4 13,0 4,4 0,13 -4,4 -13,0 -4,-4" fill="#fde047" stroke="#ef4444" stroke-width="1.5" />
+                </g>
+                <text x="134" y="192" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="800">Mất đồ • Hỏng máy • Tai nạn lao động</text>
+              </g>
+
+              <!-- Mũi tên chuyển đổi 5S -->
+              <g transform="translate(291, 95)">
+                <circle cx="10" cy="24" r="17" fill="#f59e0b" />
+                <text x="10" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">5S</text>
+              </g>
+
+              <!-- BÊN PHẢI: XƯỞNG CHUẨN 5S NHẬT BẢN -->
+              <g transform="translate(314, 18)">
+                <rect x="0" y="0" width="268" height="209" rx="14" fill="url(#bgGood)" stroke="#10b981" stroke-opacity="0.7" stroke-width="1.8" />
+                <rect x="14" y="10" width="240" height="24" rx="8" fill="#10b981" />
+                <text x="134" y="26" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">✅ XƯỞNG CHUẨN 5S – ĐƯỢC TRỌNG DỤNG</text>
+
+                <!-- Bảng treo dụng cụ kẻ vạch 4 Dễ -->
+                <rect x="26" y="44" width="144" height="58" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 3" />
+                <rect x="38" y="54" width="18" height="38" rx="3" fill="#38bdf8" />
+                <rect x="68" y="54" width="18" height="38" rx="3" fill="#10b981" />
+                <rect x="98" y="54" width="18" height="38" rx="3" fill="#f59e0b" />
+                <rect x="128" y="54" width="28" height="38" rx="3" fill="#a78bfa" />
+
+                <!-- Bánh răng vận hành trơn tru -->
+                <g class="anim-gear" transform="translate(216, 72)">
+                  <circle r="20" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="8 5" />
+                  <circle r="8" fill="#fbbf24" />
+                </g>
+
+                <!-- Bàn thực hành kẻ vạch vàng định vị -->
+                <rect x="24" y="116" width="220" height="14" rx="3" fill="#10b981" />
+                <rect x="34" y="130" width="10" height="40" fill="#047857" />
+                <rect x="224" y="130" width="10" height="40" fill="#047857" />
+                <line x1="20" y1="168" x2="248" y2="168" stroke="#fbbf24" stroke-width="3" stroke-dasharray="10 5" />
+                <text x="134" y="192" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">Tìm đồ &lt;10s • An toàn • ISO 9001/45001</text>
+              </g>
+            </svg>
+
+            <div class="quote-banner" style="margin:0.75rem 0;">
+              <strong>Sự thật tại bàn phỏng vấn:</strong> Doanh nghiệp sẵn sàng nhận học sinh tay nghề trung bình nhưng tác phong 5S chuẩn mực, thay vì người giỏi kỹ năng nhưng bừa bộn và ngại việc tay chân!
+            </div>
+
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="window.speakText('Chào mừng các bạn học sinh học nghề! 5S không phải là việc làm lao công quét dẹp, mà là hệ thống quản trị năng suất và an toàn lao động nền tảng nhất khởi nguồn từ tập đoàn Toyota Nhật Bản. Tại bàn phỏng vấn, doanh nghiệp sẵn sàng chọn người có tay nghề trung bình nhưng tác phong gọn gàng, tuân thủ 5S, thay vì người giỏi nhưng cẩu thả, tiềm ẩn nguy cơ tai nạn lao động.')">
+                🔊 Nghe Góc Nhìn Nhà Tuyển Dụng
+              </button>
+              <button class="btn-outline" onclick="window.goToSlide(1)">Khám Phá 5 Bước 5S ➜</button>
+            </div>
+          </div>
+
+          <!-- Cột phải: Vòng Quay "Đôi Mắt Cú Vọ" -->
+          <div class="card wheel-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:0.5rem;">
+              <h2 style="font-size:1.08rem; font-weight:800;">🦉 Vòng Quay “Đôi Mắt Cú Vọ”</h2>
+              <div style="display:flex; gap:0.3rem;">
+                <button class="tool-btn active" id="mode-num-btn" onclick="window.setWheelMode('number')">Số 1–45</button>
+                <button class="tool-btn" id="mode-name-btn" onclick="window.setWheelMode('names')">Nhập Tên</button>
+              </div>
+            </div>
+
+            <div id="wheel-config-num" style="width:100%; display:flex; align-items:center; gap:0.6rem;">
+              <label for="student-count" style="font-size:0.84rem; font-weight:700; white-space:nowrap;">Sĩ số lớp:</label>
+              <input type="number" id="student-count" class="wheel-input" min="2" max="45" value="35" onchange="window.renderWheel()" />
+            </div>
+
+            <div id="wheel-config-names" style="width:100%; display:none;">
+              <input type="text" id="student-names" class="wheel-input" value="Minh Khôi, Bảo Ngọc, Quốc Anh, Hải Yến, Thành Đạt, Gia Hân, Đức Mạnh, Thảo Nguyên" placeholder="Nhập tên cách nhau bằng dấu phẩy..." onchange="window.renderWheel()" />
+            </div>
+
+            <div class="wheel-stage">
+              <div class="wheel-pointer"></div>
+              <svg id="wheel-svg" viewBox="0 0 260 260"></svg>
+            </div>
+
+            <div class="wheel-result" id="wheel-result">
+              <span>Bấm nút bên dưới để gọi học sinh chia sẻ quan điểm đầu giờ!</span>
+            </div>
+
+            <button class="btn-primary btn-gold" style="width:100%;" id="spin-btn" onclick="window.spinWheel()">
+              🎲 QUAY GỌI TÊN THỰC CHIẾN
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 2: GIẢI MÃ 5 BƯỚC 5S & 5 KỸ NĂNG CỐT LÕI (VISUAL CONCEPT EXPLORER)
+         ====================================================================== -->
+    <section class="slide" id="slide-1">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 02 / 08 • Lý Thuyết Nền Tảng & 5 Kỹ Năng Sống Còn</div>
+        <h2 class="slide-title">Giải Mã <span class="highlight">5 Bước 5S Nhật Bản</span> & 5 Kỹ Năng Bắt Buộc Phải Rèn</h2>
+        <p class="slide-subtitle">Bấm vào từng chữ <strong>S</strong> bên dưới để mở khóa câu định nghĩa bình dân dễ nhớ, lợi ích cho người học nghề, kỹ năng cốt lõi cần rèn và nghe giọng đọc giảng giải chi tiết.</p>
+
+        <div class="grid-5" id="s5-grid">
+          <!-- Render 5 thẻ S1-S5 bằng JS với SVG chuyển động riêng -->
+        </div>
+
+        <div class="card" style="margin-top:1rem; padding:0.9rem 1.15rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.8rem;">
+          <div>
+            <strong style="color:var(--gold);">🎯 Công Thức Ghi Nhớ 5S Trong 1 Hơi Thở:</strong>
+            <span style="font-size:0.92rem;"><strong>Sàng lọc</strong> (Bỏ thứ thừa) → <strong>Sắp xếp</strong> (4 Dễ) → <strong>Sạch sẽ</strong> (Vừa lau vừa kiểm tra) → <strong>Săn sóc</strong> (Chuẩn hóa) → <strong>Sẵn sàng</strong> (Tự giác mỗi ngày).</span>
+          </div>
+          <button class="btn-primary" onclick="window.goToSlide(2)">Vào Phòng Khảo Sát Thẻ Đỏ ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 3: PHÒNG THỰC HÀNH KHẢO SÁT HIỆN TRƯỜNG & DÁN THẺ ĐỎ (GEMBA LAB)
+         ====================================================================== -->
+    <section class="slide" id="slide-2">
+      <div class="slide-inner">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.7rem; margin-bottom:0.75rem;">
+          <div>
+            <div class="station-tag">Trạm 03 / 08 • Phần 1: Khảo Sát Hiện Trường (Gemba Walk)</div>
+            <h2 class="slide-title">Phòng Thực Hành: <span class="highlight">Săn 4 “Căn Bệnh Hiện Trường” & Dán Thẻ Đỏ</span></h2>
+            <p class="slide-subtitle" style="margin-bottom:0;">Nếu mắt không nhìn thấy vấn đề thì tay không thể sửa đúng chỗ! Hãy <strong>bấm trực tiếp vào 4 điểm bất cập</strong> trên sơ đồ xưởng bên dưới để dán <strong>Thẻ Đỏ (Red Tag)</strong>.</p>
+          </div>
+          <button class="btn-outline" onclick="window.resetGembaLab()">🔄 Làm Mới Hiện Trường</button>
+        </div>
+
+        <div class="grid-2" style="grid-template-columns: 1.38fr 1fr;">
+          <!-- Sơ đồ xưởng thực hành tương tác SVG -->
+          <div class="card" style="padding:0.9rem;">
+            <svg id="gemba-svg" viewBox="0 0 640 365" width="100%" height="auto" aria-label="Phòng thực hành khảo sát 5S dán thẻ đỏ">
+              <!-- Khung phòng xưởng -->
+              <rect x="6" y="6" width="628" height="353" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" />
+              <!-- Sàn xưởng & tường -->
+              <rect x="20" y="20" width="600" height="175" rx="8" fill="#1e293b" />
+              <rect x="20" y="195" width="600" height="150" rx="8" fill="#334155" />
+              <!-- Cửa sổ & Bảng lớp -->
+              <rect x="210" y="34" width="220" height="72" rx="6" fill="#064e3b" stroke="#94a3b8" stroke-width="3" />
+              <text x="320" y="66" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="800">XƯỞNG THỰC HÀNH NGHỀ</text>
+              <text x="320" y="86" text-anchor="middle" fill="#fde047" font-size="11" font-weight="700">BẤM VÀO 4 ĐIỂM BẤT CẬP ĐỂ DÁN THẺ ĐỎ!</text>
+
+              <!-- ĐIỂM NÓNG 1: Góc tích trữ đồ thừa / phế liệu (Vi phạm S1) -->
+              <g class="gemba-hotspot" id="hs-1" onclick="window.tagGembaSpot(1)">
+                <rect x="34" y="112" width="136" height="92" rx="10" fill="#ef4444" fill-opacity="0.14" stroke="#ef4444" stroke-dasharray="5 4" stroke-width="2" />
+                <!-- Đống chai nhựa, hộp rách, phế liệu -->
+                <rect x="48" y="156" width="44" height="38" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1.5" />
+                <rect x="96" y="164" width="22" height="30" rx="5" fill="#38bdf8" opacity="0.85" />
+                <circle cx="136" cy="178" r="14" fill="#64748b" stroke="#cbd5e1" stroke-width="2" />
+                <polygon points="62,156 80,130 98,156" fill="#f59e0b" />
+                <circle cx="102" cy="128" r="12" fill="none" stroke="#ef4444" stroke-width="2.5">
+                  <animate attributeName="r" values="8;20;8" dur="1.8s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="1;0.1;1" dur="1.8s" repeatCount="indefinite" />
+                </circle>
+                <text x="102" y="218" text-anchor="middle" fill="#fca5a5" font-size="10.5" font-weight="800">① Đống đồ thừa &amp; phế liệu</text>
+                <!-- Thẻ đỏ ẩn cho đến khi bấm -->
+                <g id="redtag-1" style="display:none;">
+                  <rect x="52" y="122" width="102" height="32" rx="6" fill="#dc2626" stroke="#fff" stroke-width="2" />
+                  <text x="103" y="142" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">🏷️ THẺ ĐỎ (S1)</text>
+                </g>
+              </g>
+
+              <!-- ĐIỂM NÓNG 2: Bàn dụng cụ vô chủ & dây điện giăng lối đi (Vi phạm S2) -->
+              <g class="gemba-hotspot" id="hs-2" onclick="window.tagGembaSpot(2)">
+                <rect x="200" y="138" width="200" height="118" rx="10" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="2" />
+                <!-- Bàn thực hành + kìm búa vứt bừa -->
+                <rect x="220" y="176" width="160" height="16" rx="4" fill="#64748b" />
+                <rect x="232" y="192" width="10" height="38" fill="#475569" />
+                <rect x="358" y="192" width="10" height="38" fill="#475569" />
+                <rect x="238" y="160" width="38" height="10" rx="3" fill="#38bdf8" transform="rotate(-14 257 165)" />
+                <rect x="302" y="156" width="34" height="12" rx="3" fill="#fbbf24" transform="rotate(18 318 162)" />
+                <!-- Dây điện giăng ngang lối đi -->
+                <path d="M210,236 Q268,214 316,242 T392,228" fill="none" stroke="#f97316" stroke-width="4" />
+                <circle cx="300" cy="230" r="12" fill="none" stroke="#f59e0b" stroke-width="2.5">
+                  <animate attributeName="r" values="8;20;8" dur="1.8s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="1;0.1;1" dur="1.8s" repeatCount="indefinite" />
+                </circle>
+                <text x="300" y="272" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="800">② Dụng cụ vô chủ &amp; dây giăng sàn</text>
+                <g id="redtag-2" style="display:none;">
+                  <rect x="248" y="182" width="104" height="32" rx="6" fill="#dc2626" stroke="#fff" stroke-width="2" />
+                  <text x="300" y="202" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">🏷️ THẺ ĐỎ (S2)</text>
+                </g>
+              </g>
+
+              <!-- ĐIỂM NÓNG 3: Máy thực hành bám bụi dày che ổ điện hở & ốc lỏng (Vi phạm S3) -->
+              <g class="gemba-hotspot" id="hs-3" onclick="window.tagGembaSpot(3)">
+                <rect x="444" y="114" width="160" height="124" rx="10" fill="#a855f7" fill-opacity="0.16" stroke="#a855f7" stroke-dasharray="5 4" stroke-width="2" />
+                <!-- Máy công nghiệp bám bụi + tia điện -->
+                <rect x="470" y="142" width="108" height="72" rx="8" fill="#475569" stroke="#94a3b8" stroke-width="2" />
+                <circle cx="502" cy="176" r="16" fill="#334155" stroke="#cbd5e1" stroke-width="2" />
+                <!-- Mảng bụi che khuất -->
+                <ellipse cx="545" cy="160" rx="22" ry="12" fill="#94a3b8" opacity="0.6" />
+                <g class="anim-spark" transform="translate(556, 198)">
+                  <polygon points="0,-11 3,-3 11,0 3,3 0,11 -3,3 -11,0 -3,-3" fill="#fde047" stroke="#ef4444" stroke-width="1.5" />
+                </g>
+                <circle cx="524" cy="176" r="12" fill="none" stroke="#c084fc" stroke-width="2.5">
+                  <animate attributeName="r" values="8;20;8" dur="1.8s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="1;0.1;1" dur="1.8s" repeatCount="indefinite" />
+                </circle>
+                <text x="524" y="254" text-anchor="middle" fill="#e9d5ff" font-size="10.5" font-weight="800">③ Bụi bẩn che dây hở &amp; ốc lỏng</text>
+                <g id="redtag-3" style="display:none;">
+                  <rect x="472" y="156" width="104" height="32" rx="6" fill="#dc2626" stroke="#fff" stroke-width="2" />
+                  <text x="524" y="176" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">🏷️ THẺ ĐỎ (S3)</text>
+                </g>
+              </g>
+
+              <!-- ĐIỂM NÓNG 4: Rác giữa lối đi ai cũng bước qua (Vi phạm S4 & S5) -->
+              <g class="gemba-hotspot" id="hs-4" onclick="window.tagGembaSpot(4)">
+                <rect x="76" y="266" width="196" height="68" rx="10" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-dasharray="5 4" stroke-width="2" />
+                <!-- Giấy vo tròn, vỏ hộp trên lối đi -->
+                <polygon points="104,312 118,296 132,310 120,322" fill="#e2e8f0" />
+                <rect x="154" y="298" width="28" height="16" rx="4" fill="#fb7185" transform="rotate(-12 168 306)" />
+                <polygon points="205,314 218,300 232,314" fill="#fde047" />
+                <circle cx="174" cy="302" r="12" fill="none" stroke="#38bdf8" stroke-width="2.5">
+                  <animate attributeName="r" values="8;20;8" dur="1.8s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="1;0.1;1" dur="1.8s" repeatCount="indefinite" />
+                </circle>
+                <text x="174" y="286" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-weight="800">④ Rác dưới chân – Chờ nhắc mới nhặt</text>
+                <g id="redtag-4" style="display:none;">
+                  <rect x="116" y="284" width="118" height="32" rx="6" fill="#dc2626" stroke="#fff" stroke-width="2" />
+                  <text x="175" y="304" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">🏷️ THẺ ĐỎ (S4-S5)</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Bảng Nhật Ký Khảo Sát & Chỉ số An toàn -->
+          <div class="card" style="display:flex; flex-direction:column; gap:0.65rem;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.9rem;">
+                <span>🛡️ Chỉ Số An Toàn &amp; Sẵn Sàng Hiện Trường</span>
+                <span id="gemba-pct" style="color:var(--gold);">0% (0/4 Thẻ Đỏ)</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="gemba-bar"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.55rem;" id="gemba-log-list">
+              <div class="gemba-log-item" id="glog-1">
+                <strong>① Bệnh Tích Trữ Đồ Thừa (S1):</strong> <span style="color:var(--text-muted);">Chưa dán Thẻ Đỏ — Hãy bấm vào góc trái sơ đồ!</span>
+              </div>
+              <div class="gemba-log-item" id="glog-2">
+                <strong>② Bệnh Vô Chủ &amp; Vô Định Vị (S2):</strong> <span style="color:var(--text-muted);">Chưa dán Thẻ Đỏ — Hãy bấm vào bàn dụng cụ giữa xưởng!</span>
+              </div>
+              <div class="gemba-log-item" id="glog-3">
+                <strong>③ Bệnh Bụi Bẩn Che Hư Hỏng (S3):</strong> <span style="color:var(--text-muted);">Chưa dán Thẻ Đỏ — Hãy bấm vào khu máy công nghiệp!</span>
+              </div>
+              <div class="gemba-log-item" id="glog-4">
+                <strong>④ Bệnh Chờ Nhắc Mới Làm (S4-S5):</strong> <span style="color:var(--text-muted);">Chưa dán Thẻ Đỏ — Hãy bấm vào lối đi phía trước!</span>
+              </div>
+            </div>
+
+            <div style="margin-top:auto; font-size:0.82rem; padding:0.65rem; border-radius:10px; background:rgba(239,68,68,0.12); border:1px dashed var(--danger);">
+              <strong>📸 Quy tắc Before – After:</strong> Khi khảo sát thực tế tại lớp/xưởng, luôn chụp ảnh hiện trường gốc (Before) ngay sau khi dán Thẻ Đỏ để đối chiếu thành quả sau hành động!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 4: PHÁ BỎ TÂM LÝ NGẠI VIỆC CHÂN TAY & 4 BƯỚC HÀNH ĐỘNG (3D FLIP)
+         ====================================================================== -->
+    <section class="slide" id="slide-3">
+      <div class="slide-inner">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.7rem; margin-bottom:0.8rem;">
+          <div>
+            <div class="station-tag">Trạm 04 / 08 • Phần 2: Hành Động & Thái Độ Chuyên Nghiệp</div>
+            <h2 class="slide-title">Phá Bỏ Tâm Lý <span class="highlight">Ngại Việc Chân Tay</span> & 4 Bước Hành Động 5S</h2>
+            <p class="slide-subtitle" style="margin-bottom:0;">Bấm vào từng thẻ 3D để lật mở sự thật từ các tập đoàn Toyota, Panasonic, Sony và lộ trình hành động chuẩn mực. (<strong id="flip-progress">Đã lật 0/6 thẻ</strong>)</p>
+          </div>
+          <div style="display:flex; gap:0.45rem;">
+            <button class="btn-outline" onclick="window.flipAllCards(true)">🔄 Lật Tất Cả</button>
+            <button class="btn-outline" onclick="window.flipAllCards(false)">↩️ Úp Tất Cả</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="flip-cards-grid">
+          <!-- Render 6 thẻ lật 3D bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 5: THỬ THÁCH "30 GIÂY TÌM ĐỒ" & PHÂN LOẠI 3 GIỎ THẺ ĐỎ
+         ====================================================================== -->
+    <section class="slide" id="slide-4">
+      <div class="slide-inner">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; margin-bottom:0.5rem;">
+          <div>
+            <div class="station-tag">Trạm 05 / 08 • Trò Chơi Thực Chiến 2 Chế Độ</div>
+            <h2 class="slide-title">Thực Hành Cầm Tay Chỉ Việc: <span class="highlight">3 Giỏ Thẻ Đỏ &amp; 30 Giây Tìm Đồ</span></h2>
+          </div>
+          <div class="mode-tabs" style="margin-bottom:0;">
+            <button class="btn-primary" id="tab-baskets-btn" onclick="window.switchGameTab('baskets')">🗂️ Chế Độ 1: Phân Loại 3 Giỏ</button>
+            <button class="btn-outline" id="tab-30s-btn" onclick="window.switchGameTab('search30')">⏱️ Chế Độ 2: Bài Test 30s Tìm Đồ</button>
+          </div>
+        </div>
+
+        <!-- CHẾ ĐỘ 1: PHÂN LOẠI 9 VẬT DỤNG VÀO 3 GIỎ THẺ ĐỎ -->
+        <div id="game-mode-baskets" class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.7rem;">
+            <div>
+              <strong>🎯 Nhiệm vụ Bước 1 Hành động:</strong> Kéo thả hoặc bấm nút phân loại <strong>9 đồ vật bị dán Thẻ Đỏ</strong> vào đúng 1 trong 3 giỏ chuẩn doanh nghiệp!
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <span class="hud-pill">⭐ Điểm: <strong id="basket-score" style="color:var(--success);">0</strong> / 9</span>
+              <button class="tool-btn" onclick="window.resetBasketGame()">🔄 Chơi Lại</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap:0.85rem; align-items:center;">
+            <div id="basket-active-card" draggable="true" ondragstart="window.basketDragStart(event)" style="padding:0.95rem 1.1rem; border-radius:14px; border:2px solid var(--accent); background:var(--surface-elevated); cursor:grab; display:flex; flex-direction:column; gap:0.55rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="brand-badge" id="basket-counter">Vật dụng 1 / 9</span>
+                <span style="font-size:0.78rem; color:var(--text-muted);">Kéo xuống giỏ hoặc bấm nút bên dưới</span>
+              </div>
+              <div id="basket-item-name" style="font-size:1.12rem; font-weight:900;"></div>
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <button class="tool-btn" style="border-color:var(--danger);" onclick="window.chooseBasket(1)">🗑️ Giỏ 1: Bỏ Ngay</button>
+                <button class="tool-btn" style="border-color:var(--accent);" onclick="window.chooseBasket(2)">🗄️ Giỏ 2: Tủ Lưu Trữ</button>
+                <button class="tool-btn" style="border-color:var(--gold);" onclick="window.chooseBasket(3)">⏳ Giỏ 3: Vô Chủ 24h</button>
+              </div>
+            </div>
+
+            <div id="basket-feedback" style="padding:0.85rem 1rem; border-radius:14px; background:var(--surface-solid); border:1px solid var(--border); font-size:0.88rem; min-height:95px; display:flex; align-items:center;">
+              💡 Chọn đúng giỏ xử lý cho từng vật dụng bị dán Thẻ Đỏ để giải phóng không gian xưởng!
+            </div>
+          </div>
+
+          <div class="baskets-grid">
+            <div class="basket-zone b1" ondragover="window.basketAllowDrop(event)" ondragleave="window.basketLeaveDrop(event)" ondrop="window.basketDrop(event, 1)">
+              <strong style="color:var(--danger); text-align:center;">🗑️ GIỎ 1: RÁC / HỎNG HẲN</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted); text-align:center;">Đem bỏ / thanh lý ngay lập tức</div>
+              <div id="b-list-1" style="display:flex; flex-direction:column; gap:0.35rem; margin-top:4px;"></div>
+            </div>
+            <div class="basket-zone b2" ondragover="window.basketAllowDrop(event)" ondragleave="window.basketLeaveDrop(event)" ondrop="window.basketDrop(event, 2)">
+              <strong style="color:var(--accent); text-align:center;">🗄️ GIỎ 2: ĐỒ CHUNG ÍT DÙNG</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted); text-align:center;">Cất vào tủ lưu trữ có dán nhãn</div>
+              <div id="b-list-2" style="display:flex; flex-direction:column; gap:0.35rem; margin-top:4px;"></div>
+            </div>
+            <div class="basket-zone b3" ondragover="window.basketAllowDrop(event)" ondragleave="window.basketLeaveDrop(event)" ondrop="window.basketDrop(event, 3)">
+              <strong style="color:var(--gold); text-align:center;">⏳ GIỎ 3: CÁ NHÂN VÔ CHỦ</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted); text-align:center;">Thông báo nhận lại trong 24 giờ</div>
+              <div id="b-list-3" style="display:flex; flex-direction:column; gap:0.35rem; margin-top:4px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHẾ ĐỘ 2: MÔ PHỎNG BÀI TEST S2 "30 GIÂY TÌM ĐỒ" -->
+        <div id="game-mode-search30" class="card" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.7rem;">
+            <div>
+              <strong id="s30-title" style="color:var(--gold);">🔥 Vòng A: Bàn Thực Hành CHƯA Sắp Xếp (Tìm đủ 5 dụng cụ chuẩn!)</strong>
+              <div style="font-size:0.84rem; color:var(--text-muted);">Cần tìm: <strong id="s30-targets" style="color:var(--accent);">🔧 Cờ lê 14 • ⚡ Bút thử điện • ✂️ Kìm điện • 📏 Thước kẹp • 🥽 Kính bảo hộ</strong></div>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+              <span class="hud-pill" id="s30-timer" style="color:var(--gold);">⏱️ 0.0s</span>
+              <span class="hud-pill" id="s30-found">🎯 0 / 5</span>
+              <button class="btn-primary btn-gold" style="min-height:36px; padding:0.35rem 0.8rem;" onclick="window.startSearchRound('messy')">▶ Chơi Vòng A (Bừa Bộn)</button>
+              <button class="btn-primary btn-success" style="min-height:36px; padding:0.35rem 0.8rem;" onclick="window.startSearchRound('clean')">✨ Chơi Vòng B (Chuẩn 4 Dễ)</button>
+            </div>
+          </div>
+
+          <div class="bench-board" id="s30-board">
+            <div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:1rem; gap:0.6rem;">
+              <div style="font-size:2.2rem;">⏱️</div>
+              <strong>Bấm “▶ Chơi Vòng A (Bừa Bộn)” trước, sau đó chơi “✨ Vòng B (Chuẩn 4 Dễ)” để tự cảm nhận sự kỳ diệu của S2 – Sắp Xếp!</strong>
+              <span style="font-size:0.85rem; color:var(--text-muted);">Chuẩn doanh nghiệp: Dưới 15 giây = Đạt chuẩn • Trên 30 giây = Chưa đạt S2.</span>
+            </div>
+          </div>
+
+          <div id="s30-compare" style="margin-top:0.7rem; display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:0.65rem;">
+            <div class="hud-pill" style="justify-content:center; border-radius:12px;">Vòng A (Bừa bộn): <strong id="res-messy" style="color:var(--danger);">Chưa thử</strong></div>
+            <div class="hud-pill" style="justify-content:center; border-radius:12px;">Vòng B (Chuẩn 4 Dễ): <strong id="res-clean" style="color:var(--success);">Chưa thử</strong></div>
+            <div class="hud-pill" style="justify-content:center; border-radius:12px;" id="res-verdict">📊 So sánh tốc độ tìm dụng cụ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 6: ĐẤU TRƯỜNG BẢN LĨNH 5S DOANH NGHIỆP (GAMIFIED QUIZ ARENA)
+         ====================================================================== -->
+    <section class="slide" id="slide-5">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 06 / 08 • Đấu Trường Tình Huống Thực Chiến</div>
+        <h2 class="slide-title">Đấu Trường <span class="highlight">Bản Lĩnh 5S Doanh Nghiệp</span></h2>
+        <p class="slide-subtitle">6 câu hỏi tình huống thực tế dành riêng cho học sinh học nghề khi đi thực tập và làm việc tại doanh nghiệp. Trả lời đúng liên tiếp để nhân điểm <strong>Combo Streak x2, x3</strong>!</p>
+
+        <div class="card">
+          <div class="quiz-hud">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <span class="hud-pill" id="quiz-q-num">Câu 1 / 6</span>
+              <span class="hud-pill" id="quiz-score-pill">🏆 Điểm: 0</span>
+              <span class="hud-pill" id="quiz-streak-pill" style="color:var(--gold);">🔥 Chuỗi: x1</span>
+            </div>
+            <div style="display:flex; gap:0.45rem; align-items:center;">
+              <span class="hud-pill" id="quiz-timer-pill" style="color:var(--accent);">⏳ 25s</span>
+              <button class="tool-btn" id="quiz-pause-btn" onclick="window.toggleQuizTimer()">⏸️ Tạm Dừng</button>
+              <button class="tool-btn" onclick="window.resetQuiz()">🔄 Làm Lại</button>
+            </div>
+          </div>
+
+          <div id="quiz-stage">
+            <h3 id="quiz-question" style="font-size:1.18rem; font-weight:800; line-height:1.4;"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div id="quiz-explain-box" style="display:none; margin-top:0.95rem; padding:0.9rem 1rem; border-radius:12px; background:var(--surface-elevated); border-left:4px solid var(--gold);">
+              <div id="quiz-explain-text" style="font-size:0.92rem;"></div>
+              <button class="btn-primary" style="margin-top:0.7rem;" id="quiz-next-btn" onclick="window.nextQuizQuestion()">Câu Tiếp Theo ➜</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 7: 4 GIẢI PHÁP RÈN KỸ NĂNG TẠI LỚP, XƯỞNG & NỘI TRÚ + HÍT THỞ 4-4-4-4
+         ====================================================================== -->
+    <section class="slide" id="slide-6">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 07 / 08 • Lộ Trình Huấn Luyện Thực Chiến Hằng Ngày</div>
+        <h2 class="slide-title">4 Giải Pháp Rèn Kỹ Năng 5S & <span class="highlight">Luyện Tâm Điềm Tĩnh</span></h2>
+        <p class="slide-subtitle">Để 5S không chỉ là phong trào một buổi rồi đâu lại vào đấy, hãy áp dụng ngay 4 giải pháp thực chiến tại lớp học, xưởng thực hành và phòng ở nội trú kết hợp bài tập thở 4-4-4-4.</p>
+
+        <div class="grid-2" style="grid-template-columns: 1.5fr 1fr;">
+          <!-- Cột trái: Bảng điều khiển 4 giải pháp -->
+          <div class="card">
+            <div class="sol-tabs">
+              <button class="sol-tab active" id="sol-btn-0" onclick="window.selectSolution(0)">⏱️ 1. Test 30s Tìm Đồ</button>
+              <button class="sol-tab" id="sol-btn-1" onclick="window.selectSolution(1)">🦉 2. Đôi Mắt Cú Vọ</button>
+              <button class="sol-tab" id="sol-btn-2" onclick="window.selectSolution(2)">🛏️ 3. 5S Phòng Nội Trú</button>
+              <button class="sol-tab" id="sol-btn-3" onclick="window.selectSolution(3)">🏅 4. Bàn Tay Vàng 5S</button>
+            </div>
+
+            <div id="sol-content-area">
+              <!-- Nội dung SVG & tương tác 4 giải pháp được render động bằng JS -->
+            </div>
+          </div>
+
+          <!-- Cột phải: Vòng tròn luyện thở 4-4-4-4 -->
+          <div class="card" style="display:flex; flex-direction:column; justify-content:center; text-align:center;">
+            <h3 style="font-size:1.06rem; font-weight:800;">🧘 Rèn Sự Điềm Tĩnh &amp; Kiên Nhẫn (Box Breathing 4-4-4-4)</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-top:4px;">Người thợ kỹ thuật chuyên nghiệp cần đôi tay vững vàng và cái đầu tĩnh lặng khi kiểm tra từng chi tiết nhỏ.</p>
+
+            <div class="breath-circle" id="breath-circle">
+              <span id="breath-phase" style="font-size:1.02rem;">Sẵn Sàng</span>
+              <span id="breath-count" style="font-size:1.75rem; color:var(--gold);">4</span>
+            </div>
+
+            <button class="btn-primary" id="breath-btn" onclick="window.toggleBreath()" style="margin:0.4rem auto;">▶ Bắt Đầu Luyện Thở 4-4-4-4</button>
+
+            <div style="margin-top:0.6rem; font-size:0.8rem; color:var(--text-muted); background:var(--surface-elevated); padding:0.65rem; border-radius:10px;">
+              <strong>4 pha cân bằng:</strong> Hít vào (4s) → Giữ hơi (4s) → Thở ra (4s) → Thả lỏng (4s). Giúp giảm áp lực trước khi vào ca thực hành tỉ mỉ.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRẠM 8: THÔNG ĐIỆP KHẮC CỐT GHI TÂM & THẺ CAM KẾT HÀNH ĐỘNG 5S
+         ====================================================================== -->
+    <section class="slide" id="slide-7">
+      <div class="slide-inner">
+        <div class="station-tag">Trạm 08 / 08 • Chuyển Hóa Thành Hành Động Ngay Hôm Nay</div>
+        <h2 class="slide-title">Thông Điệp Khắc Cốt Ghi Tâm & <span class="highlight">Thẻ Chứng Nhận Thực Chiến 5S</span></h2>
+        <p class="slide-subtitle">Đẳng cấp của người thợ chuyên nghiệp bắt đầu từ những điều nhỏ bé nhất ngay trước mắt bạn hôm nay.</p>
+
+        <div class="grid-2">
+          <!-- Cột trái: Thông điệp chốt buổi học -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+              <h3 style="font-size:1.1rem; font-weight:800;">🔥 Thông Điệp Vàng Của Người Học Nghề</h3>
+              <button class="btn-primary btn-gold" onclick="window.playMantraCeremony()">🔊 Đọc Truyền Cảm Hứng</button>
+            </div>
+
+            <div class="mantra-line" id="mantra-0">
+              ✨ “Cách bạn giữ gìn chiếc bàn học và đôi giày của mình hôm nay...”
+            </div>
+            <div class="mantra-line" id="mantra-1">
+              ⚙️ “...chính là cách bạn sẽ vận hành dây chuyền sản xuất và quản lý tài sản doanh nghiệp ngày mai.”
+            </div>
+            <div class="mantra-line" id="mantra-2">
+              🚀 “Người làm chủ được không gian nhỏ quanh mình mới đủ bản lĩnh làm chủ sự nghiệp lớn!”
+            </div>
+
+            <div style="margin-top:0.85rem; padding:0.8rem; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid var(--success); font-size:0.86rem;">
+              <strong>⏰ Đừng quên Quy tắc 3 Phút Cuối Giờ:</strong> Trước khi rời lớp học, xưởng thực hành hay phòng ở nội trú, hãy dành đúng 3 phút trả mọi đồ vật về đúng vị trí kẻ vạch và làm sạch chỗ của mình!
+            </div>
+          </div>
+
+          <!-- Cột phải: Bảng ký tên & Thẻ Chứng Nhận 5S -->
+          <div class="card">
+            <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:0.6rem;">✍️ Ký Cam Kết Thực Chiến 5S</h3>
+
+            <div id="cert-form-area" style="display:flex; flex-direction:column; gap:0.55rem;">
+              <div style="display:grid; grid-template-columns: 1.4fr 0.8fr; gap:0.55rem;">
+                <input type="text" id="cert-name" class="wheel-input" placeholder="Nhập Họ và Tên học sinh..." />
+                <input type="text" id="cert-class" class="wheel-input" placeholder="Lớp..." />
+              </div>
+              <input type="text" id="cert-major" class="wheel-input" placeholder="Ngành nghề đang học (VD: Điện công nghiệp, Cơ khí, CNTT, Hành chính...)" />
+
+              <select id="cert-habit" class="wheel-input">
+                <option value="Áp dụng Quy tắc 3 phút cuối giờ: trả đồ về đúng vạch kẻ & lau sạch bàn học/xưởng">⏰ Hành động 1: Thực hiện Quy tắc 3 phút cuối giờ mỗi ngày</option>
+                <option value="Thực hiện 5S tại phòng nội trú: gấp chăn vuông góc, xếp giày thẳng hàng, cuộn gọn dây sạc">🛏️ Hành động 2: Chuẩn hóa 5S ngay tại phòng ở nội trú / góc học tập</option>
+                <option value="Không ngại việc chân tay: vừa lau chùi thiết bị vừa kiểm tra dây điện, ốc vít an toàn">🛠️ Hành động 3: Không ngại việc chân tay – vừa vệ sinh vừa kiểm tra</option>
+                <option value="Dán nhãn và sắp xếp dụng cụ theo chuẩn 4 Dễ để lấy bất kỳ món nào dưới 10 giây">📐 Hành động 4: Bố trí chuẩn 4 Dễ – tìm đồ dưới 10 giây</option>
+              </select>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <span style="font-size:0.82rem; font-weight:700;">Ký tên trực tiếp bên dưới (chuột hoặc cảm ứng):</span>
+                  <button class="tool-btn" style="padding:0.2rem 0.5rem; min-height:28px;" onclick="window.clearSignature()">🧹 Xóa</button>
+                </div>
+                <canvas id="sig-canvas" class="sig-canvas" width="460" height="105"></canvas>
+              </div>
+
+              <button class="btn-primary btn-gold" onclick="window.generateCertificate()">
+                🎖️ Xuất Thẻ Chứng Nhận Thực Chiến 5S
+              </button>
+            </div>
+
+            <div id="cert-result-area" style="display:none;">
+              <div class="cert-preview">
+                <div style="font-size:0.75rem; font-weight:800; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase;">Chứng Nhận Thực Chiến • Lean 5S Nhật Bản</div>
+                <h4 style="font-family:var(--font-serif); font-size:1.32rem; margin:0.3rem 0; color:var(--success);">CHIẾN BINH 5S CHUYÊN NGHIỆP</h4>
+                <div id="out-cert-name" style="font-size:1.35rem; font-weight:900; color:var(--gold);"></div>
+                <div id="out-cert-info" style="font-size:0.84rem; color:var(--text-muted); font-weight:700; margin-top:2px;"></div>
+                <p style="font-size:0.86rem; margin:0.6rem 0; padding:0.55rem; border-radius:10px; background:var(--surface-elevated);">
+                  <strong>Cam kết hành động ngay hôm nay:</strong><br />
+                  <span id="out-cert-habit"></span>
+                </p>
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:0 0.4rem;">
+                  <div style="font-size:0.76rem; color:var(--text-muted); text-align:left;">
+                    Ngày chứng nhận:<br /><strong id="out-cert-date"></strong>
+                  </div>
+                  <div style="text-align:center;">
+                    <img id="out-cert-sig" alt="Chữ ký cam kết" style="height:44px; background:#fff; border-radius:6px; padding:2px 8px; border:1px solid var(--border);" />
+                    <div style="font-size:0.7rem; color:var(--text-muted);">Chữ ký học sinh</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.5rem; margin-top:0.65rem;">
+                <button class="btn-primary" style="flex:1;" onclick="window.launchFireworks(5)">🎆 Pháo Hoa</button>
+                <button class="btn-outline" style="flex:1;" onclick="window.resetCertificateForm()">✍️ Ký Cho Bạn Khác</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Thanh điều khiển dưới cùng -->
+  <footer class="bottom-dock">
+    <button class="dock-btn" id="prev-slide-btn" onclick="window.prevSlide()">◀ Trạm Trước</button>
+    <span class="slide-counter" id="slide-counter">Trạm 1 / 8</span>
+    <button class="dock-btn" id="next-slide-btn" onclick="window.nextSlide()">Trạm Sau ▶</button>
+  </footer>
+
+  <!-- Modal chi tiết 5 Bước 5S (Trạm 2) -->
+  <div class="modal-backdrop" id="s5-modal" onclick="window.closeModalBackdrop(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="s5-modal-title">
+      <button class="modal-close" onclick="window.closeS5Modal()" aria-label="Đóng cửa sổ">✕</button>
+      <div id="s5-modal-tag" class="station-tag" style="margin-bottom:0.35rem;">Bước 5S</div>
+      <h3 id="s5-modal-title" style="font-size:1.42rem; font-weight:900; margin-bottom:0.55rem;"></h3>
+      <div id="s5-modal-body" style="font-size:0.95rem; display:flex; flex-direction:column; gap:0.7rem;"></div>
+      <div style="margin-top:1.05rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button class="btn-primary btn-gold" id="s5-modal-speak">🔊 Nghe Giảng Giải</button>
+        <button class="btn-outline" onclick="window.closeS5Modal()">Đóng Cửa Sổ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       7. JAVASCRIPT ZERO-TDZ (KHAI BÁO TOÀN BỘ BIẾN Ở ĐẦU & GẮN WINDOW.*)
+       ========================================================================== -->
+  <script>
+    /* --- KHAI BÁO TOÀN BỘ BIẾN TRẠNG THÁI (ZERO-TDZ) --- */
+    var currentSlide = 0;
+    var totalSlides = 8;
+    var wheelMode = 'number';
+    var wheelAngle = 0;
+    var wheelSpinning = false;
+    var wheelItems = [];
+    var audioCtx = null;
+    var ambientPlaying = false;
+    var ambientOsc1 = null;
+    var ambientOsc2 = null;
+    var ambientGain = null;
+    var toastTimer = null;
+    var gembaTagged = {};
+    var flippedSet = {};
+    var basketIndex = 0;
+    var basketScore = 0;
+    var basketDone = false;
+    var searchTimerId = null;
+    var searchStartMs = 0;
+    var searchFoundCount = 0;
+    var searchCurrentMode = '';
+    var messyBestTime = null;
+    var cleanBestTime = null;
+    var quizIndex = 0;
+    var quizScore = 0;
+    var quizStreak = 0;
+    var quizAnswered = false;
+    var quizTimeLeft = 25;
+    var quizTimerId = null;
+    var quizPaused = false;
+    var goldenHandScore = 0;
+    var breathRunning = false;
+    var breathInterval = null;
+    var breathPhaseIdx = 0;
+    var breathSec = 4;
+    var mantraTimers = [];
+    var isDrawingSig = false;
+    var sigHasInk = false;
+    var fwParticles = [];
+    var fwAnimating = false;
+
+    /* --- DỮ LIỆU CHUYÊN SÂU THỰC CHIẾN 5S NHẬT BẢN --- */
+    var wheelQuestions = [
+      "Nhiều bạn nghĩ học kỹ thuật chỉ cần giỏi sửa máy, sao phải học dọn dẹp 5S? Quan điểm của bạn là gì?",
+      "Bạn đã từng mất hơn 5 phút chỉ để tìm một chiếc kìm, chiếc bút hay quyển vở trong góc học tập chưa?",
+      "Theo bạn, vì sao tuần đầu tiên đi làm tại Toyota, các kỹ sư đại học vẫn phải đi lau sàn nhà xưởng?",
+      "Nếu bước vào xưởng thấy một mẩu rác ngay lối đi không phải do mình vứt, bạn sẽ làm gì?",
+      "Theo bạn, việc lau chùi máy móc có liên quan gì đến an toàn lao động và phát hiện hỏng hóc?"
+    ];
+
+    var s5Data = [
+      {
+        code: "S1",
+        jp: "Seiri",
+        vi: "Sàng Lọc",
+        oneLine: "Phân loại thứ cần và không cần; mạnh dạn bỏ đi thứ không dùng tới.",
+        benefit: "Giải phóng không gian chật chội tại lớp học và xưởng thực hành, loại bỏ rác và phế liệu gây vướng víu, vấp ngã.",
+        skill: "Kỹ năng quan sát tinh tường & nhận diện bất cập hiện trường (Tư duy Gemba Walk & Kỹ thuật dán Thẻ Đỏ - Red Tagging).",
+        actionTip: "Kiểm tra ngay cặp sách, hộc bàn, góc xưởng: thứ nào 1 tuần không dùng đến hãy dán Thẻ Đỏ xử lý!",
+        svg: `<svg width="44" height="44" viewBox="0 0 48 48"><path d="M8,10 H40 L28,25 V38 L20,34 V25 Z" fill="#ef4444" fill-opacity="0.22" stroke="#ef4444" stroke-width="2.6" stroke-linejoin="round"/><circle cx="18" cy="14" r="2.5" fill="#fbbf24" class="anim-float"/><circle cx="30" cy="14" r="2.5" fill="#38bdf8" class="anim-float"/></svg>`
+      },
+      {
+        code: "S2",
+        jp: "Seiton",
+        vi: "Sắp Xếp",
+        oneLine: "Đặt mọi thứ đúng chỗ quy định theo tiêu chuẩn '4 Dễ': Dễ tìm – Dễ thấy – Dễ lấy – Dễ trả lại.",
+        benefit: "Không mất thời gian loay hoay tìm kìm, tìm bút hay tài liệu; chỉ cần liếc mắt dưới 10 giây là lấy đúng đồ và biết ngay đang thiếu món gì.",
+        skill: "Kỹ năng phân loại, tổ chức & bố trí không gian khoa học bằng băng dính kẻ vạch định vị và dán nhãn trực quan.",
+        actionTip: "Áp dụng bài test 30 giây: lấy bất kỳ dụng cụ nào dưới 15 giây mới đạt chuẩn doanh nghiệp!",
+        svg: `<svg width="44" height="44" viewBox="0 0 48 48"><rect x="7" y="9" width="15" height="13" rx="3" fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2.4"/><rect x="26" y="9" width="15" height="13" rx="3" fill="#fbbf24" fill-opacity="0.3" stroke="#fbbf24" stroke-width="2.4"/><rect x="7" y="26" width="15" height="13" rx="3" fill="#10b981" fill-opacity="0.3" stroke="#10b981" stroke-width="2.4"/><rect x="26" y="26" width="15" height="13" rx="3" fill="#a78bfa" fill-opacity="0.3" stroke="#a78bfa" stroke-width="2.4"/></svg>`
+      },
+      {
+        code: "S3",
+        jp: "Seiso",
+        vi: "Sạch Sẽ",
+        oneLine: "Quét dọn, lau chùi nơi làm việc và VỪA LAU VỪA KIỂM TRA tình trạng máy móc, dụng cụ.",
+        benefit: "Phát hiện sớm dây điện hở, ốc vít lỏng, dầu rò rỉ hay vết nứt bất thường trước khi máy hỏng nặng hoặc gây tai nạn lao động.",
+        skill: "Kỹ năng kiểm tra phòng ngừa thông qua vệ sinh ('Cleaning as Inspection') kết hợp thái độ khiêm nhường, không ngại việc chân tay.",
+        actionTip: "Tổng vệ sinh 3 chiều (Trên – Giữa – Dưới) và ghi ngay vào sổ báo cáo mọi hỏng hóc vừa chạm tay phát hiện.",
+        svg: `<svg width="44" height="44" viewBox="0 0 48 48"><g class="anim-sweep"><line x1="24" y1="8" x2="24" y2="28" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/><path d="M14,28 H34 L38,40 H10 Z" fill="#10b981" fill-opacity="0.35" stroke="#10b981" stroke-width="2.4"/></g><circle cx="38" cy="14" r="3" fill="#38bdf8" class="anim-spark"/></svg>`
+      },
+      {
+        code: "S4",
+        jp: "Seiketsu",
+        vi: "Săn Sóc",
+        oneLine: "Biến 3 bước trên thành quy định chuẩn mực (kẻ vạch, dán nhãn, bảng kiểm, lịch trực rõ ràng).",
+        benefit: "Bất kỳ ai vào làm cũng biết ngay quy tắc chung, không phụ thuộc vào tâm trạng 'vui thì dọn, buồn thì bỏ'.",
+        skill: "Kỹ năng chuẩn hóa quy trình, chụp ảnh đối chiếu Before – After và thiết lập tiêu chuẩn kiểm tra chéo minh bạch.",
+        actionTip: "Dán nhãn tên từng ngăn tủ, kẻ vạch sàn cho thùng rác, chổi quét và bàn thực hành.",
+        svg: `<svg width="44" height="44" viewBox="0 0 48 48"><rect x="10" y="7" width="28" height="34" rx="4" fill="#818cf8" fill-opacity="0.22" stroke="#818cf8" stroke-width="2.4"/><path d="M16,18 L20,22 L28,14" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="16" y1="29" x2="32" y2="29" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/></svg>`
+      },
+      {
+        code: "S5",
+        jp: "Shitsuke",
+        vi: "Sẵn Sàng",
+        oneLine: "Rèn thành thói quen tự giác, kỷ luật thép mỗi ngày mà không cần thầy cô hay quản lý nhắc nhở.",
+        benefit: "Tạo nên đẳng cấp thực sự của người thợ chuyên nghiệp – bước vào bất kỳ doanh nghiệp nào cũng được tin tưởng và cất nhắc.",
+        skill: "Kỹ năng duy trì kỷ luật tự giác, tinh thần làm chủ hiện trường (Ownership) từ lớp học đến phòng ở nội trú.",
+        actionTip: "Kiên trì thực hiện 'Quy tắc 3 phút cuối giờ' mỗi ngày cho tới khi trở thành phản xạ tự nhiên!",
+        svg: `<svg width="44" height="44" viewBox="0 0 48 48"><g class="anim-gear"><circle cx="24" cy="24" r="14" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-dasharray="7 5"/></g><path d="M18,24 L22,28 L31,19" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      }
+    ];
+
+    var gembaSpotsData = {
+      1: {
+        title: "① Bệnh Tích Trữ Đồ Thừa (Vi phạm S1 – Sàng lọc)",
+        detail: "Góc xưởng chất đầy vỏ chai nhựa, hộp giấy rách, linh kiện hỏng không dùng nhưng không ai vứt → Chiếm diện tích, dễ bắt lửa và che khuất lối thoát hiểm."
+      },
+      2: {
+        title: "② Bệnh Vô Chủ & Vô Định Vị (Vi phạm S2 – Sắp xếp)",
+        detail: "Kìm, búa vứt lộn xộn không nhãn tên; dây điện/dây sạc giăng ngang lối đi → Tìm đồ mất hàng phút và cực kỳ dễ gây vấp ngã, giật điện."
+      },
+      3: {
+        title: "③ Bệnh Bụi Bẩn Che Giấu Hư Hỏng (Vi phạm S3 – Sạch sẽ)",
+        detail: "Lớp bụi bám dày trên thân máy đã che khuất ổ điện hở tia lửa và ốc vít bị lỏng → Nguy cơ chập cháy và tai nạn lao động nghiêm trọng!"
+      },
+      4: {
+        title: "④ Bệnh Chờ Nhắc Mới Làm (Vi phạm S4 & S5)",
+        detail: "Rác rơi ngay lối đi nhưng mọi người đều bước qua vì nghĩ 'không phải của mình' → Mất tinh thần làm chủ hiện trường (Ownership)."
+      }
+    };
+
+    var flipCardsData = [
+      {
+        badge: "🏭 Sự Thật Nhật Bản",
+        frontTitle: "“Học kỹ thuật sao phải đi lau sàn?”",
+        frontDesc: "Tâm lý ngại bẩn tay, ngại việc vặt là tư duy TỰ ĐÀO THẢI bản thân tại các doanh nghiệp công nghiệp hiện đại.",
+        backTitle: "✅ Tuần Đầu Của Kỹ Sư Toyota, Panasonic, Sony",
+        backDesc: "Tất cả kỹ sư đại học và quản lý tập sự tuần đầu đi làm đều phải mặc bảo hộ đi lau sàn, cọ vệ sinh và phân loại ốc vít để rèn sự khiêm nhường và tính kiên nhẫn!"
+      },
+      {
+        badge: "🔍 Tư Duy Kỹ Thuật",
+        frontTitle: "“Vệ sinh chỉ là quét cho sạch mắt?”",
+        frontDesc: "Nhiều học sinh lau qua loa cho xong việc, thậm chí tránh né không dám chạm vào máy móc thiết bị.",
+        backTitle: "✅ Vệ Sinh = Bước Kiểm Tra Kỹ Thuật Đầu Tiên",
+        backDesc: "Chạm tay lau từng chiếc máy tiện, máy tính hay kệ đồ mới cảm nhận được độ rơ của ốc vít, vết xước, rò rỉ dầu hay mùi khét dây dẫn (Cleaning as Inspection)."
+      },
+      {
+        badge: "🚀 Hành Động – Bước 1",
+        frontTitle: "Tổng Tấn Công Sàng Lọc Đống Thẻ Đỏ",
+        frontDesc: "Sau khi dán hàng chục Thẻ Đỏ khắp xưởng/lớp, học sinh xử lý đống đồ đó như thế nào cho khoa học?",
+        backTitle: "✅ Phân Đúng Vào 3 Giỏ Rõ Ràng",
+        backDesc: "Giỏ 1 (Rác/Hỏng hẳn) → Bỏ ngay lập tức. Giỏ 2 (Đồ dùng chung ít dùng) → Đưa vào tủ lưu trữ có nhãn. Giỏ 3 (Đồ cá nhân vô chủ) → Thông báo nhận lại trong 24h."
+      },
+      {
+        badge: "📐 Hành Động – Bước 2",
+        frontTitle: "Thiết Lập Trật Tự Chuẩn “4 Dễ”",
+        frontDesc: "Làm sao để một người mới bước vào xưởng lần đầu tiên cũng lấy đúng dụng cụ mà không cần hỏi ai?",
+        backTitle: "✅ Kẻ Vạch Định Vị & Dán Nhãn Trực Quan",
+        backDesc: "Dùng băng dính màu (vàng/xanh) kẻ khung cố định trên bàn, sàn, kệ cho hộp bút, chổi, thùng rác và dán nhãn tên từng ngăn → Lấy đồ dưới 10 giây!"
+      },
+      {
+        badge: "🧹 Hành Động – Bước 3",
+        frontTitle: "Tổng Vệ Sinh 3 Chiều Kết Hợp Rà Soát",
+        frontDesc: "Quét sàn trước rồi mới lau bảng, lau quạt thì bụi lại rơi xuống sàn làm tốn công gấp đôi!",
+        backTitle: "✅ Nguyên Tắc Trên – Giữa – Dưới",
+        backDesc: "Lau từ trên cao xuống thấp (quạt, cửa kính → mặt bàn, thiết bị → gầm bàn, sàn nhà). Đồng thời kiểm tra ổ cắm lỏng, chân bàn lung lay, đèn cháy để báo cáo."
+      },
+      {
+        badge: "⏰ Hành Động – Bước 4",
+        frontTitle: "Làm Sao Duy Trì 5S Không Bị “Đầu Voi Đuôi Chuột”?",
+        frontDesc: "Làm 1 buổi thật sạch rồi 3 ngày sau lại bừa bộn như cũ là lỗi phổ biến nhất của nhiều tập thể.",
+        backTitle: "✅ Ảnh Before/After & Quy Tắc 3 Phút Cuối Giờ",
+        backDesc: "Chiếu song song ảnh Trước – Sau để tự hào về thành quả. Kiên trì dành đúng 3 phút cuối mỗi buổi học/ca thực hành để trả mọi thứ về đúng vạch kẻ!"
+      }
+    ];
+
+    var basketItemsData = [
+      { name: "🧴 5 vỏ chai nước ngọt rỗng vứt ở góc lớp", ans: 1, why: "Giỏ 1 (Rác/Hỏng hẳn): Bỏ ngay vào thùng rác tái chế để giải phóng không gian." },
+      { name: "🧰 Bộ dụng cụ dự phòng mỗi tháng chỉ dùng 1 lần", ans: 2, why: "Giỏ 2 (Đồ chung ít dùng): Đưa vào tủ lưu trữ chung và dán nhãn tên rõ ràng." },
+      { name: "🧥 Chiếc áo khoác để quên trên ghế xưởng không rõ của ai", ans: 3, why: "Giỏ 3 (Đồ cá nhân vô chủ): Thông báo nhận lại trong 24 giờ trước khi xử lý theo nội quy." },
+      { name: "🔌 Sợi dây sạc đứt lõi đồng không còn sử dụng được", ans: 1, why: "Giỏ 1 (Rác/Hỏng hẳn): Vứt bỏ ngay để tránh nguy cơ cắm nhầm gây giật điện!" },
+      { name: "📚 Hộp tài liệu hướng dẫn vận hành máy bản gốc lưu kho", ans: 2, why: "Giỏ 2 (Đồ chung ít dùng): Xếp ngăn nắp vào tủ hồ sơ dán nhãn vị trí." },
+      { name: "📱 Cục sạc dự phòng rơi dưới gầm bàn không có tên chủ", ans: 3, why: "Giỏ 3 (Đồ cá nhân vô chủ): Chuyển khu vực đồ thất lạc, thông báo nhận lại trong 24h." },
+      { name: "📄 Chồng giấy nháp rách nát và linh kiện cháy đen", ans: 1, why: "Giỏ 1 (Rác/Hỏng hẳn): Thanh lý ngay lập tức, tuyệt đối không tích trữ gây chật xưởng." },
+      { name: "🪧 Băng rôn, phông nền chỉ dùng khi có hội thi tay nghề", ans: 2, why: "Giỏ 2 (Đồ chung ít dùng): Cuộn gọn đưa vào kho lưu trữ, không để bừa trên bàn học." },
+      { name: "🎒 Túi đựng bút cá nhân để quên cuối xưởng từ hôm qua", ans: 3, why: "Giỏ 3 (Đồ cá nhân vô chủ): Giữ tại giỏ chờ 24h để chủ nhân đến nhận lại." }
+    ];
+
+    var searchTargets = [
+      { id: "wrench", label: "🔧 Cờ lê 14" },
+      { id: "tester", label: "⚡ Bút thử điện" },
+      { id: "pliers", label: "✂️ Kìm điện" },
+      { id: "caliper", label: "📏 Thước kẹp" },
+      { id: "goggles", label: "🥽 Kính bảo hộ" }
+    ];
+
+    var searchDistractors = [
+      "🧴 Vỏ chai nhựa", "📄 Giấy nháp cũ", "🔩 Ốc rỉ sét", "📦 Hộp rách",
+      "🔌 Dây rối", "🥤 Ly trà sữa", "🧤 Găng rách", "🪵 Mảnh gỗ thừa",
+      "📎 Kẹp hỏng", "🔋 Pin hết điện", "🧽 Giẻ cũ", "🗞️ Báo cũ",
+      "🪛 Vít gãy", "🖍️ Bút hết mực", "🏷️ Tem rách"
+    ];
+
+    var quizQuestionsData = [
+      {
+        q: "Trong lúc lau chùi máy thực hành theo bước S3 (Sạch sẽ), bạn phát hiện một đoạn dây nguồn bị trầy vỏ nhựa và 2 con ốc bị lỏng. Hành động chuẩn 5S là gì?",
+        opts: [
+          "A. Kệ nó vì nhiệm vụ của mình hôm nay chỉ là lau sạch bụi bên ngoài.",
+          "B. Ngắt nguồn an toàn, ghi nhận ngay vào sổ báo cáo kỹ thuật và báo giáo viên/tổ trưởng xử lý.",
+          "C. Tự ý quấn tạm giấy nháp che lại để máy nhìn sạch đẹp hơn.",
+          "D. Đợi đến cuối tuần họp lớp rồi mới kể lại cho mọi người nghe."
+        ],
+        correct: 1,
+        explain: "Bản chất cốt lõi của S3 – Seiso là 'Vừa lau vừa kiểm tra' (Cleaning as Inspection). Phát hiện sớm lỗi kỹ thuật giúp ngăn chặn hỏng máy và tai nạn lao động!"
+      },
+      {
+        q: "Ngày đầu đi thực tập tại nhà máy chuẩn Nhật Bản, quản lý giao bạn lau sàn xưởng và phân loại ốc vít. Thái độ nào giúp bạn được đánh giá cao nhất?",
+        opts: [
+          "A. Tỏ thái độ khó chịu vì mình học kỹ thuật chứ không phải lao công.",
+          "B. Làm qua loa cho nhanh hết giờ rồi đứng bấm điện thoại.",
+          "C. Vui vẻ, tập trung làm sạch tỉ mỉ vì hiểu đây là bài test thái độ, tính kiên nhẫn và tinh thần đồng đội.",
+          "D. Đề nghị quản lý đổi ngay sang việc ngồi máy tính trong phòng điều hòa."
+        ],
+        correct: 2,
+        explain: "Tại Toyota, Panasonic, Sony, cả kỹ sư đại học cũng lau sàn tuần đầu. Người không cúi xuống nhặt được mẩu rác thì không đủ kiên nhẫn làm chủ dây chuyền lớn!"
+      },
+      {
+        q: "Tiêu chuẩn '4 Dễ' trong bước S2 (Seiton – Sắp xếp) bao gồm những yếu tố nào?",
+        opts: [
+          "A. Dễ mua – Dễ bán – Dễ giấu – Dễ quên.",
+          "B. Dễ tìm – Dễ thấy – Dễ lấy – Dễ trả lại.",
+          "C. Dễ nhìn – Dễ nhớ – Dễ mượn – Dễ bỏ qua.",
+          "D. Dễ làm – Dễ nghỉ – Dễ cắt bước – Dễ xong việc."
+        ],
+        correct: 1,
+        explain: "Chuẩn 4 Dễ (Dễ tìm – Dễ thấy – Dễ lấy – Dễ trả lại) kết hợp kẻ vạch định vị và dán nhãn giúp bất kỳ ai cũng lấy đúng dụng cụ trong dưới 10–15 giây!"
+      },
+      {
+        q: "Khi thực hiện kỹ thuật dán Thẻ Đỏ (Red Tagging) khảo sát hiện trường, món đồ cá nhân vô chủ để quên trên bàn xưởng sẽ được đưa vào giỏ nào?",
+        opts: [
+          "A. Giỏ 1 – Đem vứt ngay vào thùng rác không cần hỏi ai.",
+          "B. Giỏ 2 – Cất vĩnh viễn vào kho tài sản chung của xưởng.",
+          "C. Giỏ 3 – Khu vực đồ vô chủ, thông báo nhận lại trong 24 giờ trước khi xử lý theo nội quy.",
+          "D. Mang về nhà dùng tạm cho đỡ lãng phí."
+        ],
+        correct: 2,
+        explain: "Quy trình 3 giỏ Thẻ Đỏ cực kỳ văn minh và rõ ràng: Giỏ 1 (Rác/hỏng bỏ ngay), Giỏ 2 (Đồ chung ít dùng vào tủ), Giỏ 3 (Đồ cá nhân vô chủ chờ nhận lại 24h)."
+      },
+      {
+        q: "Để duy trì thành quả 5S mỗi ngày mà không cần thầy cô hay quản lý đứng nhắc nhở liên tục, giải pháp đơn giản nhưng hiệu quả nhất là gì?",
+        opts: [
+          "A. Mỗi tháng tổ chức tổng vệ sinh rầm rộ một lần duy nhất.",
+          "B. Chỉ dọn thật sạch khi nghe tin có đoàn kiểm tra sắp đến thăm.",
+          "C. Áp dụng đều đặn 'Quy tắc 3 phút cuối giờ' trả mọi đồ vật về đúng ô kẻ vạch trước khi ra về.",
+          "D. Khoán toàn bộ việc dọn dẹp cho 1 bạn trực nhật duy nhất làm."
+        ],
+        correct: 2,
+        explain: "S5 (Shitsuke – Sẵn sàng) được nuôi dưỡng bằng thói quen lặp lại mỗi ngày. Chỉ cần mỗi cá nhân dành đúng 3 phút cuối giờ, xưởng và lớp sẽ luôn sạch đẹp chuẩn mực!"
+      },
+      {
+        q: "Vì sao doanh nghiệp đánh giá việc học sinh giữ phòng ở nội trú ngăn nắp (chăn vuông góc, giày thẳng hàng, dây sạc cuộn gọn) có liên quan trực tiếp đến tay nghề?",
+        opts: [
+          "A. Vì doanh nghiệp chỉ thích tuyển người biết gấp chăn đẹp.",
+          "B. Vì lối sống ngăn nắp phản ánh tư duy có hệ thống, kỷ luật tự giác và sự cẩn trọng khi vận hành máy móc.",
+          "C. Vì nội quy ký túc xá bắt buộc học sinh phải làm để lấy điểm thi đua.",
+          "D. Không có liên quan gì, đi làm rồi sẽ tự khác."
+        ],
+        correct: 1,
+        explain: "Cách bạn giữ gìn chiếc bàn học và đôi giày hôm nay chính là cách bạn vận hành dây chuyền và quản lý tài sản doanh nghiệp ngày mai!"
+      }
+    ];
+
+    /* ==========================================================================
+       8. HỆ THỐNG ÂM THANH LỚP HỌC (WEB AUDIO API + SPEECH SYNTHESIS)
+       ========================================================================== */
+    window.ensureAudioCtx = function () {
+      try {
+        if (!audioCtx) {
+          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    };
+
+    window.playTone = function (freq, duration, type, vol) {
+      try {
+        window.ensureAudioCtx();
+        if (!audioCtx) return;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol || 0.11, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.2));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (duration || 0.2));
+      } catch (e) {}
+    };
+
+    window.playSuccessSound = function () {
+      window.playTone(523.25, 0.13, 'triangle', 0.14);
+      setTimeout(function () { window.playTone(659.25, 0.13, 'triangle', 0.14); }, 90);
+      setTimeout(function () { window.playTone(783.99, 0.26, 'triangle', 0.16); }, 180);
+    };
+
+    window.playErrorSound = function () {
+      window.playTone(215, 0.18, 'sawtooth', 0.08);
+      setTimeout(function () { window.playTone(175, 0.24, 'sawtooth', 0.08); }, 120);
+    };
+
+    window.playTagSound = function () {
+      window.playTone(740, 0.08, 'square', 0.07);
+      setTimeout(function () { window.playTone(980, 0.14, 'triangle', 0.12); }, 70);
+    };
+
+    window.playVictoryFanfare = function () {
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (n, idx) {
+        setTimeout(function () { window.playTone(n, 0.34, 'triangle', 0.15); }, idx * 120);
+      });
+    };
+
+    window.toggleAmbientAudio = function () {
+      var btn = document.getElementById('ambient-btn');
+      try {
+        window.ensureAudioCtx();
+        if (!audioCtx) {
+          window.showToast('Trình duyệt không hỗ trợ Web Audio API.');
+          return;
+        }
+        if (!ambientPlaying) {
+          ambientGain = audioCtx.createGain();
+          ambientGain.gain.setValueAtTime(0.032, audioCtx.currentTime);
+          ambientOsc1 = audioCtx.createOscillator();
+          ambientOsc2 = audioCtx.createOscillator();
+          ambientOsc1.type = 'sine';
+          ambientOsc2.type = 'sine';
+          ambientOsc1.frequency.setValueAtTime(210, audioCtx.currentTime);
+          ambientOsc2.frequency.setValueAtTime(220, audioCtx.currentTime);
+          ambientOsc1.connect(ambientGain);
+          ambientOsc2.connect(ambientGain);
+          ambientGain.connect(audioCtx.destination);
+          ambientOsc1.start();
+          ambientOsc2.start();
+          ambientPlaying = true;
+          btn.textContent = '🎵 Nhạc Nền: Bật';
+          btn.classList.add('active');
+          window.showToast('Đã bật âm nền sóng Alpha 10Hz giúp lớp học tập trung sâu.');
+        } else {
+          if (ambientOsc1) ambientOsc1.stop();
+          if (ambientOsc2) ambientOsc2.stop();
+          ambientPlaying = false;
+          btn.textContent = '🎵 Nhạc Nền: Tắt';
+          btn.classList.remove('active');
+        }
+      } catch (e) {}
+    };
+
+    window.speakText = function (text) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          window.showToast('Trình duyệt chưa hỗ trợ giọng đọc tự động.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'vi-VN';
+        utter.rate = 0.98;
+        var voices = window.speechSynthesis.getVoices();
+        var viVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('vi') !== -1; });
+        if (viVoice) utter.voice = viVoice;
+        window.speechSynthesis.speak(utter);
+        window.showToast('🔊 Đang phát giọng đọc tiếng Việt...');
+      } catch (e) {}
+    };
+
+    window.stopSpeech = function () {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        window.showToast('🔇 Đã dừng giọng đọc.');
+      } catch (e) {}
+    };
+
+    window.showToast = function (msg) {
+      var box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { box.classList.remove('show'); }, 3200);
+    };
+
+    /* ==========================================================================
+       9. GIAO DIỆN, CỠ CHỮ & ĐIỀU HƯỚNG 8 TRẠM
+       ========================================================================== */
+    window.setTheme = function (themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      window.playTone(540, 0.08, 'sine', 0.08);
+    };
+
+    window.setFontScale = function (scale) {
+      document.documentElement.style.setProperty('--font-scale', scale);
+      window.playTone(620, 0.07, 'sine', 0.07);
+      window.showToast('Cỡ chữ máy chiếu: ' + Math.round(scale * 100) + '%');
+    };
+
+    window.updateSlideUI = function (idx) {
+      currentSlide = idx;
+      var counter = document.getElementById('slide-counter');
+      if (counter) counter.textContent = 'Trạm ' + (idx + 1) + ' / ' + totalSlides;
+      var prevBtn = document.getElementById('prev-slide-btn');
+      var nextBtn = document.getElementById('next-slide-btn');
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === totalSlides - 1);
+      document.querySelectorAll('.side-dot').forEach(function (d, i) {
+        d.classList.toggle('active', i === idx);
+      });
+    };
+
+    window.goToSlide = function (idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= totalSlides) idx = totalSlides - 1;
+      var target = document.getElementById('slide-' + idx);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.updateSlideUI(idx);
+      }
+    };
+
+    window.prevSlide = function () { window.goToSlide(currentSlide - 1); };
+    window.nextSlide = function () { window.goToSlide(currentSlide + 1); };
+
+    /* ==========================================================================
+       10. TRẠM 1: VÒNG QUAY "ĐÔI MẮT CÚ VỌ"
+       ========================================================================== */
+    window.setWheelMode = function (mode) {
+      wheelMode = mode;
+      document.getElementById('mode-num-btn').classList.toggle('active', mode === 'number');
+      document.getElementById('mode-name-btn').classList.toggle('active', mode === 'names');
+      document.getElementById('wheel-config-num').style.display = (mode === 'number') ? 'flex' : 'none';
+      document.getElementById('wheel-config-names').style.display = (mode === 'names') ? 'block' : 'none';
+      window.renderWheel();
+    };
+
+    window.renderWheel = function () {
+      var svg = document.getElementById('wheel-svg');
+      if (!svg) return;
+      if (wheelMode === 'number') {
+        var count = parseInt(document.getElementById('student-count').value, 10) || 35;
+        count = Math.max(2, Math.min(45, count));
+        wheelItems = [];
+        for (var i = 1; i <= count; i++) wheelItems.push('Số ' + i);
+      } else {
+        var raw = document.getElementById('student-names').value || '';
+        wheelItems = raw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        if (wheelItems.length < 2) wheelItems = ['Tổ 1', 'Tổ 2', 'Tổ 3', 'Tổ 4'];
+      }
+
+      var slices = Math.min(16, wheelItems.length);
+      var colors = ['#0284c7', '#f59e0b', '#10b981', '#8b5cf6', '#ef4444', '#ec4899', '#14b8a6', '#6366f1'];
+      var cx = 130, cy = 130, r = 122, html = '';
+      for (var s = 0; s < slices; s++) {
+        var a1 = (s * 2 * Math.PI) / slices - Math.PI / 2;
+        var a2 = ((s + 1) * 2 * Math.PI) / slices - Math.PI / 2;
+        var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+        var x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        var largeArc = (a2 - a1) > Math.PI ? 1 : 0;
+        var d = 'M ' + cx + ' ' + cy + ' L ' + x1 + ' ' + y1 + ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' 1 ' + x2 + ' ' + y2 + ' Z';
+        var mid = (a1 + a2) / 2;
+        var tx = cx + (r * 0.67) * Math.cos(mid), ty = cy + (r * 0.67) * Math.sin(mid);
+        var lbl = wheelItems.length > 16 ? ('#' + Math.round(((s + 1) / slices) * wheelItems.length)) : wheelItems[s].slice(0, 10);
+        html += '<path d="' + d + '" fill="' + colors[s % colors.length] + '" stroke="#fff" stroke-width="1.8" />';
+        html += '<text x="' + tx + '" y="' + ty + '" fill="#fff" font-size="10.5" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(' + ((mid * 180 / Math.PI) + 90) + ' ' + tx + ' ' + ty + ')">' + lbl + '</text>';
+      }
+      html += '<circle cx="130" cy="130" r="24" fill="#0f172a" stroke="#fbbf24" stroke-width="4" />';
+      html += '<text x="130" y="135" fill="#fbbf24" font-size="13" font-weight="900" text-anchor="middle">5S</text>';
+      svg.innerHTML = html;
+    };
+
+    window.spinWheel = function () {
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+      var btn = document.getElementById('spin-btn');
+      var res = document.getElementById('wheel-result');
+      btn.disabled = true;
+      res.innerHTML = '<span>🦉 Đôi mắt cú vọ đang chọn ngẫu nhiên...</span>';
+
+      var chosenIdx = Math.floor(Math.random() * wheelItems.length);
+      wheelAngle += 1440 + Math.floor(Math.random() * 720);
+      document.getElementById('wheel-svg').style.transform = 'rotate(' + wheelAngle + 'deg)';
+
+      for (var t = 0; t < 18; t++) {
+        (function (step) {
+          setTimeout(function () { window.playTone(400 + (step % 4) * 80, 0.04, 'square', 0.05); }, step * 195);
+        })(t);
+      }
+
+      setTimeout(function () {
+        wheelSpinning = false;
+        btn.disabled = false;
+        var winner = wheelItems[chosenIdx];
+        var q = wheelQuestions[Math.floor(Math.random() * wheelQuestions.length)];
+        res.innerHTML = '<div style="color:var(--gold); font-size:1.05rem;">🎉 Mời bạn: ' + winner + '!</div><div style="font-size:0.8rem; color:var(--text-main); font-weight:600; margin-top:3px;">💬 ' + q + '</div>';
+        window.playSuccessSound();
+      }, 4250);
+    };
+
+    /* ==========================================================================
+       11. TRẠM 2: 5 BƯỚC 5S & MODAL CHI TIẾT
+       ========================================================================== */
+    window.renderS5Cards = function () {
+      var grid = document.getElementById('s5-grid');
+      if (!grid) return;
+      grid.innerHTML = s5Data.map(function (s, idx) {
+        return '<div class="card s-card" onclick="window.openS5Modal(' + idx + ')" role="button" tabindex="0">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+            '<div class="s-icon-box">' + s.svg + '</div>' +
+            '<span style="font-size:1.7rem; font-weight:900; opacity:0.18;">' + s.code + '</span>' +
+          '</div>' +
+          '<span class="s-badge-jp">' + s.code + ' • ' + s.jp + '</span>' +
+          '<h3 style="font-size:1.12rem; font-weight:900;">' + s.vi + '</h3>' +
+          '<p style="font-size:0.84rem; color:var(--text-muted); flex:1;">' + s.oneLine + '</p>' +
+          '<span style="font-size:0.8rem; font-weight:800; color:var(--accent);">🔍 Xem kỹ năng cần rèn ➜</span>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.openS5Modal = function (idx) {
+      var s = s5Data[idx];
+      if (!s) return;
+      document.getElementById('s5-modal-tag').textContent = s.code + ' • ' + s.jp + ' (' + s.vi + ')';
+      document.getElementById('s5-modal-title').textContent = s.code + ' – ' + s.vi + ' (' + s.jp + ')';
+      document.getElementById('s5-modal-body').innerHTML =
+        '<div style="padding:0.8rem 1rem; border-radius:12px; background:var(--surface-elevated); border-left:4px solid var(--accent);">' +
+          '<strong style="color:var(--accent);">💡 Hiểu nôm na trong 1 câu ngắn gọn:</strong><br/>' + s.oneLine +
+        '</div>' +
+        '<div style="padding:0.8rem 1rem; border-radius:12px; background:var(--surface-elevated); border-left:4px solid var(--success);">' +
+          '<strong style="color:var(--success);">🛠️ Lợi ích trực tiếp cho người học nghề:</strong><br/>' + s.benefit +
+        '</div>' +
+        '<div style="padding:0.8rem 1rem; border-radius:12px; background:rgba(245,158,11,0.12); border-left:4px solid var(--gold);">' +
+          '<strong style="color:var(--gold);">🎯 Kỹ năng học sinh BẮT BUỘC phải rèn:</strong><br/>' + s.skill +
+        '</div>' +
+        '<p style="font-size:0.88rem; color:var(--text-muted);"><strong>⚡ Áp dụng ngay:</strong> ' + s.actionTip + '</p>';
+
+      document.getElementById('s5-modal-speak').onclick = function () {
+        window.speakText(s.code + ', ' + s.jp + ', nghĩa là ' + s.vi + '. ' + s.oneLine + ' Lợi ích cho người học nghề: ' + s.benefit + ' Kỹ năng cần rèn: ' + s.skill);
+      };
+
+      document.getElementById('s5-modal').classList.add('open');
+      window.playTone(580, 0.09, 'triangle', 0.1);
+    };
+
+    window.closeS5Modal = function () {
+      document.getElementById('s5-modal').classList.remove('open');
+      window.stopSpeech();
+    };
+
+    window.closeModalBackdrop = function (e) {
+      if (e.target && e.target.id === 's5-modal') window.closeS5Modal();
+    };
+
+    /* ==========================================================================
+       12. TRẠM 3: PHÒNG THỰC HÀNH KHẢO SÁT GEMBA & DÁN THẺ ĐỎ
+       ========================================================================== */
+    window.tagGembaSpot = function (spotId) {
+      if (gembaTagged[spotId]) {
+        window.showToast('Điểm này đã được dán Thẻ Đỏ rồi! Hãy khảo sát các điểm còn lại.');
+        return;
+      }
+      gembaTagged[spotId] = true;
+      var tagEl = document.getElementById('redtag-' + spotId);
+      if (tagEl) tagEl.style.display = 'block';
+
+      var spot = gembaSpotsData[spotId];
+      var logEl = document.getElementById('glog-' + spotId);
+      if (logEl && spot) {
+        logEl.classList.add('tagged');
+        logEl.innerHTML = '<strong style="color:var(--danger);">🏷️ ' + spot.title + '</strong><br/>' + spot.detail;
+      }
+
+      var count = Object.keys(gembaTagged).length;
+      var pct = count * 25;
+      document.getElementById('gemba-bar').style.width = pct + '%';
+      document.getElementById('gemba-pct').textContent = pct + '% (' + count + '/4 Thẻ Đỏ)';
+      window.playTagSound();
+
+      if (count === 4) {
+        window.playVictoryFanfare();
+        window.launchFireworks(4);
+        window.showToast('🏆 Xuất sắc! Bạn đã hoàn thành khảo sát Gemba Walk và phát hiện đủ 4 căn bệnh hiện trường!');
+      } else {
+        window.showToast('🏷️ Đã dán Thẻ Đỏ #' + spotId + '! Còn ' + (4 - count) + ' bất cập cần phát hiện.');
+      }
+    };
+
+    window.resetGembaLab = function () {
+      gembaTagged = {};
+      document.getElementById('gemba-bar').style.width = '0%';
+      document.getElementById('gemba-pct').textContent = '0% (0/4 Thẻ Đỏ)';
+      var defaults = [
+        '<strong>① Bệnh Tích Trữ Đồ Thừa (S1):</strong> <span style="color:var(--text-muted);">Chưa dán Thẻ Đỏ — Hãy bấm vào góc trái sơ đồ!</span>',
+        '<strong>② Bệnh Vô Chủ &amp; Vô Định Vị (S2):</strong> <span style="color:var(--text-muted);">Chưa dán Thẻ Đỏ — Hãy bấm vào bàn dụng cụ giữa xưởng!</span>',
+        '<strong>③ Bệnh Bụi Bẩn Che Hư Hỏng (S3):</strong> <span style="color:var(--text-muted);">Chưa dán Thẻ Đỏ — Hãy bấm vào khu máy công nghiệp!</span>',
+        '<strong>④ Bệnh Chờ Nhắc Mới Làm (S4-S5):</strong> <span style="color:var(--text-muted);">Chưa dán Thẻ Đỏ — Hãy bấm vào lối đi phía trước!</span>'
+      ];
+      for (var i = 1; i <= 4; i++) {
+        var t = document.getElementById('redtag-' + i);
+        if (t) t.style.display = 'none';
+        var l = document.getElementById('glog-' + i);
+        if (l) {
+          l.classList.remove('tagged');
+          l.innerHTML = defaults[i - 1];
+        }
+      }
+    };
+
+    /* ==========================================================================
+       13. TRẠM 4: 6 THẺ LẬT 3D
+       ========================================================================== */
+    window.renderFlipCards = function () {
+      var grid = document.getElementById('flip-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = flipCardsData.map(function (c, i) {
+        return '<div class="flip-card" id="flip-card-' + i + '" onclick="window.flipCard(' + i + ')" role="button" tabindex="0">' +
+          '<div class="flip-inner">' +
+            '<div class="flip-face flip-front">' +
+              '<div>' +
+                '<span class="brand-badge">' + c.badge + '</span>' +
+                '<h3 style="font-size:1.02rem; font-weight:900; margin-top:0.5rem;">' + c.frontTitle + '</h3>' +
+                '<p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.35rem;">' + c.frontDesc + '</p>' +
+              '</div>' +
+              '<div style="font-size:0.79rem; font-weight:800; color:var(--accent);">👆 Bấm để lật mở sự thật &amp; giải pháp</div>' +
+            '</div>' +
+            '<div class="flip-face flip-back">' +
+              '<div>' +
+                '<h3 style="font-size:1.02rem; font-weight:900; color:var(--success);">' + c.backTitle + '</h3>' +
+                '<p style="font-size:0.87rem; margin-top:0.45rem; line-height:1.5;">' + c.backDesc + '</p>' +
+              '</div>' +
+              '<div style="font-size:0.76rem; color:var(--text-muted);">🔄 Bấm lại để úp thẻ</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.flipCard = function (idx) {
+      var el = document.getElementById('flip-card-' + idx);
+      if (!el) return;
+      el.classList.toggle('flipped');
+      flippedSet[idx] = true;
+      document.getElementById('flip-progress').textContent = 'Đã lật ' + Object.keys(flippedSet).length + '/6 thẻ';
+      window.playTone(490 + idx * 35, 0.08, 'triangle', 0.09);
+    };
+
+    window.flipAllCards = function (openAll) {
+      for (var i = 0; i < flipCardsData.length; i++) {
+        var el = document.getElementById('flip-card-' + i);
+        if (el) el.classList.toggle('flipped', openAll);
+        if (openAll) flippedSet[i] = true;
+      }
+      document.getElementById('flip-progress').textContent = 'Đã lật ' + Object.keys(flippedSet).length + '/6 thẻ';
+      window.playTone(600, 0.1, 'sine', 0.08);
+    };
+
+    /* ==========================================================================
+       14. TRẠM 5: TRÒ CHƠI 2 CHẾ ĐỘ (3 GIỎ THẺ ĐỎ & 30 GIÂY TÌM ĐỒ)
+       ========================================================================== */
+    window.switchGameTab = function (tab) {
+      var bArea = document.getElementById('game-mode-baskets');
+      var sArea = document.getElementById('game-mode-search30');
+      var bBtn = document.getElementById('tab-baskets-btn');
+      var sBtn = document.getElementById('tab-30s-btn');
+      if (tab === 'baskets') {
+        bArea.style.display = 'block';
+        sArea.style.display = 'none';
+        bBtn.className = 'btn-primary';
+        sBtn.className = 'btn-outline';
+      } else {
+        bArea.style.display = 'none';
+        sArea.style.display = 'block';
+        bBtn.className = 'btn-outline';
+        sBtn.className = 'btn-primary';
+      }
+      window.playTone(540, 0.07, 'sine', 0.07);
+    };
+
+    /* --- Chế độ 1: 3 Giỏ Thẻ Đỏ --- */
+    window.renderBasketCard = function () {
+      var counter = document.getElementById('basket-counter');
+      var nameEl = document.getElementById('basket-item-name');
+      var card = document.getElementById('basket-active-card');
+      if (basketIndex >= basketItemsData.length) {
+        basketDone = true;
+        counter.textContent = 'HOÀN THÀNH 9/9!';
+        nameEl.innerHTML = '🏆 Bạn đạt <span style="color:var(--gold);">' + basketScore + '/9</span> điểm xử lý Thẻ Đỏ chuẩn Nhật!';
+        card.setAttribute('draggable', 'false');
+        window.playVictoryFanfare();
+        window.launchFireworks(3);
+        return;
+      }
+      basketDone = false;
+      card.setAttribute('draggable', 'true');
+      counter.textContent = 'Vật dụng ' + (basketIndex + 1) + ' / ' + basketItemsData.length;
+      nameEl.textContent = basketItemsData[basketIndex].name;
+    };
+
+    window.basketDragStart = function (e) {
+      if (basketDone) { e.preventDefault(); return; }
+      e.dataTransfer.setData('text/plain', String(basketIndex));
+    };
+    window.basketAllowDrop = function (e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); };
+    window.basketLeaveDrop = function (e) { e.currentTarget.classList.remove('drag-over'); };
+    window.basketDrop = function (e, basketNum) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      window.chooseBasket(basketNum);
+    };
+
+    window.chooseBasket = function (choice) {
+      if (basketDone || basketIndex >= basketItemsData.length) return;
+      var item = basketItemsData[basketIndex];
+      var fb = document.getElementById('basket-feedback');
+      if (choice === item.ans) {
+        basketScore++;
+        document.getElementById('basket-score').textContent = basketScore;
+        fb.style.borderLeft = '4px solid var(--success)';
+        fb.innerHTML = '<div><strong style="color:var(--success);">✅ Chuẩn xác!</strong> ' + item.why + '</div>';
+        window.playSuccessSound();
+      } else {
+        fb.style.borderLeft = '4px solid var(--danger)';
+        fb.innerHTML = '<div><strong style="color:var(--danger);">❌ Chưa đúng giỏ!</strong> ' + item.why + '</div>';
+        window.playErrorSound();
+      }
+
+      var targetList = document.getElementById('b-list-' + item.ans);
+      var chip = document.createElement('div');
+      chip.style.cssText = 'font-size:0.78rem; padding:0.3rem 0.5rem; border-radius:7px; background:var(--surface-solid); border:1px solid var(--border); font-weight:600;';
+      chip.textContent = item.name;
+      targetList.prepend(chip);
+
+      basketIndex++;
+      window.renderBasketCard();
+    };
+
+    window.resetBasketGame = function () {
+      basketIndex = 0;
+      basketScore = 0;
+      basketDone = false;
+      document.getElementById('basket-score').textContent = '0';
+      document.getElementById('b-list-1').innerHTML = '';
+      document.getElementById('b-list-2').innerHTML = '';
+      document.getElementById('b-list-3').innerHTML = '';
+      var fb = document.getElementById('basket-feedback');
+      fb.style.borderLeft = 'none';
+      fb.textContent = '💡 Chọn đúng giỏ xử lý cho từng vật dụng bị dán Thẻ Đỏ để giải phóng không gian xưởng!';
+      window.renderBasketCard();
+    };
+
+    /* --- Chế độ 2: Bài Test S2 "30 Giây Tìm Đồ" --- */
+    window.stopSearchTimer = function () {
+      if (searchTimerId) {
+        clearInterval(searchTimerId);
+        searchTimerId = null;
+      }
+    };
+
+    window.startSearchRound = function (mode) {
+      window.stopSearchTimer();
+      searchCurrentMode = mode;
+      searchFoundCount = 0;
+      searchStartMs = Date.now();
+      document.getElementById('s30-found').textContent = '🎯 0 / 5';
+      document.getElementById('s30-timer').textContent = '⏱️ 0.0s';
+
+      var board = document.getElementById('s30-board');
+      var titleEl = document.getElementById('s30-title');
+
+      if (mode === 'messy') {
+        titleEl.textContent = '🔥 Vòng A: Bàn Thực Hành CHƯA Sắp Xếp – Hãy tìm đủ 5 dụng cụ chuẩn!';
+        titleEl.style.color = 'var(--danger)';
+        var allItems = searchTargets.map(function (t) { return { id: t.id, label: t.label, isTarget: true }; })
+          .concat(searchDistractors.map(function (d, i) { return { id: 'dist-' + i, label: d, isTarget: false }; }));
+        /* Xáo trộn ngẫu nhiên */
+        allItems.sort(function () { return Math.random() - 0.5; });
+
+        var html = '';
+        allItems.forEach(function (it, idx) {
+          var left = 3 + ((idx * 17 + Math.floor(Math.random() * 14)) % 76);
+          var top = 6 + ((idx * 23 + Math.floor(Math.random() * 18)) % 76);
+          var rot = Math.floor(Math.random() * 44) - 22;
+          html += '<button class="bench-item" style="left:' + left + '%; top:' + top + '%; transform:rotate(' + rot + 'deg); z-index:' + (idx + 1) + ';" onclick="window.clickSearchItem(this, ' + it.isTarget + ')">' + it.label + '</button>';
+        });
+        board.innerHTML = html;
+      } else {
+        titleEl.textContent = '✨ Vòng B: Bàn Đã Kẻ Vạch & Dán Nhãn Chuẩn “4 Dễ” – Bấm tìm lại 5 dụng cụ!';
+        titleEl.style.color = 'var(--success)';
+        var slotsHtml = '<div class="bench-slot-grid">';
+        searchTargets.forEach(function (t, i) {
+          slotsHtml += '<button class="bench-slot" onclick="window.clickSearchItem(this, true)">' +
+            '<span class="brand-badge" style="background:#059669;">Ô ĐỊNH VỊ #0' + (i + 1) + '</span>' +
+            '<span style="font-size:1.15rem; font-weight:900;">' + t.label + '</span>' +
+            '<span style="font-size:0.74rem; color:var(--text-muted);">Chuẩn 4 Dễ • Lấy &lt;10s</span>' +
+          '</button>';
+        });
+        slotsHtml += '</div>';
+        board.innerHTML = slotsHtml;
+      }
+
+      searchTimerId = setInterval(function () {
+        var sec = ((Date.now() - searchStartMs) / 1000).toFixed(1);
+        document.getElementById('s30-timer').textContent = '⏱️ ' + sec + 's';
+      }, 100);
+    };
+
+    window.clickSearchItem = function (el, isTarget) {
+      if (!searchTimerId) return;
+      if (el.classList.contains('found')) return;
+      if (isTarget) {
+        el.classList.add('found');
+        searchFoundCount++;
+        document.getElementById('s30-found').textContent = '🎯 ' + searchFoundCount + ' / 5';
+        window.playTone(620 + searchFoundCount * 70, 0.09, 'triangle', 0.12);
+
+        if (searchFoundCount >= 5) {
+          window.stopSearchTimer();
+          var elapsed = parseFloat(((Date.now() - searchStartMs) / 1000).toFixed(1));
+          if (searchCurrentMode === 'messy') {
+            messyBestTime = elapsed;
+            document.getElementById('res-messy').textContent = elapsed + 's';
+            window.showToast('⏱️ Vòng A (Bừa bộn): ' + elapsed + ' giây! Giờ hãy thử Vòng B chuẩn 4 Dễ để so sánh!');
+          } else {
+            cleanBestTime = elapsed;
+            document.getElementById('res-clean').textContent = elapsed + 's (Đạt chuẩn <15s!)';
+            window.playVictoryFanfare();
+            window.launchFireworks(3);
+            window.showToast('⚡ Tuyệt vời! Vòng B chuẩn 4 Dễ chỉ mất ' + elapsed + ' giây!');
+          }
+          if (messyBestTime !== null && cleanBestTime !== null) {
+            var ratio = (messyBestTime / Math.max(0.5, cleanBestTime)).toFixed(1);
+            document.getElementById('res-verdict').innerHTML = '🚀 Chuẩn 5S nhanh gấp <strong style="color:var(--gold);">' + ratio + ' lần!</strong>';
+          }
+        }
+      } else {
+        window.playErrorSound();
+        window.showToast('❌ Đó là đồ thừa/rác! Hãy tìm đúng 5 dụng cụ kỹ thuật chuẩn.');
+      }
+    };
+
+    /* ==========================================================================
+       15. TRẠM 6: ĐẤU TRƯỜNG BẢN LĨNH 5S (QUIZ ARENA)
+       ========================================================================== */
+    window.renderQuizQuestion = function () {
+      var stage = document.getElementById('quiz-stage');
+      if (quizIndex >= quizQuestionsData.length) {
+        window.stopQuizTimer();
+        var rank = quizScore >= 700 ? '💎 CHUYÊN GIA 5S THỰC CHIẾN (Chuẩn Doanh Nghiệp Nhật!)' :
+                   quizScore >= 400 ? '⭐ KỸ THUẬT VIÊN TIỀM NĂNG (Nắm vững tư duy 5S)' :
+                                      '🌱 TÂN BINH 5S (Hãy ôn lại 5 bước và thử thách lại!)';
+        stage.innerHTML =
+          '<div style="text-align:center; padding:1.1rem 0;">' +
+            '<div style="font-size:2.5rem;">🏆</div>' +
+            '<h3 style="font-size:1.45rem; font-weight:900; color:var(--gold); margin:0.4rem 0;">HOÀN THÀNH ĐẤU TRƯỜNG 5S!</h3>' +
+            '<p style="font-size:1.08rem; font-weight:800;">Tổng điểm: <span style="color:var(--accent);">' + quizScore + ' điểm</span></p>' +
+            '<p style="font-size:0.98rem; margin:0.5rem 0 1rem;">Danh hiệu: <strong>' + rank + '</strong></p>' +
+            '<button class="btn-primary btn-gold" onclick="window.resetQuiz()">🔄 Thi Lại Đấu Trường</button>' +
+          '</div>';
+        window.playVictoryFanfare();
+        window.launchFireworks(5);
+        return;
+      }
+
+      if (!document.getElementById('quiz-question')) {
+        stage.innerHTML =
+          '<h3 id="quiz-question" style="font-size:1.18rem; font-weight:800; line-height:1.4;"></h3>' +
+          '<div class="quiz-options" id="quiz-options"></div>' +
+          '<div id="quiz-explain-box" style="display:none; margin-top:0.95rem; padding:0.9rem 1rem; border-radius:12px; background:var(--surface-elevated); border-left:4px solid var(--gold);">' +
+            '<div id="quiz-explain-text" style="font-size:0.92rem;"></div>' +
+            '<button class="btn-primary" style="margin-top:0.7rem;" id="quiz-next-btn" onclick="window.nextQuizQuestion()">Câu Tiếp Theo ➜</button>' +
+          '</div>';
+      }
+
+      var item = quizQuestionsData[quizIndex];
+      quizAnswered = false;
+      quizTimeLeft = 25;
+      document.getElementById('quiz-q-num').textContent = 'Câu ' + (quizIndex + 1) + ' / ' + quizQuestionsData.length;
+      document.getElementById('quiz-score-pill').textContent = '🏆 Điểm: ' + quizScore;
+      document.getElementById('quiz-streak-pill').textContent = '🔥 Chuỗi: x' + Math.max(1, Math.min(3, quizStreak + 1));
+      document.getElementById('quiz-timer-pill').textContent = '⏳ 25s';
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-explain-box').style.display = 'none';
+
+      document.getElementById('quiz-options').innerHTML = item.opts.map(function (opt, idx) {
+        return '<button class="quiz-opt" onclick="window.selectQuizOption(' + idx + ')">' + opt + '</button>';
+      }).join('');
+
+      window.startQuizTimer();
+    };
+
+    window.startQuizTimer = function () {
+      window.stopQuizTimer();
+      quizPaused = false;
+      var pauseBtn = document.getElementById('quiz-pause-btn');
+      if (pauseBtn) pauseBtn.textContent = '⏸️ Tạm Dừng';
+      quizTimerId = setInterval(function () {
+        if (quizPaused || quizAnswered || currentSlide !== 5) return;
+        quizTimeLeft--;
+        var pill = document.getElementById('quiz-timer-pill');
+        if (pill) pill.textContent = '⏳ ' + quizTimeLeft + 's';
+        if (quizTimeLeft <= 0) window.selectQuizOption(-1);
+      }, 1000);
+    };
+
+    window.stopQuizTimer = function () {
+      if (quizTimerId) { clearInterval(quizTimerId); quizTimerId = null; }
+    };
+
+    window.toggleQuizTimer = function () {
+      quizPaused = !quizPaused;
+      var btn = document.getElementById('quiz-pause-btn');
+      if (btn) btn.textContent = quizPaused ? '▶ Tiếp Tục' : '⏸️ Tạm Dừng';
+    };
+
+    window.selectQuizOption = function (choiceIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      window.stopQuizTimer();
+      var item = quizQuestionsData[quizIndex];
+      document.querySelectorAll('.quiz-opt').forEach(function (b, idx) {
+        b.disabled = true;
+        if (idx === item.correct) b.classList.add('correct');
+        else if (idx === choiceIdx) b.classList.add('wrong');
+      });
+
+      var explainBox = document.getElementById('quiz-explain-box');
+      var explainText = document.getElementById('quiz-explain-text');
+      if (choiceIdx === item.correct) {
+        quizStreak++;
+        var mult = Math.min(3, quizStreak);
+        var gained = (100 + quizTimeLeft * 2) * mult;
+        quizScore += gained;
+        explainText.innerHTML = '<strong style="color:var(--success);">🎉 CHÍNH XÁC! (+' + gained + ' điểm • Combo x' + mult + ')</strong><br/>' + item.explain;
+        window.playSuccessSound();
+      } else {
+        quizStreak = 0;
+        explainText.innerHTML = '<strong style="color:var(--danger);">' + (choiceIdx === -1 ? '⏰ Hết giờ rồi!' : '💡 Chưa chính xác!') + '</strong><br/>' + item.explain;
+        window.playErrorSound();
+      }
+      document.getElementById('quiz-score-pill').textContent = '🏆 Điểm: ' + quizScore;
+      document.getElementById('quiz-streak-pill').textContent = '🔥 Chuỗi: x' + Math.max(1, Math.min(3, quizStreak + 1));
+      document.getElementById('quiz-next-btn').textContent = (quizIndex === quizQuestionsData.length - 1) ? 'Xem Bảng Vinh Danh 🏆' : 'Câu Tiếp Theo ➜';
+      explainBox.style.display = 'block';
+    };
+
+    window.nextQuizQuestion = function () { quizIndex++; window.renderQuizQuestion(); };
+    window.resetQuiz = function () { quizIndex = 0; quizScore = 0; quizStreak = 0; quizAnswered = false; window.renderQuizQuestion(); };
+
+    /* ==========================================================================
+       16. TRẠM 7: 4 GIẢI PHÁP RÈN KỸ NĂNG & HÍT THỞ 4-4-4-4
+       ========================================================================== */
+    window.selectSolution = function (idx) {
+      for (var i = 0; i < 4; i++) {
+        var b = document.getElementById('sol-btn-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      var area = document.getElementById('sol-content-area');
+      if (idx === 0) {
+        area.innerHTML =
+          '<div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">' +
+            '<svg width="110" height="110" viewBox="0 0 110 110" style="flex-shrink:0;"><circle cx="55" cy="55" r="46" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="3.5"/><path d="M55,22 L55,55 L78,66" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" fill="none"/><text x="55" y="90" text-anchor="middle" fill="#10b981" font-size="11" font-weight="900">&lt; 15 GIÂY</text></svg>' +
+            '<div style="flex:1; min-width:220px;">' +
+              '<h3 style="color:var(--accent); font-size:1.08rem;">1. Thử Thách “30 Giây Tìm Đồ” (Bài Test S2)</h3>' +
+              '<p style="font-size:0.88rem; margin:0.4rem 0; color:var(--text-muted);">Giáo viên bất ngờ yêu cầu 1 học sinh lấy một dụng cụ hoặc tài liệu bất kỳ trên bàn nhóm / tủ lớp và bấm giờ:</p>' +
+              '<ul style="font-size:0.86rem; margin-left:1.2rem; display:flex; flex-direction:column; gap:0.3rem;">' +
+                '<li>✅ <strong>Dưới 15 giây:</strong> Đạt chuẩn sắp xếp doanh nghiệp (4 Dễ).</li>' +
+                '<li>⚠️ <strong>Trên 30 giây:</strong> Chưa đạt S2 — Cần kẻ vạch và dán nhãn lại ngay!</li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>';
+      } else if (idx === 1) {
+        area.innerHTML =
+          '<div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">' +
+            '<svg width="110" height="110" viewBox="0 0 110 110" style="flex-shrink:0;"><rect x="12" y="14" width="86" height="82" rx="14" fill="#ef4444" fill-opacity="0.14" stroke="#ef4444" stroke-width="2.5"/><text x="55" y="54" text-anchor="middle" font-size="34">🦉</text><text x="55" y="84" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="900">KHẢO SÁT CHÉO</text></svg>' +
+            '<div style="flex:1; min-width:220px;">' +
+              '<h3 style="color:var(--gold); font-size:1.08rem;">2. Cuộc Thi “Đôi Mắt Cú Vọ” (Khảo Sát Chéo 4 Tổ)</h3>' +
+              '<p style="font-size:0.88rem; margin:0.4rem 0; color:var(--text-muted);">Chia lớp thành 4 tổ chấm chéo khu vực của nhau (bàn học, tủ đồ, góc xưởng, phòng ở) theo bảng kiểm 10 tiêu chí:</p>' +
+              '<ul style="font-size:0.86rem; margin-left:1.2rem; display:flex; flex-direction:column; gap:0.3rem;">' +
+                '<li>🏷️ Tổ A đi dán <strong>Thẻ Đỏ</strong> lên mọi lỗi bất cập của Tổ B trong 10 phút.</li>' +
+                '<li>📊 Rèn kỹ năng quan sát chi tiết, đánh giá khách quan và trách nhiệm tập thể.</li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>';
+      } else if (idx === 2) {
+        area.innerHTML =
+          '<div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">' +
+            '<svg width="145" height="115" viewBox="0 0 150 115" style="flex-shrink:0;">' +
+              '<rect x="4" y="4" width="142" height="107" rx="12" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="2"/>' +
+              '<!-- Giường nội trú chăn gấp vuông góc -->' +
+              '<rect x="14" y="22" width="76" height="44" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>' +
+              '<rect x="20" y="28" width="22" height="22" rx="3" fill="#fbbf24"/>' +
+              '<text x="52" y="59" text-anchor="middle" fill="#a7f3d0" font-size="8.5" font-weight="800">CHĂN VUÔNG GÓC</text>' +
+              '<!-- Giày dép xếp thẳng hàng theo vạch -->' +
+              '<line x1="16" y1="92" x2="90" y2="92" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3"/>' +
+              '<rect x="24" y="78" width="14" height="11" rx="3" fill="#38bdf8"/><rect x="44" y="78" width="14" height="11" rx="3" fill="#38bdf8"/><rect x="64" y="78" width="14" height="11" rx="3" fill="#38bdf8"/>' +
+              '<!-- Bàn học & dây sạc cuộn gọn -->' +
+              '<rect x="100" y="22" width="36" height="72" rx="5" fill="#334155" stroke="#94a3b8" stroke-width="1.8"/>' +
+              '<circle cx="118" cy="54" r="9" fill="none" stroke="#10b981" stroke-width="3"/>' +
+              '<text x="118" y="84" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800">DÂY GỌN</text>' +
+            '</svg>' +
+            '<div style="flex:1; min-width:210px;">' +
+              '<h3 style="color:var(--success); font-size:1.08rem;">3. Mô Hình “5S Tại Phòng Ở Nội Trú”</h3>' +
+              '<p style="font-size:0.86rem; margin:0.35rem 0; color:var(--text-muted);">Biến 5S từ nội quy lớp học thành lối sống ngăn nắp tự nhiên ngoài đời thường:</p>' +
+              '<ul style="font-size:0.85rem; margin-left:1.2rem; display:flex; flex-direction:column; gap:0.25rem;">' +
+                '<li>🛏️ Chăn màn gấp vuông góc gọn gàng mỗi sáng.</li>' +
+                '<li>👟 Giày dép xếp thẳng hàng theo vạch kẻ sàn.</li>' +
+                '<li>🔌 Bàn học không bày đồ ăn vặt, dây sạc cuộn gọn.</li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>';
+      } else {
+        area.innerHTML =
+          '<div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">' +
+              '<h3 style="color:var(--gold); font-size:1.08rem;">4. Nhật Ký “Bàn Tay Vàng 5S” (Cộng Điểm Rèn Luyện)</h3>' +
+              '<span class="hud-pill" style="color:var(--gold);">🏅 Điểm Thực Chiến Lớp: <strong id="gh-score">' + goldenHandScore + '</strong></span>' +
+            '</div>' +
+            '<p style="font-size:0.86rem; color:var(--text-muted); margin:0.4rem 0 0.65rem;">Ghi nhận trực tiếp tinh thần làm chủ hiện trường (Ownership) — Bấm để cộng điểm mẫu cho học sinh ngay trên lớp:</p>' +
+            '<div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
+              '<button class="tool-btn" onclick="window.addGoldenHand(5, \'Chủ động nhặt rác không phải của mình\')">🧹 Nhặt rác tự giác (+5đ)</button>' +
+              '<button class="tool-btn" onclick="window.addGoldenHand(5, \'Tự giác lau sạch thiết bị sau thực hành\')">🛠️ Lau sạch máy (+5đ)</button>' +
+              '<button class="tool-btn" onclick="window.addGoldenHand(10, \'Phát hiện sớm dây điện hở / hỏng hóc của lớp\')">⚡ Báo sớm hỏng hóc (+10đ)</button>' +
+            '</div>' +
+          '</div>';
+      }
+      window.playTone(500 + idx * 55, 0.07, 'triangle', 0.08);
+    };
+
+    window.addGoldenHand = function (pts, reason) {
+      goldenHandScore += pts;
+      var el = document.getElementById('gh-score');
+      if (el) el.textContent = goldenHandScore;
+      window.playSuccessSound();
+      window.showToast('🏅 +' + pts + ' điểm Bàn Tay Vàng 5S: ' + reason + '!');
+    };
+
+    window.toggleBreath = function () {
+      var btn = document.getElementById('breath-btn');
+      var circle = document.getElementById('breath-circle');
+      var phaseEl = document.getElementById('breath-phase');
+      var countEl = document.getElementById('breath-count');
+      var phases = [
+        { name: 'Hít Vào Sâu', scale: 1.22, color: '#38bdf8', freq: 440 },
+        { name: 'Giữ Hơi', scale: 1.22, color: '#fbbf24', freq: 523 },
+        { name: 'Thở Ra Chậm', scale: 0.86, color: '#10b981', freq: 392 },
+        { name: 'Thả Lỏng', scale: 0.86, color: '#a78bfa', freq: 349 }
+      ];
+      if (!breathRunning) {
+        breathRunning = true;
+        breathPhaseIdx = 0;
+        breathSec = 4;
+        btn.textContent = '⏹ Dừng Luyện Thở';
+        var applyPhase = function () {
+          var p = phases[breathPhaseIdx];
+          phaseEl.textContent = p.name;
+          countEl.textContent = breathSec;
+          circle.style.transform = 'scale(' + p.scale + ')';
+          circle.style.borderColor = p.color;
+          window.playTone(p.freq, 0.15, 'sine', 0.06);
+        };
+        applyPhase();
+        breathInterval = setInterval(function () {
+          breathSec--;
+          if (breathSec <= 0) {
+            breathPhaseIdx = (breathPhaseIdx + 1) % 4;
+            breathSec = 4;
+            applyPhase();
+          } else {
+            countEl.textContent = breathSec;
+          }
+        }, 1000);
+      } else {
+        breathRunning = false;
+        clearInterval(breathInterval);
+        btn.textContent = '▶ Bắt Đầu Luyện Thở 4-4-4-4';
+        phaseEl.textContent = 'Sẵn Sàng';
+        countEl.textContent = '4';
+        circle.style.transform = 'scale(1)';
+        circle.style.borderColor = 'var(--accent)';
+      }
+    };
+
+    /* ==========================================================================
+       17. TRẠM 8: THÔNG ĐIỆP VÀNG, CHỮ KÝ CANVAS & THẺ CHỨNG NHẬN 5S
+       ========================================================================== */
+    window.playMantraCeremony = function () {
+      mantraTimers.forEach(function (t) { clearTimeout(t); });
+      mantraTimers = [];
+      var lines = [
+        "Cách bạn giữ gìn chiếc bàn học và đôi giày của mình hôm nay,",
+        "chính là cách bạn sẽ vận hành dây chuyền sản xuất và quản lý tài sản doanh nghiệp ngày mai.",
+        "Người làm chủ được không gian nhỏ quanh mình mới đủ bản lĩnh làm chủ sự nghiệp lớn!"
+      ];
+      for (var i = 0; i < 3; i++) {
+        var el = document.getElementById('mantra-' + i);
+        if (el) el.classList.remove('glowing');
+      }
+      window.speakText(lines.join(' '));
+      lines.forEach(function (_, idx) {
+        var t = setTimeout(function () {
+          for (var j = 0; j < 3; j++) {
+            var el = document.getElementById('mantra-' + j);
+            if (el) el.classList.toggle('glowing', j === idx);
+          }
+          window.playTone(523 + idx * 90, 0.18, 'triangle', 0.12);
+          if (idx === 2) setTimeout(function () { window.launchFireworks(3); }, 1800);
+        }, idx * 3200);
+        mantraTimers.push(t);
+      });
+    };
+
+    window.initSignaturePad = function () {
+      var canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      var getPos = function (evt) {
+        var rect = canvas.getBoundingClientRect();
+        var cx = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        var cy = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+      };
+      var start = function (evt) {
+        evt.preventDefault();
+        isDrawingSig = true;
+        sigHasInk = true;
+        var p = getPos(evt);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      var move = function (evt) {
+        if (!isDrawingSig) return;
+        evt.preventDefault();
+        var p = getPos(evt);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      var stop = function () { isDrawingSig = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', stop);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', stop);
+    };
+
+    window.clearSignature = function () {
+      var canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      sigHasInk = false;
+    };
+
+    window.generateCertificate = function () {
+      var name = (document.getElementById('cert-name').value || '').trim();
+      var cls = (document.getElementById('cert-class').value || '').trim() || 'Lớp Học Nghề';
+      var major = (document.getElementById('cert-major').value || '').trim() || 'Trải Nghiệm Doanh Nghiệp';
+      var habit = document.getElementById('cert-habit').value;
+      if (!name) {
+        window.showToast('⚠️ Vui lòng nhập Họ và Tên học sinh trước khi tạo thẻ chứng nhận!');
+        document.getElementById('cert-name').focus();
+        return;
+      }
+
+      var canvas = document.getElementById('sig-canvas');
+      if (!sigHasInk) {
+        var ctx = canvas.getContext('2d');
+        ctx.font = 'italic 700 26px Lora, Georgia, serif';
+        ctx.fillStyle = '#065f46';
+        ctx.textAlign = 'center';
+        ctx.fillText(name, canvas.width / 2, 62);
+      }
+
+      document.getElementById('out-cert-name').textContent = name.toUpperCase();
+      document.getElementById('out-cert-info').textContent = 'Lớp: ' + cls + ' • Ngành: ' + major;
+      document.getElementById('out-cert-habit').textContent = habit;
+      document.getElementById('out-cert-date').textContent = new Date().toLocaleDateString('vi-VN');
+      document.getElementById('out-cert-sig').src = canvas.toDataURL('image/png');
+
+      document.getElementById('cert-form-area').style.display = 'none';
+      document.getElementById('cert-result-area').style.display = 'block';
+      window.playVictoryFanfare();
+      window.launchFireworks(6);
+      window.showToast('🎖️ Chúc mừng Chiến Binh 5S ' + name + '!');
+    };
+
+    window.resetCertificateForm = function () {
+      document.getElementById('cert-form-area').style.display = 'flex';
+      document.getElementById('cert-result-area').style.display = 'none';
+      document.getElementById('cert-name').value = '';
+      window.clearSignature();
+    };
+
+    /* ==========================================================================
+       18. PHÁO HOA CANVAS & TẢI FILE BÀI GIẢNG VỀ MÁY
+       ========================================================================== */
+    window.resizeFireworks = function () {
+      var c = document.getElementById('fireworks-canvas');
+      if (!c) return;
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    };
+
+    window.launchFireworks = function (bursts) {
+      var c = document.getElementById('fireworks-canvas');
+      if (!c) return;
+      var count = bursts || 3;
+      var palette = ['#38bdf8', '#fbbf24', '#10b981', '#f472b6', '#ef4444', '#a78bfa'];
+      for (var b = 0; b < count; b++) {
+        (function (delay) {
+          setTimeout(function () {
+            var cx = Math.random() * c.width * 0.7 + c.width * 0.15;
+            var cy = Math.random() * c.height * 0.45 + c.height * 0.12;
+            for (var i = 0; i < 40; i++) {
+              var ang = (Math.PI * 2 * i) / 40 + Math.random() * 0.2;
+              var spd = 2.2 + Math.random() * 4.6;
+              fwParticles.push({
+                x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                alpha: 1, color: palette[Math.floor(Math.random() * palette.length)],
+                size: 2.5 + Math.random() * 2.5
+              });
+            }
+            if (!fwAnimating) window.animateFireworks();
+          }, delay * 300);
+        })(b);
+      }
+    };
+
+    window.animateFireworks = function () {
+      var c = document.getElementById('fireworks-canvas');
+      if (!c) return;
+      var ctx = c.getContext('2d');
+      fwAnimating = true;
+      var tick = function () {
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (var i = fwParticles.length - 1; i >= 0; i--) {
+          var p = fwParticles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.alpha -= 0.018;
+          if (p.alpha <= 0) { fwParticles.splice(i, 1); continue; }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (fwParticles.length > 0) requestAnimationFrame(tick);
+        else fwAnimating = false;
+      };
+      requestAnimationFrame(tick);
+    };
+
+    window.downloadLecture = function () {
+      try {
+        var htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        var blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '1210_TraiNghiem_ThucChien_5S_NhatBan_V01.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        window.showToast('💾 Đang tải file 1210_TraiNghiem_ThucChien_5S_NhatBan_V01.html về máy!');
+      } catch (e) {
+        window.showToast('Bạn có thể nhấn Ctrl+S để lưu bài giảng HTML về máy.');
+      }
+    };
+
+    /* ==========================================================================
+       19. KHỞI CHẠY ỨNG DỤNG KHI TẢI XONG TRANG (WINDOW.ONLOAD)
+       ========================================================================== */
+    window.onload = function () {
+      window.renderWheel();
+      window.renderS5Cards();
+      window.renderFlipCards();
+      window.renderBasketCard();
+      window.renderQuizQuestion();
+      window.selectSolution(0);
+      window.initSignaturePad();
+      window.resizeFireworks();
+
+      window.addEventListener('resize', window.resizeFireworks);
+
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+              var idNum = parseInt(entry.target.id.replace('slide-', ''), 10);
+              if (!isNaN(idNum)) window.updateSlideUI(idNum);
+            }
+          });
+        }, { threshold: 0.5 });
+
+        for (var i = 0; i < totalSlides; i++) {
+          var s = document.getElementById('slide-' + i);
+          if (s) obs.observe(s);
+        }
+      }
+
+      window.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          window.nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          window.prevSlide();
+        } else if (e.key === 'Escape') {
+          window.closeS5Modal();
+        }
+      });
+    };
+  </script>
+</body>
+</html>

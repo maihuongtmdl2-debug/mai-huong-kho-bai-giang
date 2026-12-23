@@ -683,6 +683,111 @@ html[data-theme="light"] .soc-chip.phone { color: #047857; }
   gap: 0.7rem;
 }
 
+/* Thanh trạng thái đồng bộ trực tiếp Google Drive & Thẻ Chủ Đề Trải Nghiệm */
+.drive-sync-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--bd-subtle);
+}
+
+.drive-sync-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--emerald);
+}
+
+.drive-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+}
+
+.topic-drive-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--bd-glow);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.topic-drive-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.topic-drive-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.topic-num-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 900;
+  padding: 0.28rem 0.82rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cyan-deep), #059669);
+  color: #ffffff;
+}
+
+.topic-files-stack {
+  display: grid;
+  gap: 0.58rem;
+}
+
+.topic-file-row {
+  background: var(--bg-glass);
+  border: 1px solid var(--bd-subtle);
+  border-radius: var(--r-md);
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.topic-file-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--txt-main);
+  line-height: 1.4;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.topic-file-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.s-btn.violet-outline {
+  background: rgba(139, 92, 246, 0.14);
+  color: #a78bfa;
+  border-color: rgba(139, 92, 246, 0.42);
+}
+html[data-theme="light"] .s-btn.violet-outline {
+  color: #6d28d9;
+}
+
 /* ==========================================================================
    KHU VỰC 4: HÀNH TRÌNH TRẢI NGHIỆM & HỌC AI (TÓM TẮT 3 THẺ & TẠP CHÍ BÀI BÁO)
    ========================================================================== */
