@@ -240,6 +240,8 @@ button, input, select { font-family: inherit; }
 html[data-theme="light"] .soc-chip.fb { color: #1d4ed8; }
 .soc-chip.yt { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
 html[data-theme="light"] .soc-chip.yt { color: #dc2626; }
+.soc-chip.phone { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.42); }
+html[data-theme="light"] .soc-chip.phone { color: #047857; }
 
 /* CHUYỂN TRANG SPA ("Mặt Tiền Gọn – Bên Trong Sâu") */
 .view-screen { display: none; padding-bottom: 2.2rem; }
