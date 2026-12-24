@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  const DEFAULT_TRAI_NGHIEM_API_URL = '';
+  const DEFAULT_TRAI_NGHIEM_API_URL = 'https://script.google.com/macros/s/AKfycbyiUqHoEWxV54UI1sMkTS6ZeRwYmtNC8bgXu03h4zpLsvRIpGLEowhQo0qK2GirWbVi/exec';
 
   let creationsList = [];
   let knowledgeGroups = [];
