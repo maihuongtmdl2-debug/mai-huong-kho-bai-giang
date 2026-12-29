@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi" data-menu-hidden="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTCSxAI · Vượt Qua Giới Hạn Của Chính Mình — 21km Marathon Hải Phòng 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./ktcs_engine.css?v=mh2026" />
+</head>
+<body class="style-cinema">
+
+  <canvas id="particleCanvas"></canvas>
+  <canvas id="fxOverlayCanvas"></canvas>
+  <canvas id="drawCanvas"></canvas>
+  <div id="laserDot"></div>
+  <div id="ktcsMagnifierLens">
+    <div id="magDomMirror"></div>
+    <canvas id="magMediaCanvas" width="240" height="240"></canvas>
+    <div class="mag-crosshair"></div>
+    <div id="magZoomPill" class="mag-zoom-pill">🔍 3.0x • Cuộn chuột chỉnh phóng</div>
+  </div>
+  <div class="toast-box" id="toastBox"></div>
+
+  <!-- MULTI-FX FULLSCREEN WHITEBOARD -->
+  <div class="draw-pill-bar" id="drawToolbar">
+    <div class="draw-bar-head" id="drawToolbarHandle">
+      <span>⋮⋮ 🎨 BẢNG VẼ 4D ĐA HIỆU ỨNG</span>
+      <div style="display:flex;gap:5px;">
+        <button class="pill-btn" id="btnDrawPassthrough" onclick="toggleDrawPassthrough()" title="Xuyên chuột tương tác bài giảng mà vẫn giữ nét vẽ">🖱️ Chuột</button>
+        <button class="pill-btn" id="btnCollapseDraw" onclick="toggleDrawCollapse()">⊟ Thu Gọn</button>
+        <button class="pill-btn" onclick="toggleDrawBoard()">✕ Đóng</button>
+      </div>
+    </div>
+    <div class="draw-tools-body">
+      <button class="pill-btn active" onclick="setDrawTool('pen', this)">✏️ Tự Do</button>
+      <button class="pill-btn" onclick="setDrawTool('highlighter', this)">🖍️ Dạ Quang</button>
+      <button class="pill-btn" onclick="setDrawTool('line', this)">➖ Thẳng</button>
+      <button class="pill-btn" onclick="setDrawTool('arrow', this)">➡️ Mũi Tên</button>
+      <button class="pill-btn" onclick="setDrawTool('circle', this)">⭕ Tròn</button>
+      <button class="pill-btn" onclick="setDrawTool('rect', this)">⬜ Vuông</button>
+      <button class="pill-btn" onclick="setDrawTool('star', this)">⭐ Sao</button>
+      <button class="pill-btn" onclick="setDrawTool('laser', this)">🔴 Laser</button>
+      <button class="pill-btn" id="btnToolMagnifier" onclick="setDrawTool('magnifier', this)">🔍 Kính Lúp</button>
+      <span id="magSliderWrap" style="display:none;align-items:center;gap:5px;background:rgba(245,196,81,0.16);border:1px solid #f5c451;border-radius:999px;padding:2px 9px;">
+        <span style="font-size:0.74rem;font-weight:800;color:#fde047;">🔍 Chu vi:</span>
+        <input type="range" id="magSizeSlider" min="110" max="420" value="240" oninput="setMagnifierDiameter(this.value)" style="width:96px;cursor:pointer;" title="Kéo để mở rộng hoặc thu hẹp chu vi kính lúp" />
+        <span id="magSizeLabel" style="font-size:0.74rem;font-weight:800;color:#fff;min-width:44px;">240px</span>
+      </span>
+      <button class="pill-btn" onclick="setDrawTool('eraser', this)">🧹 Tẩy</button>
+      <select class="hud-select" id="drawFxSelect" onchange="drawFx = this.value" style="max-width:130px;padding:3px 6px;">
+        <option value="normal">✨ Nét Chuẩn</option>
+        <option value="neon">🌟 Neon Phát Sáng</option>
+        <option value="stars">🌠 Dải Sao</option>
+        <option value="rainbow">🌈 Cầu Vồng</option>
+        <option value="fire">🔥 Lửa Hoàng Kim</option>
+        <option value="dash">🫧 Nét Đứt</option>
+      </select>
+      <input type="color" id="drawColorPick" value="#f5c451" title="Chọn màu" style="width:26px;height:24px;border:none;background:transparent;cursor:pointer;" />
+      <input type="range" id="drawWidthRange" min="2" max="18" value="5" style="width:58px;" title="Độ dày nét" />
+      <button class="pill-btn" onclick="drawUndo()" title="Hoàn tác (Ctrl+Z)">↩️ Hoàn</button>
+      <button class="pill-btn" onclick="drawRedo()" title="Làm lại">↪️ Làm Lại</button>
+      <button class="pill-btn" onclick="saveDrawPng()">💾 Lưu PNG</button>
+      <button class="pill-btn" onclick="clearDrawBoard()">🗑️ Xóa</button>
+    </div>
+  </div>
+
+  <!-- TOP HUD -->
+  <header class="hud-topbar" id="hudTopbar">
+    <div class="brand-cluster">
+
+      <button class="pill-btn" id="btnSendGemini" onclick="ktcsSendSlideToGemini()" title="Sao chép nội dung trang & gửi sang Gemini Chat">📋 Gửi Gemini</button>
+      <button class="pill-btn" id="btnCatalog" onclick="window.open('https://kc2027.life/','_blank')" title="Mở Kho Bài Giảng Chung">📚 Kho Bài Giảng</button>
+      <span class="open-folder-wrap" style="position:relative;display:inline-block;">
+        <button class="pill-btn" id="btnOpenFolder" onclick="ktcsOpenFolder()" title="Mở Thư Mục Sản Phẩm">📂 Mở Thư Mục</button>
+        <div id="openFolderPopover" style="display:none;position:absolute;top:115%;left:0;z-index:9999;min-width:340px;background:#0f172a;color:#e2e8f0;border:1px solid #38bdf8;border-radius:10px;padding:10px 12px;font-size:12px;box-shadow:0 12px 32px rgba(0,0,0,0.45);text-align:left;line-height:1.5;">
+          <div style="font-weight:700;color:#38bdf8;margin-bottom:4px;">📂 Thư Mục Dự Án Cục Bộ</div>
+          <div style="word-break:break-all;color:#f8fafc;">Thư mục bài giảng cục bộ của bạn (6 nhóm thư mục chuẩn KTCS xAI)</div>
+          <div style="margin-top:6px;color:#94a3b8;">01_Bai_Giang_HTML_4D · 02_Anh_Ve_Tay_16_9<br>03_Anh_AI_Dien_Anh_16_9 · 04_Video_Flow_16_9<br>05_Thuyet_Minh_Audio · 06_Bao_Cao_Kiem_Dinh</div>
+        </div>
+      </span>
+
+      <button class="pill-btn" id="btnThumbCount" style="border:1px solid var(--border-main);" onclick="toggleThumbDrawer()" title="Mở mục lục các trang">🗂️ 12 Trang</button>
+      <span class="ktcs-badge" id="ktcsDeckCountBadge">🏛️ MAI HƯỜNG • KTCSxAI • TRI ÂN TUẤN TỬ TẾ • 12 TRANG</span>
+      <select class="hud-select" id="slideSelect" onchange="goToSlide(parseInt(this.value,10))"></select>
+      <select class="hud-select" id="styleSelect" onchange="changeStyle(this.value)">
+        <option value="cinema">🎬 Điện Ảnh Chân Thực</option>
+        <option value="sketch">🎨 Bản Vẽ Tươi Đẹp</option>
+        <option value="focus">📖 Chế Độ Đọc Tập Trung</option>
+        <option value="halong">🌿 Thiền Ngọc</option>
+      </select>
+      <select class="hud-select" id="cardModeSelect" onchange="setCardTransitionMode(this.value)" title="Chọn hiệu ứng chuyển thẻ giống slide">
+        <option value="auto">✨ Thẻ: Tự Động Hợp Nội Dung</option>
+        <option value="flip3d">🔄 Thẻ: Lật 3D Hoàng Kim</option>
+        <option value="slide-x">↔️ Thẻ: Trượt Ngang Slide</option>
+        <option value="slide-y">↕️ Thẻ: Trượt Dọc Slide</option>
+        <option value="zoom">🔎 Thẻ: Phóng To Nổi Bật</option>
+        <option value="shrink">🫥 Thẻ: Thu Nhỏ – Bung Mở</option>
+        <option value="curtain">🎭 Thẻ: Xoay &amp; Mở Rèm</option>
+        <option value="halo">🌟 Thẻ: Nổi Bật Hào Quang</option>
+      </select>
+      <select class="hud-select" id="fxModeSelect" onchange="setFxMode(this.value)" title="Chọn hiệu ứng pháo & âm thanh theo nội dung">
+        <option value="auto">🎇 Pháo: Tự Động Theo Trang</option>
+        <option value="fireworks">🎆 Pháo Hoa Rực Sáng</option>
+        <option value="confetti">🎊 Pháo Kim Tuyết</option>
+        <option value="firecrackers">🧨 Pháo Nổ Khí Phách</option>
+        <option value="lotus">🪷 Cánh Sen &amp; Chuông Thiền</option>
+        <option value="stars">✨ Mưa Sao Ánh Sáng</option>
+      </select>
+      <button type="button" class="pill-btn" style="border:1px solid var(--accent-primary);color:var(--accent-title);" onclick="triggerSlideCelebration()" title="Bắn hiệu ứng pháo & âm thanh phù hợp nội dung trang này">🎉 Pháo</button>
+    </div>
+
+    <div class="pill-group">
+      <button class="pill-btn" id="btnMale" onclick="setVoiceGender('male')">👨 Nam</button>
+      <button class="pill-btn active" id="btnFemale" onclick="setVoiceGender('female')">👩 Nữ</button>
+      <button class="pill-btn" onclick="changeFontScale(-0.1)">A-</button>
+      <span id="fontBadge" style="font-size:0.78rem;font-weight:900;color:var(--accent-title);">150%</span>
+      <button class="pill-btn" onclick="changeFontScale(0.1)">A+</button>
+      <button class="pill-btn" id="btnBgm" onclick="toggleZenBgm()" title="Nhạc nền thiền 432Hz">🎵</button>
+      <button class="pill-btn" id="btnLayoutCycle" onclick="cycleLayoutPreset()" title="Đổi tỷ lệ cột">◫</button>
+      <button type="button" class="btn-top btn-flow" id="btnSwapColumns" onclick="toggleSwapColumns()" title="Đảo vị trí cụm Thẻ Trái / Phải (Phím S)">⇄ Đảo Thẻ Trái/Phải</button>
+      <button class="pill-btn" id="btnAutoReadSlide" onclick="toggleAutoReadOnSlideChange()" title="Tự đọc trang mới khi chuyển trang">🔁 Tự Đọc: TẮT</button>
+    </div>
+
+    <div class="brand-cluster">
+      <button type="button" class="btn-top btn-speak" id="btnSpeakSlide" onclick="toggleNarrationCurrent()">▶ Thuyết Minh</button>
+      <button type="button" class="btn-top btn-speak" id="btnSpeakAll" onclick="toggleSpeakAll()">▶️ Đọc Hết 12 Trang</button>
+      <button type="button" class="btn-top btn-dub" id="btnOpenDubStudio" onclick="openDubStudioModal()">🇻🇳 Lồng Tiếng</button>
+      <button type="button" class="btn-top btn-vid-mute" id="btnToggleVideoSound" onclick="toggleVideoAudioLock()">🔊 Tiếng Video: BẬT</button>
+      <button type="button" class="btn-top btn-draw" id="btnToggleDraw" onclick="toggleDrawBoard()">✏️ Vẽ</button>
+      <button type="button" class="btn-top btn-draw" id="btnQuickMagnifier" onclick="openMagnifierQuick()" title="Bật Kính Lúp & kéo giãn chu vi">🔍 Kính Lúp</button>
+      <button type="button" class="btn-top btn-council" onclick="toggleCouncilPip()">🧭 Trợ Lý AI</button>
+      <button type="button" class="btn-top btn-journal" onclick="openJournalModal()">📓 Nhật Ký</button>
+      <button type="button" class="btn-top btn-flow" onclick="openMediaReplaceModal()">🔄 Đổi Media</button>
+      <button type="button" class="btn-top btn-council" id="btnTextEditorHud" onclick="openTextEditorModal('current')">✏️ Sửa/Copy Chữ</button>
+      <button type="button" class="btn-top btn-speak" id="btnAddSlideHud" onclick="openAddSlideModal()">➕ Thêm Trang</button>
+      <button type="button" class="btn-top btn-canvas-jump" onclick="openVisualCanvasStudio()">🧩 Canvas</button>
+      <button type="button" class="pill-btn" style="border:1px solid var(--accent-primary);color:var(--accent-title);" onclick="toggleFullscreen()" title="Toàn màn hình (F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- TỦ XEM NHANH CÁC TRANG -->
+  <aside class="thumb-drawer" id="thumbDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="thumbDrawerTitle" style="color:var(--accent-title);font-size:0.95rem;">🗂️ Mục Lục 12 Trang Truyền Cảm Hứng</strong>
+      <button class="nav-btn" onclick="toggleThumbDrawer()">✕</button>
+    </div>
+    <button class="btn-top btn-speak" style="width:100%;justify-content:center;" onclick="openAddSlideModal()">➕ Thêm Trang Mới Ngay Trên Trình Duyệt</button>
+    <div class="thumb-drawer-grid" id="thumbDrawerGrid"></div>
+  </aside>
+
+  <!-- MAIN DECK -->
+  <main class="deck-viewport">
+    <section class="slide-card-full" id="slideContainer"></section>
+  </main>
+
+  <!-- LIVE KARAOKE SUBTITLE BAR -->
+  <div id="liveCinemaDubBar">
+    <div class="karaoke-controls-row">
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+        <span style="color:#fde047;font-weight:900;">🎙️ PHỤ ĐỀ THUYẾT MINH TRỰC TIẾP</span>
+        <button class="pill-btn" style="border:1px solid #f5c451;color:#fff;" onclick="changeKaraokeFont(-0.15)">A-</button>
+        <button class="pill-btn" style="border:1px solid #f5c451;color:#fff;" onclick="changeKaraokeFont(0.15)">A+</button>
+        <button class="pill-btn dub-spd-pill" onclick="ktcsSetDubSpeed(0.75, this)">0.75x</button>
+        <button class="pill-btn dub-spd-pill active" onclick="ktcsSetDubSpeed(1.0, this)">1.0x</button>
+        <button class="pill-btn dub-spd-pill" onclick="ktcsSetDubSpeed(1.2, this)">1.2x</button>
+        <button class="pill-btn dub-spd-pill" onclick="ktcsSetDubSpeed(1.35, this)">1.35x</button>
+        <button class="pill-btn dub-spd-pill" onclick="ktcsSetDubSpeed(1.5, this)">1.5x</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+        <select class="hud-select" id="voiceEmotionSelect" onchange="setVoiceEmotion(this.value)" style="max-width:175px;">
+          <option value="inspiring">🔥 Truyền Cảm Hào Hùng</option>
+          <option value="zen">🧘 Thiền Định Sâu Lắng</option>
+          <option value="bright">☀️ Tươi Sáng Phóng Khoáng</option>
+          <option value="teacher">🎓 Diễn Giải Rõ Ràng</option>
+          <option value="warm">💖 Ấm Áp Chân Tình</option>
+        </select>
+        <button class="pill-btn" style="background:#ef4444;color:#fff;" onclick="window.KTCSAudioLock.manualStopAll()">⏹ Dừng Hẳn</button>
+        <button class="pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="toggleKaraokeBar(false)">✕</button>
+      </div>
+    </div>
+    <div class="karaoke-text-line" id="karaokeLineHost">Chạm nút Thuyết Minh hoặc Lồng Tiếng để hiển thị chữ chạy từng chữ...</div>
+  </div>
+
+  <!-- BOTTOM DOCK -->
+  <footer class="bottom-studio-dock" id="bottomStudioDock">
+    <div class="brand-cluster">
+      <button class="nav-btn" onclick="prevSlide()">◀ Trang Trước</button>
+      <div class="dots-bar" id="dotsBar"></div>
+    </div>
+    <div class="teleprompter-bar" id="teleprompterBox" onclick="toggleKaraokeBar()" title="Chạm để bật/tắt thanh Phụ Đề Trực Tiếp"></div>
+    <div class="brand-cluster">
+      <button class="nav-btn" onclick="flipAllCards4D()">✨ Lật Thẻ 4D</button>
+      <button class="nav-btn" onclick="nextSlide()">Trang Sau ▶</button>
+    </div>
+  </footer>
+
+  <!-- FLOATING AI COUNCIL PIP -->
+  <div class="council-pip" id="councilPip">
+    <div class="council-pip-head" id="councilPipHead">
+      <span>⋮⋮ 🧭 Trợ Lý Đồng Hành KTCSxAI</span>
+      <button class="mini-icon-btn" style="color:#fff;" onclick="toggleCouncilPip(false)">✕</button>
+    </div>
+    <div class="council-pip-body">
+      <div id="councilSlideRef" style="color:#38bdf8;font-weight:800;font-size:0.84rem;"></div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+        <button class="mini-icon-btn" style="color:#fde047;" onclick="quickAskCouncil('Áp dụng bài học Phần Thân – Tâm vào đời sống tuổi 38-58 thế nào?')">Thân – Tâm</button>
+        <button class="mini-icon-btn" style="color:#fde047;" onclick="quickAskCouncil('Cách đổi ngôn từ thành câu lệnh xAI gọn nhẹ cho trang này?')">Câu Lệnh xAI</button>
+        <button class="mini-icon-btn" style="color:#fde047;" onclick="quickAskCouncil('Cách vượt hỗn loạn ban đầu lập Trật tự mới?')">Trật Tự Mới</button>
+      </div>
+      <div style="display:flex;gap:5px;">
+        <input type="text" id="councilInput" class="canvas-input" style="padding:6px 9px;font-size:0.86rem;" placeholder="Hỏi theo nội dung trang hiện tại..." />
+        <button class="btn-top btn-speak" onclick="askCouncil()">Hỏi</button>
+      </div>
+      <div id="councilOutput" style="flex:1;overflow-y:auto;background:rgba(4,10,24,0.88);border:1px solid rgba(245,196,81,0.4);border-radius:11px;padding:10px;line-height:1.5;font-size:0.88rem;">
+        Hãy đặt câu hỏi — Trợ lý kết nối mạch tư duy Thân – Tâm – Chuyển Hóa &amp; xAI của Tuấn Tử Tế để gợi ý cho bạn.
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:6px;">
+        <button class="mini-icon-btn" style="color:#7dd3fc;" onclick="searchCouncilWeb()">🌐 Tìm Tham Khảo</button>
+        <span style="font-size:0.74rem;color:#94a3b8;">Kéo góc dưới phải để phóng to ↘</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ĐỔI MEDIA -->
+  <div class="modal-backdrop" id="mediaReplaceModal" onclick="closeModal('mediaReplaceModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">🔄 Đổi Video / Hình Ảnh Linh Hoạt</h2>
+        <button class="nav-btn" onclick="closeModal('mediaReplaceModal')">✕ Đóng</button>
+      </div>
+      <div style="background:rgba(14,165,233,0.1);border:1.5px solid var(--accent-cyan);border-radius:14px;padding:12px;margin-bottom:12px;">
+        <div id="replaceSlideLabel" style="font-weight:900;color:var(--accent-title);margin-bottom:8px;">Trang 01</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <input type="text" id="replaceUrlInput" class="canvas-input" placeholder="Dán link YouTube, Google Flow, Google Drive, Vimeo hoặc link .MP4/.JPG..." />
+          <button class="btn-top btn-dub" onclick="applyMediaUrlOverride()">🔗 Gắn Link Ngay</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn-top btn-speak" onclick="document.getElementById('singlePcFileInput').click()">💻 Chọn File Từ Máy Tính</button>
+          <input type="file" id="singlePcFileInput" accept="video/mp4,video/webm,video/quicktime,image/*" style="display:none" onchange="uploadSinglePcMedia(this.files[0])" />
+          <button class="nav-btn" onclick="restoreDefaultSlideMedia()">♻️ Khôi Phục Gốc Trang Này</button>
+          <span id="replaceStatusMsg" style="font-size:0.86rem;font-weight:700;color:var(--accent-secondary);">Mọi thay đổi tự động lưu vĩnh viễn!</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn-top btn-speak" onclick="exportStandaloneHtml()">💾 Xuất HTML Bản Riêng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LỒNG TIẾNG -->
+  <div class="modal-backdrop" id="dubStudioModal" onclick="closeModal('dubStudioModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">🇻🇳 Studio Thuyết Minh &amp; Lồng Tiếng Trực Tiếp</h2>
+        <button class="nav-btn" onclick="closeModal('dubStudioModal')">✕ Đóng</button>
+      </div>
+      <div id="dubSlideInfo" style="color:var(--accent-cyan);font-weight:800;font-size:0.9rem;margin-bottom:8px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-top btn-dub" onclick="fetchYtTranscriptForCurrentSlide()">🌐 Lấy Phụ Đề YouTube Trang Này</button>
+        <button class="btn-top btn-speak" onclick="startLiveYoutubeDubbing()">▶️ Phát Video Câm Tiếng + Lồng Tiếng Việt</button>
+        <button class="btn-top btn-flow" onclick="downloadDubMp3()">📥 Tải File Giọng Đọc (.MP3)</button>
+        <button class="nav-btn" onclick="saveCustomDubScript()">💾 Lưu Lời Đọc Trang Này</button>
+      </div>
+      <textarea id="dubScriptEditor" rows="7" style="width:100%;background:rgba(2,8,22,0.85);color:#f8fafc;border:1.5px solid var(--accent-primary);border-radius:12px;padding:10px;font-size:1rem;line-height:1.55;"></textarea>
+      <div id="ytSegmentsPreview" style="margin-top:10px;max-height:185px;overflow-y:auto;background:rgba(15,23,42,0.55);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;font-size:0.9rem;line-height:1.5;">
+        Bấm "Lấy Phụ Đề YouTube Trang Này" để tải các đoạn phụ đề tiếng Việt.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NHẬT KÝ -->
+  <div class="modal-backdrop" id="journalModal" onclick="closeModal('journalModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">📓 Nhật Ký Thân – Tâm – Trật Tự Mới &amp; xAI</h2>
+        <button class="nav-btn" onclick="closeModal('journalModal')">✕ Đóng</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <input type="text" id="jBodyInput" class="canvas-input" placeholder="🌿 Hôm nay tôi đã rèn Thân &amp; giữ Từ Tâm ra sao..." />
+        <input type="text" id="jAiInput" class="canvas-input" placeholder="🤖 1 việc tôi đã dùng xAI để nhẹ nhàng hơn..." />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-top btn-journal" onclick="addJournalEntry()">➕ Ghi Dấu Ấn Hôm Nay</button>
+        <button class="nav-btn" onclick="exportJournalMarkdown()">📥 Tải Nhật Ký (.MD)</button>
+      </div>
+      <div id="journalListHost" style="display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CHỌN ẢNH CHO CANVAS -->
+  <div class="modal-backdrop" id="canvasImgPickerModal" onclick="closeModal('canvasImgPickerModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="color:var(--accent-title);font-size:1.2rem;font-weight:900;">🖼️ Gắn Hình Ảnh Minh Họa Thành Khối Kéo Thả Trên Canvas</h2>
+        <button class="nav-btn" onclick="closeModal('canvasImgPickerModal')">✕ Đóng</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
+        <select id="imgPickerTargetCol" class="hud-select" style="max-width:210px;"></select>
+        <input type="text" id="imgPickerNoteInput" class="canvas-input" placeholder="Ghi chú hành động đi kèm ảnh..." />
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-top btn-speak" onclick="renderImgPickerGrid('flow')">🎬 12 Ảnh Thật & Điện Ảnh</button>
+        <button class="btn-top btn-flow" onclick="renderImgPickerGrid('art')">🎨 12 Tranh Vẽ Tay</button>
+        <button class="btn-top btn-dub" onclick="document.getElementById('canvasPcImgInput').click()">💻 Tải Ảnh Từ Máy Tính</button>
+        <input type="file" id="canvasPcImgInput" accept="image/*" style="display:none" onchange="uploadPcImgForCanvas(this.files[0])" />
+      </div>
+      <div id="canvasImgPickerGrid" class="picker-thumb-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL VẼ PHÁC THẢO CANVAS -->
+  <div class="modal-backdrop" id="canvasSketchModal" onclick="closeModal('canvasSketchModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="color:var(--accent-title);font-size:1.2rem;font-weight:900;">🎨 Vẽ Phác Thảo Trực Tiếp Thành Khối Canvas</h2>
+        <button class="nav-btn" onclick="closeModal('canvasSketchModal')">✕ Đóng</button>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
+        <select id="sketchTargetCol" class="hud-select" style="max-width:210px;"></select>
+        <input type="text" id="sketchCaptionInput" class="canvas-input" placeholder="Mô tả ý tưởng bản vẽ..." />
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
+        <button class="pill-btn" style="border:1px solid #f5c451;color:#fde047;" onclick="setSketchColor('#f5c451')">🟡 Vàng</button>
+        <button class="pill-btn" style="border:1px solid #34d399;color:#6ee7b7;" onclick="setSketchColor('#34d399')">🟢 Ngọc</button>
+        <button class="pill-btn" style="border:1px solid #38bdf8;color:#7dd3fc;" onclick="setSketchColor('#38bdf8')">🔵 Lam</button>
+        <button class="pill-btn" style="border:1px solid #ef4444;color:#fca5a5;" onclick="setSketchColor('#ef4444')">🔴 Đỏ</button>
+        <button class="pill-btn" style="border:1px solid #fff;color:#fff;" onclick="setSketchColor('#ffffff')">⚪ Trắng</button>
+        <button class="pill-btn" style="border:1px solid #f87171;color:#fca5a5;" onclick="clearSketchPad()">🗑️ Xóa Vẽ Lại</button>
+      </div>
+      <canvas id="canvasSketchPad" class="sketch-pad-canvas" width="620" height="270"></canvas>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+        <button class="btn-top btn-speak" onclick="commitSketchToCanvas()">✨ Đóng Gói Hình Vẽ Thành Khối Kéo Thả</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM TRANG MỚI NGAY TRÊN TRÌNH DUYỆT -->
+  <div class="modal-backdrop" id="addSlideModal" onclick="closeModal('addSlideModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">➕ Thêm Trang Mới Ngay Trên Trình Duyệt (Giữ Canvas Ở Trang Cuối)</h2>
+        <button class="nav-btn" onclick="closeModal('addSlideModal')">✕ Đóng</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <input type="text" id="newSlideTitle" class="canvas-input" placeholder="Tiêu đề trang mới (ví dụ: Câu Chuyện Ứng Dụng xAI Của Tôi)..." />
+        <input type="text" id="newSlideQuote" class="canvas-input" placeholder="Câu trích dẫn / thông điệp đúc kết của trang..." />
+        <textarea id="newSlideBullets" rows="3" class="canvas-input" placeholder="3 ý chính (mỗi dòng 1 ý)..."></textarea>
+        <textarea id="newSlideScript" rows="3" class="canvas-input" placeholder="Lời thuyết minh tiếng Việt cho trang này..."></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" id="newSlideYtUrl" class="canvas-input" placeholder="Link YouTube minh họa (tùy chọn)..." />
+          <select id="newSlidePosSelect" class="hud-select">
+            <option value="before_canvas">Chèn ngay trước Trang Canvas cuối cùng</option>
+            <option value="after_current">Chèn ngay sau trang đang xem</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button class="btn-top btn-speak" onclick="commitAddNewSlide()">✅ Chèn Trang Mới &amp; Mở Ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SỬA & COPY NỘI DUNG VĂN BẢN -->
+  <div class="modal-backdrop" id="textEditorModal" onclick="closeModal('textEditorModal')">
+    <div class="modal-card" style="max-width:960px;width:96vw;" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+        <h2 style="color:var(--accent-title);font-size:1.2rem;font-weight:900;">✏️ Sửa &amp; 📋 Copy Nội Dung Văn Bản (Từng Trang &amp; Toàn Bộ)</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="nav-btn" onclick="copyCurrentSlideText()">📋 Copy Trang Này</button>
+          <button type="button" class="nav-btn" onclick="copyAllSlidesText()">📚 Copy Toàn Bộ</button>
+          <button type="button" class="nav-btn" onclick="closeModal('textEditorModal')">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="text-editor-tabs">
+        <button type="button" class="text-editor-tab active" id="tabBtnEditCurrent" onclick="switchTextEditorTab('current')">📝 Sửa &amp; Copy Trang Hiện Tại</button>
+        <button type="button" class="text-editor-tab" id="tabBtnEditAll" onclick="switchTextEditorTab('all')">📚 Xem, Copy &amp; Sửa Toàn Bộ Các Trang</button>
+      </div>
+      <div id="tabPanelEditCurrent" style="display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow-y:auto;padding-right:4px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Nhãn / Chương (Tag):</label><input type="text" id="edCurTag" class="canvas-input" /></div>
+          <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Tiêu Đề Trang:</label><input type="text" id="edCurTitle" class="canvas-input" /></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Câu Trích Dẫn:</label><input type="text" id="edCurQuote" class="canvas-input" /></div>
+          <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Chú Thích Ảnh / Video:</label><input type="text" id="edCurCaption" class="canvas-input" /></div>
+        </div>
+        <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">3 Ý Chính (Mỗi dòng 1 ý):</label><textarea id="edCurBullets" rows="4" class="canvas-input"></textarea></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div><label style="font-size:0.75rem;font-weight:800;color:#fde047;">Thẻ 1:</label><input type="text" id="edCurCard0Before" class="canvas-input" style="margin-bottom:4px;" /><input type="text" id="edCurCard0After" class="canvas-input" /></div>
+          <div><label style="font-size:0.75rem;font-weight:800;color:#fde047;">Thẻ 2:</label><input type="text" id="edCurCard1Before" class="canvas-input" style="margin-bottom:4px;" /><input type="text" id="edCurCard1After" class="canvas-input" /></div>
+          <div><label style="font-size:0.75rem;font-weight:800;color:#fde047;">Thẻ 3:</label><input type="text" id="edCurCard2Before" class="canvas-input" style="margin-bottom:4px;" /><input type="text" id="edCurCard2After" class="canvas-input" /></div>
+        </div>
+        <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Lời Thuyết Minh:</label><textarea id="edCurScript" rows="4" class="canvas-input"></textarea></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+          <button type="button" class="nav-btn" onclick="resetCurrentSlideTextToDefault()">↺ Khôi Phục Gốc</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-top btn-flow" onclick="copyCurrentSlideText()">📋 Copy Trang Này</button>
+            <button type="button" class="btn-top btn-speak" onclick="saveCurrentSlideTextEdits()">💾 Lưu Trang Này</button>
+          </div>
+        </div>
+      </div>
+      <div id="tabPanelEditAll" style="display:none;flex-direction:column;gap:8px;max-height:70vh;overflow-y:auto;padding-right:4px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <span style="font-size:0.86rem;font-weight:700;color:var(--accent-cyan);" id="allSlidesCountHint">Toàn bộ nội dung:</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-top btn-flow" onclick="copyAllSlidesText()">📋 Copy Toàn Bộ Text</button>
+            <button type="button" class="btn-top btn-dub" onclick="downloadAllSlidesText()">📥 Tải File .TXT</button>
+            <button type="button" class="btn-top btn-speak" onclick="saveAllSlidesCardsEdits()">💾 Lưu Toàn Bộ</button>
+          </div>
+        </div>
+        <details style="background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);border-radius:10px;padding:8px;">
+          <summary style="cursor:pointer;font-weight:800;font-size:0.86rem;color:#fde047;">📄 Khung Văn Bản Gộp Toàn Bộ</summary>
+          <textarea id="allSlidesPlainText" rows="10" class="canvas-input" style="margin-top:8px;line-height:1.5;"></textarea>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+            <button type="button" class="btn-top btn-speak" onclick="applyAllSlidesPlainTextEdits()">📥 Áp Dụng &amp; Lưu</button>
+          </div>
+        </details>
+        <div id="allSlidesCardsEditorHost" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ANTIGRAVITY -->
+  <div class="modal-backdrop" id="agModal" onclick="closeModal('agModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">🚀 Đã Đóng Gói Lệnh Từ Bàn Cờ Canvas Gửi Google Antigravity</h2>
+        <button class="nav-btn" onclick="closeModal('agModal')">✕ Đóng</button>
+      </div>
+      <p id="agLaunchNotice" style="color:var(--accent-secondary);font-weight:700;font-size:0.92rem;margin-bottom:8px;"></p>
+      <div id="agMediaSummary" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;"></div>
+      <textarea id="agPromptPreview" rows="10" style="width:100%;background:#030816;color:#f8fafc;border:1.5px solid #f5c451;border-radius:12px;padding:12px;font-size:0.95rem;line-height:1.5;"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn-top btn-speak" onclick="copyAgPromptAgain()">📋 Sao Chép Lại Lệnh</button>
+        <button class="btn-top btn-flow" onclick="downloadAgMarkdown()">📥 Tải File Giao Việc (.MD)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PHÓNG TO NỔI BẬT THẺ 4D -->
+  <div class="modal-backdrop" id="cardSpotlightModal" onclick="closeModal('cardSpotlightModal')">
+    <div class="modal-card spotlight-stage-card" style="max-width:780px;" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="spotBadge" class="flip-pill" style="font-size:0.95rem;padding:4px 12px;color:#fde047;">🌟 Thẻ Nổi Bật</span>
+          <span id="spotEra" style="font-size:0.85rem;color:#38bdf8;font-weight:700;"></span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="nav-btn" onclick="stepSpotlightCard(-1)">◀ Thẻ Trước</button>
+          <button type="button" class="nav-btn" onclick="stepSpotlightCard(1)">Thẻ Sau ▶</button>
+          <button type="button" class="nav-btn" onclick="closeModal('cardSpotlightModal')">✕ Đóng</button>
+        </div>
+      </div>
+      <div id="spotFaceHost" class="spotlight-face-box front"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-top btn-speak" id="btnSpotFlip" onclick="toggleSpotlightSide()">🔄 Lật Mặt Chuyển Hóa</button>
+          <button type="button" class="btn-top btn-flow" onclick="triggerSlideCelebration()">🎇 Bắn Hiệu Ứng</button>
+          <button type="button" class="btn-top btn-dub" onclick="speakSpotlightCard()">🔊 Đọc Thẻ Này</button>
+        </div>
+        <span id="spotHintTxt" style="font-size:0.84rem;color:#cbd5e1;font-weight:700;">Đang xem mặt Thử thách → Chạm Lật để bừng sáng</span>
+      </div>
+    </div>
+  </div>
+
+  
+
+  
+
+
+<script>
+(async function bootKtcsEngineV10Locked() {
+  try {
+    const res = await fetch('./slides_data.json?v=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    window.SLIDES = await res.json();
+    if (Array.isArray(window.SLIDES) && window.SLIDES[0] && window.SLIDES[0].title_plain) {
+      document.title = 'KTCSxAI · ' + window.SLIDES[0].title_plain;
+    }
+  } catch (e) {
+    console.error('Không thể nạp slides_data.json:', e);
+    window.SLIDES = [];
+  }
+    try {
+    const _curCanvas = localStorage.getItem('ktcs_new_canvas_cards');
+    if (!_curCanvas || _curCanvas === '[]' || _curCanvas === 'null') {
+      localStorage.setItem('ktcs_new_canvas_cards', JSON.stringify([{"id": "mh_01", "kind": "text", "col": "than", "text": "Duy trì thói quen chạy bộ 5h30 sáng trên Vrace — từ 21km Hải Phòng 2026 sẵn sàng chinh phục cột mốc mới 2027!"}, {"id": "mh_02", "kind": "text", "col": "tam", "text": "Biết ơn thầy Tuấn Tử Tế Từ Tâm & đồng đội Diamond xAI — chia sẻ câu chuyện thật để truyền lửa cho mọi học viên."}, {"id": "mh_03", "kind": "text", "col": "xai", "text": "Làm chủ kho mã nguồn mở kc2027.life & sáng tạo bài giảng HTML 4D điện ảnh bằng Google Antigravity + Vertex AI."}, {"id": "mh_04", "kind": "text", "col": "doi", "text": "Mỗi tuần đóng gói ít nhất 1 giá trị hữu ích gửi tặng học trò, gia đình và cộng đồng Kiến Tạo Cuộc Sống xAI."}]));
+    }
+  } catch (e) {}
+  const applyDefaultFemaleVoice = function() {
+    try { localStorage.setItem('ktcs_voice_gender', 'female'); } catch (e) {}
+    if (typeof window.setVoiceGender === 'function') {
+      window.setVoiceGender('female');
+    } else {
+      window.ktcsVoiceGender = 'nu';
+    }
+    setTimeout(function() {
+      if (typeof window.setVoiceGender === 'function') window.setVoiceGender('female');
+    }, 150);
+  };
+  try { localStorage.setItem('ktcs_voice_gender', 'female'); } catch (e) {}
+  window.ktcsVoiceGender = 'nu';
+  const sc = document.createElement('script');
+  sc.src = './ktcs_engine.js?v=mh2026';
+  sc.onload = applyDefaultFemaleVoice;
+  sc.onerror = function() {
+    const fb = document.createElement('script');
+    fb.src = './ktcs_engine.js?v=v10_flexright';
+    fb.onload = applyDefaultFemaleVoice;
+    document.body.appendChild(fb);
+  };
+  document.body.appendChild(sc);
+})();
+</script>
+</body>
+</html>

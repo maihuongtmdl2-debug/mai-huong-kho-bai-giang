@@ -1,5 +1,5 @@
 window.__MAI_HUONG_LESSONS__ = {
-  "updated_at": "2026-12-23 15:30:36",
+  "updated_at": "2026-12-29 17:43:10",
   "groups": [
     {
       "id": "hoat-dong-trai-nghiem",
@@ -24,6 +24,32 @@ window.__MAI_HUONG_LESSONS__ = {
     }
   ],
   "lessons": [
+    {
+      "id": "vuot-qua-gioi-han-21km-marathon-hai-phong-2026",
+      "group_id": "phat-trien-ban-than",
+      "group_name": "Phát Triển Bản Thân & Thân – Tâm – Trí",
+      "title": "Bài Giảng 4D: Vượt Qua Giới Hạn Của Chính Mình — 21km Marathon Hải Phòng 2026 & Tri Ân Thầy Tuấn Tử Tế Từ Tâm",
+      "updated_at": "2026-12-29",
+      "description": "Bài giảng điện ảnh HTML 4D gồm 12 trang chuẩn KTCSxAI kể lại hành trình chinh phục 21km VnExpress Marathon Hải Phòng 2026 (BIB D 81268 F) và lời tri ân sâu sắc gửi thầy Tuấn Tử Tế Từ Tâm. Tích hợp 9 ảnh thật độc bản, 3 cảnh điện ảnh AI, 12 tranh màu nước, 12 video chuyển động Veo, 24 bản thuyết minh Chirp 3 HD, thẻ lật 4D chuyển hóa và Bàn cờ Canvas 4 Trụ Cột 2027.",
+      "summary_tts": "Bài giảng điện ảnh 4D Vượt Qua Giới Hạn Của Chính Mình, dấu ấn hai mươi mốt kilomet Marathon Hải Phòng năm hai nghìn không trăm hai mươi sáu và tri ân thầy Tuấn Tử Tế Từ Tâm của cô Mai Hường. Gồm mười hai trang tương tác đa phương tiện với ảnh thật, tranh màu nước, video chuyển động, thẻ lật chuyển hóa và bàn cờ cam kết bốn trụ cột cho năm hai nghìn không trăm hai mươi bảy.",
+      "html_url": "tai_lieu/html/vuot-qua-gioi-han-21km-marathon-hai-phong-2026-12-29/01_Bai_Giang_HTML_4D/index.html",
+      "pptx_url": "",
+      "video_url": "",
+      "pdf_url": "",
+      "keywords": [
+        "Phát Triển Bản Thân & Thân – Tâm – Trí",
+        "Bài Giảng 4D",
+        "HTML tương tác",
+        "Marathon Hải Phòng 2026",
+        "Vượt Qua Giới Hạn",
+        "21km",
+        "Tri Ân Thầy Tuấn Tử Tế",
+        "KTCSxAI",
+        "Mai Hường"
+      ],
+      "audio_url": "tai_lieu/audio/lesson_vuot-qua-gioi-han-21km-marathon-hai-phong-2026.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
+    },
     {
       "id": "bai-giang-4d-thay-doi-hay-la-chet",
       "group_id": "phat-trien-ban-than",
