@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>KTCSxAI - YouTube 4D Cinema Bridge</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; background: #070b18; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }
+    #player { width: 100%; height: 100%; }
+    .loading {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: #94a3b8; font-size: 13px; gap: 10px;
+      background: radial-gradient(circle at center, #1e1b4b 0%, #030712 100%);
+      z-index: 10;
+    }
+    .spinner {
+      width: 34px; height: 34px; border: 3px solid rgba(245, 196, 81, 0.2);
+      border-top-color: #f5c451; border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <span>Đang kết nối luồng YouTube Tiếng Việt KTCSxAI...</span>
+  </div>
+  <div id="player"></div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const videoId = params.get('v') || '2kB_Fi2oDXk';
+    const autoplay = params.get('autoplay') === '0' ? 0 : 1;
+    const initVol = parseInt(params.get('vol') || '15', 10);
+    const initRate = parseFloat(params.get('rate') || '0.25');
+    const initStart = parseInt(params.get('start') || '0', 10);
+    const initEnd = parseInt(params.get('end') || '0', 10);
+    let ytPlayer = null;
+    let pendingVolume = initVol;
+    let syncTimer = null;
+
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+
+    function startSyncLoop() {
+      clearInterval(syncTimer);
+      syncTimer = setInterval(() => {
+        if (!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+        try {
+          window.parent.postMessage({
+            type: 'ytTimeUpdate',
+            videoId,
+            currentTime: ytPlayer.getCurrentTime() || 0,
+            duration: ytPlayer.getDuration() || 0,
+            state: ytPlayer.getPlayerState(),
+            rate: ytPlayer.getPlaybackRate ? ytPlayer.getPlaybackRate() : 1.0
+          }, '*');
+        } catch (e) {}
+      }, 500);
+    }
+
+    window.onYouTubeIframeAPIReady = function() {
+      ytPlayer = new YT.Player('player', {
+        width: '100%',
+        height: '100%',
+        videoId: videoId,
+        playerVars: {
+          autoplay: autoplay,
+          start: initStart > 0 ? initStart : undefined,
+          end: initEnd > initStart ? initEnd : undefined,
+          rel: 0,
+          modestbranding: 1,
+          cc_load_policy: 1,
+          cc_lang_pref: 'vi',
+          hl: 'vi',
+          enablejsapi: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: function(ev) {
+            const loading = document.getElementById('loading');
+            if (loading) loading.style.display = 'none';
+            try {
+              ev.target.setVolume(pendingVolume);
+              if (initRate && initRate !== 1.0) ev.target.setPlaybackRate(initRate);
+            } catch (e) {}
+            startSyncLoop();
+            window.parent.postMessage({
+              type: 'ytBridgeReady',
+              videoId,
+              duration: ev.target.getDuration ? ev.target.getDuration() : 0
+            }, '*');
+          },
+          onStateChange: function(ev) {
+            window.parent.postMessage({
+              type: 'ytBridgeState',
+              state: ev.data,
+              videoId,
+              currentTime: ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0,
+              duration: ytPlayer.getDuration ? ytPlayer.getDuration() : 0
+            }, '*');
+          },
+          onPlaybackRateChange: function(ev) {
+            window.parent.postMessage({
+              type: 'ytBridgeRateChange',
+              rate: ev.data,
+              videoId
+            }, '*');
+          }
+        }
+      });
+    };
+
+    window.addEventListener('message', function(ev) {
+      const msg = ev.data || {};
+      if (!ytPlayer) {
+        if (msg.type === 'setVolume' && typeof msg.volume === 'number') pendingVolume = msg.volume;
+        if (msg.type === 'mute' || msg.type === 'muteAndPause') pendingVolume = 0;
+        return;
+      }
+      try {
+        if (msg.type === 'muteAndPause') {
+          ytPlayer.mute(); ytPlayer.setVolume(0); ytPlayer.pauseVideo();
+        } else if (msg.type === 'mute') {
+          ytPlayer.mute(); ytPlayer.setVolume(0);
+        } else if (msg.type === 'unmute') {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(typeof msg.volume === 'number' ? Math.max(1, Math.min(100, msg.volume)) : 85);
+        } else if (msg.type === 'setVolume' && typeof msg.volume === 'number') {
+          const v = Math.max(0, Math.min(100, msg.volume));
+          if (v <= 0) { ytPlayer.mute(); ytPlayer.setVolume(0); }
+          else { ytPlayer.unMute(); ytPlayer.setVolume(v); }
+        } else if (msg.type === 'setPlaybackRate' && typeof msg.rate === 'number') {
+          ytPlayer.setPlaybackRate(msg.rate);
+        } else if (msg.type === 'pause') {
+          ytPlayer.pauseVideo();
+        } else if (msg.type === 'play') {
+          ytPlayer.playVideo();
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>

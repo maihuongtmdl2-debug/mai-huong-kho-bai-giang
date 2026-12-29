@@ -1,5 +1,5 @@
 window.__MAI_HUONG_LESSONS__ = {
-  "updated_at": "2026-12-29 17:43:10",
+  "updated_at": "2026-12-29 23:00:01",
   "groups": [
     {
       "id": "hoat-dong-trai-nghiem",
@@ -24,6 +24,32 @@ window.__MAI_HUONG_LESSONS__ = {
     }
   ],
   "lessons": [
+    {
+      "id": "hoc-hay-khong-hoc-2026",
+      "group_id": "phat-trien-ban-than",
+      "group_name": "Phát Triển Bản Thân & Thân – Tâm – Trí",
+      "title": "Bài Giảng 4D: Học Hay Không Học? — Mở Khóa Tư Duy Tự Học & Làm Chủ Kỷ Nguyên AI",
+      "updated_at": "2026-12-29",
+      "description": "Bài giảng điện ảnh HTML 4D gồm 12 trang chuẩn KTCSxAI trả lời sâu sắc câu hỏi Học Hay Không Học trong kỷ nguyên AI. Tích hợp 12 ảnh điện ảnh 16:9, 12 tranh màu nước vẽ tay, 12 video chuyển động Veo, 6 video YouTube chọn lọc, 24 bản thuyết minh Chirp 3 HD, 36 thẻ lật 4D chuyển hóa tư duy và Bàn cờ Canvas 4 Trụ Cột cam kết tự học suốt đời 2027.",
+      "summary_tts": "Bài giảng điện ảnh 4D Học Hay Không Học của cô Mai Hường. Mười hai trang tương tác đa phương tiện giúp học sinh, sinh viên và người trưởng thành thấu hiểu giá trị thật của việc tự học, vượt qua tư duy cố định, làm chủ công nghệ ích ây ai và kiến tạo thói quen học tập suốt đời mỗi ngày mười lăm phút cho năm hai nghìn không trăm hai mươi bảy.",
+      "html_url": "tai_lieu/html/hoc-hay-khong-hoc-2026-12-29/01_Bai_Giang_HTML_4D/index.html",
+      "pptx_url": "",
+      "video_url": "",
+      "pdf_url": "",
+      "keywords": [
+        "Phát Triển Bản Thân & Thân – Tâm – Trí",
+        "Bài Giảng 4D",
+        "HTML tương tác",
+        "Học Hay Không Học",
+        "Tự Học",
+        "Tư Duy Phát Triển",
+        "Kỷ Nguyên AI",
+        "KTCSxAI",
+        "Mai Hường"
+      ],
+      "audio_url": "tai_lieu/audio/lesson_hoc-hay-khong-hoc-2026.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
+    },
     {
       "id": "vuot-qua-gioi-han-21km-marathon-hai-phong-2026",
       "group_id": "phat-trien-ban-than",
