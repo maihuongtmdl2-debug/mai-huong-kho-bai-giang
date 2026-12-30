@@ -1,5 +1,5 @@
 window.__MAI_HUONG_LESSONS__ = {
-  "updated_at": "2026-12-29 23:00:01",
+  "updated_at": "2026-12-30 23:23:44",
   "groups": [
     {
       "id": "hoat-dong-trai-nghiem",
@@ -24,6 +24,33 @@ window.__MAI_HUONG_LESSONS__ = {
     }
   ],
   "lessons": [
+    {
+      "id": "danh-thuc-con-nguoi-phi-thuong-2026",
+      "group_id": "phat-trien-ban-than",
+      "group_name": "Phát Triển Bản Thân & Thân – Tâm – Trí",
+      "title": "Bài Giảng 4D: Đánh Thức Con Người Phi Thường Bên Trong Bạn — Nhận Ra Giá Trị Bản Thân & Làm Chủ Thân – Tâm – Trí",
+      "updated_at": "2026-12-30",
+      "description": "Bài giảng điện ảnh HTML 4D gồm 12 trang chuẩn KTCSxAI lấy cảm hứng từ tác phẩm kinh điển Đánh Thức Con Người Phi Thường Trong Bạn (Anthony Robbins). Gồm 12 ảnh điện ảnh 16:9, 12 tranh màu nước, 12 video Veo, 24 bản thuyết minh Chirp 3 HD, 36 thẻ lật chuyển hóa, Bàn cờ Canvas 4 Trụ Cột và Studio Tự Soi Chiếu thực hành ngay trên màn hình (Viết quyết định mới, Câu hỏi năng lượng sáng tối, Checklist 10 ngày ăn kiêng tinh thần).",
+      "summary_tts": "Bài giảng điện ảnh 4D Đánh Thức Con Người Phi Thường Bên Trong Bạn của cô Mai Hường, lấy cảm hứng từ tác phẩm kinh điển của Anthony Robbins. Mười hai trang tương tác sâu sắc, giản dị và giàu cảm xúc giúp bạn nhận ra giá trị thật của chính mình, phá vỡ niềm tin hạn hẹp, rèn luyện Thân khỏe, Tâm bình an, Trí sắc bén với thử thách mười ngày ăn kiêng tinh thần, định vị la bàn giá trị sống và thực hành tự soi chiếu ngay trên màn hình.",
+      "html_url": "tai_lieu/html/danh-thuc-con-nguoi-phi-thuong-2026-12-30/01_Bai_Giang_HTML_4D/index.html",
+      "pptx_url": "",
+      "video_url": "",
+      "pdf_url": "",
+      "keywords": [
+        "Phát Triển Bản Thân & Thân – Tâm – Trí",
+        "Bài Giảng 4D",
+        "HTML tương tác",
+        "Đánh Thức Con Người Phi Thường",
+        "Anthony Robbins",
+        "Giá Trị Bản Thân",
+        "Thân Tâm Trí",
+        "10 Ngày Ăn Kiêng Tinh Thần",
+        "KTCSxAI",
+        "Mai Hường"
+      ],
+      "audio_url": "tai_lieu/audio/lesson_danh-thuc-con-nguoi-phi-thuong-2026.mp3",
+      "voice_id": "vi-VN-HoaiMyNeural"
+    },
     {
       "id": "hoc-hay-khong-hoc-2026",
       "group_id": "phat-trien-ban-than",

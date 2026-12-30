@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="vi" data-menu-hidden="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTCSxAI · Đánh Thức Con Người Phi Thường Bên Trong Bạn — Nhận Ra Giá Trị Bản Thân &amp; Làm Chủ Thân – Tâm – Trí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./ktcs_engine.css?v=mh2026" />
+  <style id="selfReflectStyle">
+    .btn-reflect-hero {
+      background: linear-gradient(135deg, #f59e0b 0%, #eab308 45%, #34d399 100%) !important;
+      color: #0f172a !important;
+      font-weight: 800 !important;
+      border: 1px solid rgba(254, 240, 138, 0.9) !important;
+      box-shadow: 0 4px 16px rgba(245, 196, 81, 0.35);
+    }
+    .btn-reflect-hero:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .self-reflect-strip {
+      margin-top: 8px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(12, 74, 110, 0.52) 100%);
+      border: 1.5px solid rgba(245, 196, 81, 0.65);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    }
+    .sr-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sr-enlighten-pill {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fef08a;
+      line-height: 1.4;
+      flex: 1;
+      min-width: 220px;
+    }
+    .sr-inline-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sr-inline-input {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 9px;
+      color: #f8fafc;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .sr-inline-input:focus { outline: none; border-color: #f5c451; box-shadow: 0 0 0 2px rgba(245, 196, 81, 0.25); }
+    .sr-mini-btn {
+      border: 1px solid rgba(245, 196, 81, 0.6);
+      background: rgba(245, 196, 81, 0.16);
+      color: #fef08a;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .sr-mini-btn:hover { background: rgba(245, 196, 81, 0.32); }
+    .sr-mini-btn.active {
+      background: linear-gradient(135deg, #f5c451, #34d399);
+      color: #0f172a;
+      border-color: #fef08a;
+    }
+    .sr-day-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .sr-day-dot {
+      width: 31px;
+      height: 31px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.88);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .sr-day-dot:hover { border-color: #f5c451; transform: scale(1.06); }
+    .sr-day-dot.done {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      border-color: #fef08a;
+      color: #052e16;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
+    }
+    .sr-progress-txt {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-left: 4px;
+    }
+    .sr-modal-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      padding-bottom: 8px;
+    }
+    .sr-tab-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(15, 23, 42, 0.7);
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sr-tab-btn.active {
+      background: linear-gradient(135deg, #f5c451, #f59e0b);
+      color: #0f172a;
+      border-color: #fef08a;
+    }
+    .sr-field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .sr-diet-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    @media (max-width: 640px) {
+      .sr-diet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .sr-diet-card {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .sr-diet-card:hover { border-color: #f5c451; }
+    .sr-diet-card.done {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(245, 196, 81, 0.25));
+      border-color: #34d399;
+      color: #fef08a;
+    }
+    .sr-diet-card strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .sr-diet-card span { font-size: 0.75rem; opacity: 0.9; }
+    .sr-saved-box {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px dashed rgba(52, 211, 153, 0.55);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: #d1fae5;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body class="style-cinema">
+
+  <canvas id="particleCanvas"></canvas>
+  <canvas id="fxOverlayCanvas"></canvas>
+  <canvas id="drawCanvas"></canvas>
+  <div id="laserDot"></div>
+  <div id="ktcsMagnifierLens">
+    <div id="magDomMirror"></div>
+    <canvas id="magMediaCanvas" width="240" height="240"></canvas>
+    <div class="mag-crosshair"></div>
+    <div id="magZoomPill" class="mag-zoom-pill">🔍 3.0x • Cuộn chuột chỉnh phóng</div>
+  </div>
+  <div class="toast-box" id="toastBox"></div>
+
+  <!-- MULTI-FX FULLSCREEN WHITEBOARD -->
+  <div class="draw-pill-bar" id="drawToolbar">
+    <div class="draw-bar-head" id="drawToolbarHandle">
+      <span>⋮⋮ 🎨 BẢNG VẼ 4D ĐA HIỆU ỨNG</span>
+      <div style="display:flex;gap:5px;">
+        <button class="pill-btn" id="btnDrawPassthrough" onclick="toggleDrawPassthrough()" title="Xuyên chuột tương tác bài giảng mà vẫn giữ nét vẽ">🖱️ Chuột</button>
+        <button class="pill-btn" id="btnCollapseDraw" onclick="toggleDrawCollapse()">⊟ Thu Gọn</button>
+        <button class="pill-btn" onclick="toggleDrawBoard()">✕ Đóng</button>
+      </div>
+    </div>
+    <div class="draw-tools-body">
+      <button class="pill-btn active" onclick="setDrawTool('pen', this)">✏️ Tự Do</button>
+      <button class="pill-btn" onclick="setDrawTool('highlighter', this)">🖍️ Dạ Quang</button>
+      <button class="pill-btn" onclick="setDrawTool('line', this)">➖ Thẳng</button>
+      <button class="pill-btn" onclick="setDrawTool('arrow', this)">➡️ Mũi Tên</button>
+      <button class="pill-btn" onclick="setDrawTool('circle', this)">⭕ Tròn</button>
+      <button class="pill-btn" onclick="setDrawTool('rect', this)">⬜ Vuông</button>
+      <button class="pill-btn" onclick="setDrawTool('star', this)">⭐ Sao</button>
+      <button class="pill-btn" onclick="setDrawTool('laser', this)">🔴 Laser</button>
+      <button class="pill-btn" id="btnToolMagnifier" onclick="setDrawTool('magnifier', this)">🔍 Kính Lúp</button>
+      <span id="magSliderWrap" style="display:none;align-items:center;gap:5px;background:rgba(245,196,81,0.16);border:1px solid #f5c451;border-radius:999px;padding:2px 9px;">
+        <span style="font-size:0.74rem;font-weight:800;color:#fde047;">🔍 Chu vi:</span>
+        <input type="range" id="magSizeSlider" min="110" max="420" value="240" oninput="setMagnifierDiameter(this.value)" style="width:96px;cursor:pointer;" title="Kéo để mở rộng hoặc thu hẹp chu vi kính lúp" />
+        <span id="magSizeLabel" style="font-size:0.74rem;font-weight:800;color:#fff;min-width:44px;">240px</span>
+      </span>
+      <button class="pill-btn" onclick="setDrawTool('eraser', this)">🧹 Tẩy</button>
+      <select class="hud-select" id="drawFxSelect" onchange="drawFx = this.value" style="max-width:130px;padding:3px 6px;">
+        <option value="normal">✨ Nét Chuẩn</option>
+        <option value="neon">🌟 Neon Phát Sáng</option>
+        <option value="stars">🌠 Dải Sao</option>
+        <option value="rainbow">🌈 Cầu Vồng</option>
+        <option value="fire">🔥 Lửa Hoàng Kim</option>
+        <option value="dash">🫧 Nét Đứt</option>
+      </select>
+      <input type="color" id="drawColorPick" value="#f5c451" title="Chọn màu" style="width:26px;height:24px;border:none;background:transparent;cursor:pointer;" />
+      <input type="range" id="drawWidthRange" min="2" max="18" value="5" style="width:58px;" title="Độ dày nét" />
+      <button class="pill-btn" onclick="drawUndo()" title="Hoàn tác (Ctrl+Z)">↩️ Hoàn</button>
+      <button class="pill-btn" onclick="drawRedo()" title="Làm lại">↪️ Làm Lại</button>
+      <button class="pill-btn" onclick="saveDrawPng()">💾 Lưu PNG</button>
+      <button class="pill-btn" onclick="clearDrawBoard()">🗑️ Xóa</button>
+    </div>
+  </div>
+
+  <!-- TOP HUD -->
+  <header class="hud-topbar" id="hudTopbar">
+    <div class="brand-cluster">
+
+      <button class="pill-btn" id="btnSendGemini" onclick="ktcsSendSlideToGemini()" title="Sao chép nội dung trang & gửi sang Gemini Chat">📋 Gửi Gemini</button>
+      <button class="pill-btn" id="btnCatalog" onclick="window.open('https://kc2027.life/','_blank')" title="Mở Kho Bài Giảng Chung">📚 Kho Bài Giảng</button>
+      <span class="open-folder-wrap" style="position:relative;display:inline-block;">
+        <button class="pill-btn" id="btnOpenFolder" onclick="ktcsOpenFolder()" title="Mở Thư Mục Sản Phẩm">📂 Mở Thư Mục</button>
+        <div id="openFolderPopover" style="display:none;position:absolute;top:115%;left:0;z-index:9999;min-width:340px;background:#0f172a;color:#e2e8f0;border:1px solid #38bdf8;border-radius:10px;padding:10px 12px;font-size:12px;box-shadow:0 12px 32px rgba(0,0,0,0.45);text-align:left;line-height:1.5;">
+          <div style="font-weight:700;color:#38bdf8;margin-bottom:4px;">📂 Thư Mục Dự Án Cục Bộ</div>
+          <div style="word-break:break-all;color:#f8fafc;">Thư mục bài giảng cục bộ của bạn (6 nhóm thư mục chuẩn KTCS xAI)</div>
+          <div style="margin-top:6px;color:#94a3b8;">01_Bai_Giang_HTML_4D · 02_Anh_Ve_Tay_16_9<br>03_Anh_AI_Dien_Anh_16_9 · 04_Video_Flow_16_9<br>05_Thuyet_Minh_Audio · 06_Bao_Cao_Kiem_Dinh</div>
+        </div>
+      </span>
+
+      <button class="pill-btn" id="btnThumbCount" style="border:1px solid var(--border-main);" onclick="toggleThumbDrawer()" title="Mở mục lục các trang">🗂️ 12 Trang</button>
+      <span class="ktcs-badge" id="ktcsDeckCountBadge">🏛️ MAI HƯỜNG • KTCSxAI • ĐÁNH THỨC CON NGƯỜI PHI THƯỜNG • 12 TRANG</span>
+      <select class="hud-select" id="slideSelect" onchange="goToSlide(parseInt(this.value,10))"></select>
+      <select class="hud-select" id="styleSelect" onchange="changeStyle(this.value)">
+        <option value="cinema">🎬 Điện Ảnh Chân Thực</option>
+        <option value="sketch">🎨 Bản Vẽ Tươi Đẹp</option>
+        <option value="focus">📖 Chế Độ Đọc Tập Trung</option>
+        <option value="halong">🌿 Thiền Ngọc</option>
+      </select>
+      <select class="hud-select" id="cardModeSelect" onchange="setCardTransitionMode(this.value)" title="Chọn hiệu ứng chuyển thẻ giống slide">
+        <option value="auto">✨ Thẻ: Tự Động Hợp Nội Dung</option>
+        <option value="flip3d">🔄 Thẻ: Lật 3D Hoàng Kim</option>
+        <option value="slide-x">↔️ Thẻ: Trượt Ngang Slide</option>
+        <option value="slide-y">↕️ Thẻ: Trượt Dọc Slide</option>
+        <option value="zoom">🔎 Thẻ: Phóng To Nổi Bật</option>
+        <option value="shrink">🫥 Thẻ: Thu Nhỏ – Bung Mở</option>
+        <option value="curtain">🎭 Thẻ: Xoay &amp; Mở Rèm</option>
+        <option value="halo">🌟 Thẻ: Nổi Bật Hào Quang</option>
+      </select>
+      <select class="hud-select" id="fxModeSelect" onchange="setFxMode(this.value)" title="Chọn hiệu ứng pháo & âm thanh theo nội dung">
+        <option value="auto">🎇 Pháo: Tự Động Theo Trang</option>
+        <option value="fireworks">🎆 Pháo Hoa Rực Sáng</option>
+        <option value="confetti">🎊 Pháo Kim Tuyết</option>
+        <option value="firecrackers">🧨 Pháo Nổ Khí Phách</option>
+        <option value="lotus">🪷 Cánh Sen &amp; Chuông Thiền</option>
+        <option value="stars">✨ Mưa Sao Ánh Sáng</option>
+      </select>
+      <button type="button" class="pill-btn" style="border:1px solid var(--accent-primary);color:var(--accent-title);" onclick="triggerSlideCelebration()" title="Bắn hiệu ứng pháo & âm thanh phù hợp nội dung trang này">🎉 Pháo</button>
+    </div>
+
+    <div class="pill-group">
+      <button class="pill-btn" id="btnMale" onclick="setVoiceGender('male')">👨 Nam</button>
+      <button class="pill-btn active" id="btnFemale" onclick="setVoiceGender('female')">👩 Nữ</button>
+      <button class="pill-btn" onclick="changeFontScale(-0.1)">A-</button>
+      <span id="fontBadge" style="font-size:0.78rem;font-weight:900;color:var(--accent-title);">150%</span>
+      <button class="pill-btn" onclick="changeFontScale(0.1)">A+</button>
+      <button class="pill-btn" id="btnBgm" onclick="toggleZenBgm()" title="Nhạc nền thiền 432Hz">🎵</button>
+      <button class="pill-btn" id="btnLayoutCycle" onclick="cycleLayoutPreset()" title="Đổi tỷ lệ cột">◫</button>
+      <button type="button" class="btn-top btn-flow" id="btnSwapColumns" onclick="toggleSwapColumns()" title="Đảo vị trí cụm Thẻ Trái / Phải (Phím S)">⇄ Đảo Thẻ Trái/Phải</button>
+      <button class="pill-btn" id="btnAutoReadSlide" onclick="toggleAutoReadOnSlideChange()" title="Tự đọc trang mới khi chuyển trang">🔁 Tự Đọc: TẮT</button>
+    </div>
+
+    <div class="brand-cluster">
+      <button type="button" class="btn-top btn-speak" id="btnSpeakSlide" onclick="toggleNarrationCurrent()">▶ Thuyết Minh</button>
+      <button type="button" class="btn-top btn-speak" id="btnSpeakAll" onclick="toggleSpeakAll()">▶️ Đọc Hết 12 Trang</button>
+      <button type="button" class="btn-top btn-dub" id="btnOpenDubStudio" onclick="openDubStudioModal()">🇻🇳 Lồng Tiếng</button>
+      <button type="button" class="btn-top btn-vid-mute" id="btnToggleVideoSound" onclick="toggleVideoAudioLock()">🔊 Tiếng Video: BẬT</button>
+      <button type="button" class="btn-top btn-draw" id="btnToggleDraw" onclick="toggleDrawBoard()">✏️ Vẽ</button>
+      <button type="button" class="btn-top btn-draw" id="btnQuickMagnifier" onclick="openMagnifierQuick()" title="Bật Kính Lúp & kéo giãn chu vi">🔍 Kính Lúp</button>
+      <button type="button" class="btn-top btn-council" onclick="toggleCouncilPip()">🧭 Trợ Lý AI</button>
+      <button type="button" class="btn-top btn-journal" onclick="openJournalModal()">📓 Nhật Ký</button>
+      <button type="button" class="btn-top btn-reflect-hero" id="btnSelfReflectHud" onclick="openSelfReflectModal()">🪞 Tự Soi Chiếu</button>
+      <button type="button" class="btn-top btn-flow" onclick="openMediaReplaceModal()">🔄 Đổi Media</button>
+      <button type="button" class="btn-top btn-council" id="btnTextEditorHud" onclick="openTextEditorModal('current')">✏️ Sửa/Copy Chữ</button>
+      <button type="button" class="btn-top btn-speak" id="btnAddSlideHud" onclick="openAddSlideModal()">➕ Thêm Trang</button>
+      <button type="button" class="btn-top btn-canvas-jump" onclick="openVisualCanvasStudio()">🧩 Canvas</button>
+      <button type="button" class="pill-btn" style="border:1px solid var(--accent-primary);color:var(--accent-title);" onclick="toggleFullscreen()" title="Toàn màn hình (F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- TỦ XEM NHANH CÁC TRANG -->
+  <aside class="thumb-drawer" id="thumbDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="thumbDrawerTitle" style="color:var(--accent-title);font-size:0.95rem;">🗂️ Mục Lục 12 Trang Truyền Cảm Hứng</strong>
+      <button class="nav-btn" onclick="toggleThumbDrawer()">✕</button>
+    </div>
+    <button class="btn-top btn-speak" style="width:100%;justify-content:center;" onclick="openAddSlideModal()">➕ Thêm Trang Mới Ngay Trên Trình Duyệt</button>
+    <div class="thumb-drawer-grid" id="thumbDrawerGrid"></div>
+  </aside>
+
+  <!-- MAIN DECK -->
+  <main class="deck-viewport">
+    <section class="slide-card-full" id="slideContainer"></section>
+  </main>
+
+  <!-- LIVE KARAOKE SUBTITLE BAR -->
+  <div id="liveCinemaDubBar">
+    <div class="karaoke-controls-row">
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+        <span style="color:#fde047;font-weight:900;">🎙️ PHỤ ĐỀ THUYẾT MINH TRỰC TIẾP</span>
+        <button class="pill-btn" style="border:1px solid #f5c451;color:#fff;" onclick="changeKaraokeFont(-0.15)">A-</button>
+        <button class="pill-btn" style="border:1px solid #f5c451;color:#fff;" onclick="changeKaraokeFont(0.15)">A+</button>
+        <button class="pill-btn dub-spd-pill" onclick="ktcsSetDubSpeed(0.75, this)">0.75x</button>
+        <button class="pill-btn dub-spd-pill active" onclick="ktcsSetDubSpeed(1.0, this)">1.0x</button>
+        <button class="pill-btn dub-spd-pill" onclick="ktcsSetDubSpeed(1.2, this)">1.2x</button>
+        <button class="pill-btn dub-spd-pill" onclick="ktcsSetDubSpeed(1.35, this)">1.35x</button>
+        <button class="pill-btn dub-spd-pill" onclick="ktcsSetDubSpeed(1.5, this)">1.5x</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+        <select class="hud-select" id="voiceEmotionSelect" onchange="setVoiceEmotion(this.value)" style="max-width:175px;">
+          <option value="inspiring">🔥 Truyền Cảm Hào Hùng</option>
+          <option value="zen">🧘 Thiền Định Sâu Lắng</option>
+          <option value="bright">☀️ Tươi Sáng Phóng Khoáng</option>
+          <option value="teacher">🎓 Diễn Giải Rõ Ràng</option>
+          <option value="warm">💖 Ấm Áp Chân Tình</option>
+        </select>
+        <button class="pill-btn" style="background:#ef4444;color:#fff;" onclick="window.KTCSAudioLock.manualStopAll()">⏹ Dừng Hẳn</button>
+        <button class="pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="toggleKaraokeBar(false)">✕</button>
+      </div>
+    </div>
+    <div class="karaoke-text-line" id="karaokeLineHost">Chạm nút Thuyết Minh hoặc Lồng Tiếng để hiển thị chữ chạy từng chữ...</div>
+  </div>
+
+  <!-- BOTTOM DOCK -->
+  <footer class="bottom-studio-dock" id="bottomStudioDock">
+    <div class="brand-cluster">
+      <button class="nav-btn" onclick="prevSlide()">◀ Trang Trước</button>
+      <div class="dots-bar" id="dotsBar"></div>
+    </div>
+    <div class="teleprompter-bar" id="teleprompterBox" onclick="toggleKaraokeBar()" title="Chạm để bật/tắt thanh Phụ Đề Trực Tiếp"></div>
+    <div class="brand-cluster">
+      <button class="nav-btn btn-reflect-hero" onclick="openSelfReflectModal()">🪞 Tự Soi Chiếu</button>
+      <button class="nav-btn" onclick="flipAllCards4D()">✨ Lật Thẻ 4D</button>
+      <button class="nav-btn" onclick="nextSlide()">Trang Sau ▶</button>
+    </div>
+  </footer>
+
+  <!-- FLOATING AI COUNCIL PIP -->
+  <div class="council-pip" id="councilPip">
+    <div class="council-pip-head" id="councilPipHead">
+      <span>⋮⋮ 🧭 Trợ Lý Đồng Hành KTCSxAI</span>
+      <button class="mini-icon-btn" style="color:#fff;" onclick="toggleCouncilPip(false)">✕</button>
+    </div>
+    <div class="council-pip-body">
+      <div id="councilSlideRef" style="color:#38bdf8;font-weight:800;font-size:0.84rem;"></div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+        <button class="mini-icon-btn" style="color:#fde047;" onclick="quickAskCouncil('Áp dụng bài học Phần Thân – Tâm vào đời sống tuổi 38-58 thế nào?')">Thân – Tâm</button>
+        <button class="mini-icon-btn" style="color:#fde047;" onclick="quickAskCouncil('Cách đổi ngôn từ thành câu lệnh xAI gọn nhẹ cho trang này?')">Câu Lệnh xAI</button>
+        <button class="mini-icon-btn" style="color:#fde047;" onclick="quickAskCouncil('Cách vượt hỗn loạn ban đầu lập Trật tự mới?')">Trật Tự Mới</button>
+      </div>
+      <div style="display:flex;gap:5px;">
+        <input type="text" id="councilInput" class="canvas-input" style="padding:6px 9px;font-size:0.86rem;" placeholder="Hỏi theo nội dung trang hiện tại..." />
+        <button class="btn-top btn-speak" onclick="askCouncil()">Hỏi</button>
+      </div>
+      <div id="councilOutput" style="flex:1;overflow-y:auto;background:rgba(4,10,24,0.88);border:1px solid rgba(245,196,81,0.4);border-radius:11px;padding:10px;line-height:1.5;font-size:0.88rem;">
+        Hãy đặt câu hỏi — Trợ lý kết nối mạch tư duy Thân – Tâm – Chuyển Hóa &amp; xAI của Tuấn Tử Tế để gợi ý cho bạn.
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:6px;">
+        <button class="mini-icon-btn" style="color:#7dd3fc;" onclick="searchCouncilWeb()">🌐 Tìm Tham Khảo</button>
+        <span style="font-size:0.74rem;color:#94a3b8;">Kéo góc dưới phải để phóng to ↘</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ĐỔI MEDIA -->
+  <div class="modal-backdrop" id="mediaReplaceModal" onclick="closeModal('mediaReplaceModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">🔄 Đổi Video / Hình Ảnh Linh Hoạt</h2>
+        <button class="nav-btn" onclick="closeModal('mediaReplaceModal')">✕ Đóng</button>
+      </div>
+      <div style="background:rgba(14,165,233,0.1);border:1.5px solid var(--accent-cyan);border-radius:14px;padding:12px;margin-bottom:12px;">
+        <div id="replaceSlideLabel" style="font-weight:900;color:var(--accent-title);margin-bottom:8px;">Trang 01</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <input type="text" id="replaceUrlInput" class="canvas-input" placeholder="Dán link YouTube, Google Flow, Google Drive, Vimeo hoặc link .MP4/.JPG..." />
+          <button class="btn-top btn-dub" onclick="applyMediaUrlOverride()">🔗 Gắn Link Ngay</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn-top btn-speak" onclick="document.getElementById('singlePcFileInput').click()">💻 Chọn File Từ Máy Tính</button>
+          <input type="file" id="singlePcFileInput" accept="video/mp4,video/webm,video/quicktime,image/*" style="display:none" onchange="uploadSinglePcMedia(this.files[0])" />
+          <button class="nav-btn" onclick="restoreDefaultSlideMedia()">♻️ Khôi Phục Gốc Trang Này</button>
+          <span id="replaceStatusMsg" style="font-size:0.86rem;font-weight:700;color:var(--accent-secondary);">Mọi thay đổi tự động lưu vĩnh viễn!</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn-top btn-speak" onclick="exportStandaloneHtml()">💾 Xuất HTML Bản Riêng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LỒNG TIẾNG -->
+  <div class="modal-backdrop" id="dubStudioModal" onclick="closeModal('dubStudioModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">🇻🇳 Studio Thuyết Minh &amp; Lồng Tiếng Trực Tiếp</h2>
+        <button class="nav-btn" onclick="closeModal('dubStudioModal')">✕ Đóng</button>
+      </div>
+      <div id="dubSlideInfo" style="color:var(--accent-cyan);font-weight:800;font-size:0.9rem;margin-bottom:8px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-top btn-dub" onclick="fetchYtTranscriptForCurrentSlide()">🌐 Lấy Phụ Đề YouTube Trang Này</button>
+        <button class="btn-top btn-speak" onclick="startLiveYoutubeDubbing()">▶️ Phát Video Câm Tiếng + Lồng Tiếng Việt</button>
+        <button class="btn-top btn-flow" onclick="downloadDubMp3()">📥 Tải File Giọng Đọc (.MP3)</button>
+        <button class="nav-btn" onclick="saveCustomDubScript()">💾 Lưu Lời Đọc Trang Này</button>
+      </div>
+      <textarea id="dubScriptEditor" rows="7" style="width:100%;background:rgba(2,8,22,0.85);color:#f8fafc;border:1.5px solid var(--accent-primary);border-radius:12px;padding:10px;font-size:1rem;line-height:1.55;"></textarea>
+      <div id="ytSegmentsPreview" style="margin-top:10px;max-height:185px;overflow-y:auto;background:rgba(15,23,42,0.55);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;font-size:0.9rem;line-height:1.5;">
+        Bấm "Lấy Phụ Đề YouTube Trang Này" để tải các đoạn phụ đề tiếng Việt.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NHẬT KÝ -->
+  <div class="modal-backdrop" id="journalModal" onclick="closeModal('journalModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">📓 Nhật Ký Thân – Tâm – Trật Tự Mới &amp; xAI</h2>
+        <button class="nav-btn" onclick="closeModal('journalModal')">✕ Đóng</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <input type="text" id="jBodyInput" class="canvas-input" placeholder="🌿 Hôm nay tôi đã rèn Thân &amp; giữ Từ Tâm ra sao..." />
+        <input type="text" id="jAiInput" class="canvas-input" placeholder="🤖 1 việc tôi đã dùng xAI để nhẹ nhàng hơn..." />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-top btn-journal" onclick="addJournalEntry()">➕ Ghi Dấu Ấn Hôm Nay</button>
+        <button class="nav-btn" onclick="exportJournalMarkdown()">📥 Tải Nhật Ký (.MD)</button>
+      </div>
+      <div id="journalListHost" style="display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CHỌN ẢNH CHO CANVAS -->
+  <div class="modal-backdrop" id="canvasImgPickerModal" onclick="closeModal('canvasImgPickerModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="color:var(--accent-title);font-size:1.2rem;font-weight:900;">🖼️ Gắn Hình Ảnh Minh Họa Thành Khối Kéo Thả Trên Canvas</h2>
+        <button class="nav-btn" onclick="closeModal('canvasImgPickerModal')">✕ Đóng</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
+        <select id="imgPickerTargetCol" class="hud-select" style="max-width:210px;"></select>
+        <input type="text" id="imgPickerNoteInput" class="canvas-input" placeholder="Ghi chú hành động đi kèm ảnh..." />
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-top btn-speak" onclick="renderImgPickerGrid('flow')">🎬 12 Ảnh Thật & Điện Ảnh</button>
+        <button class="btn-top btn-flow" onclick="renderImgPickerGrid('art')">🎨 12 Tranh Vẽ Tay</button>
+        <button class="btn-top btn-dub" onclick="document.getElementById('canvasPcImgInput').click()">💻 Tải Ảnh Từ Máy Tính</button>
+        <input type="file" id="canvasPcImgInput" accept="image/*" style="display:none" onchange="uploadPcImgForCanvas(this.files[0])" />
+      </div>
+      <div id="canvasImgPickerGrid" class="picker-thumb-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL VẼ PHÁC THẢO CANVAS -->
+  <div class="modal-backdrop" id="canvasSketchModal" onclick="closeModal('canvasSketchModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="color:var(--accent-title);font-size:1.2rem;font-weight:900;">🎨 Vẽ Phác Thảo Trực Tiếp Thành Khối Canvas</h2>
+        <button class="nav-btn" onclick="closeModal('canvasSketchModal')">✕ Đóng</button>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
+        <select id="sketchTargetCol" class="hud-select" style="max-width:210px;"></select>
+        <input type="text" id="sketchCaptionInput" class="canvas-input" placeholder="Mô tả ý tưởng bản vẽ..." />
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
+        <button class="pill-btn" style="border:1px solid #f5c451;color:#fde047;" onclick="setSketchColor('#f5c451')">🟡 Vàng</button>
+        <button class="pill-btn" style="border:1px solid #34d399;color:#6ee7b7;" onclick="setSketchColor('#34d399')">🟢 Ngọc</button>
+        <button class="pill-btn" style="border:1px solid #38bdf8;color:#7dd3fc;" onclick="setSketchColor('#38bdf8')">🔵 Lam</button>
+        <button class="pill-btn" style="border:1px solid #ef4444;color:#fca5a5;" onclick="setSketchColor('#ef4444')">🔴 Đỏ</button>
+        <button class="pill-btn" style="border:1px solid #fff;color:#fff;" onclick="setSketchColor('#ffffff')">⚪ Trắng</button>
+        <button class="pill-btn" style="border:1px solid #f87171;color:#fca5a5;" onclick="clearSketchPad()">🗑️ Xóa Vẽ Lại</button>
+      </div>
+      <canvas id="canvasSketchPad" class="sketch-pad-canvas" width="620" height="270"></canvas>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+        <button class="btn-top btn-speak" onclick="commitSketchToCanvas()">✨ Đóng Gói Hình Vẽ Thành Khối Kéo Thả</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM TRANG MỚI NGAY TRÊN TRÌNH DUYỆT -->
+  <div class="modal-backdrop" id="addSlideModal" onclick="closeModal('addSlideModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">➕ Thêm Trang Mới Ngay Trên Trình Duyệt (Giữ Canvas Ở Trang Cuối)</h2>
+        <button class="nav-btn" onclick="closeModal('addSlideModal')">✕ Đóng</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <input type="text" id="newSlideTitle" class="canvas-input" placeholder="Tiêu đề trang mới (ví dụ: Câu Chuyện Ứng Dụng xAI Của Tôi)..." />
+        <input type="text" id="newSlideQuote" class="canvas-input" placeholder="Câu trích dẫn / thông điệp đúc kết của trang..." />
+        <textarea id="newSlideBullets" rows="3" class="canvas-input" placeholder="3 ý chính (mỗi dòng 1 ý)..."></textarea>
+        <textarea id="newSlideScript" rows="3" class="canvas-input" placeholder="Lời thuyết minh tiếng Việt cho trang này..."></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" id="newSlideYtUrl" class="canvas-input" placeholder="Link YouTube minh họa (tùy chọn)..." />
+          <select id="newSlidePosSelect" class="hud-select">
+            <option value="before_canvas">Chèn ngay trước Trang Canvas cuối cùng</option>
+            <option value="after_current">Chèn ngay sau trang đang xem</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button class="btn-top btn-speak" onclick="commitAddNewSlide()">✅ Chèn Trang Mới &amp; Mở Ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SỬA & COPY NỘI DUNG VĂN BẢN -->
+  <div class="modal-backdrop" id="textEditorModal" onclick="closeModal('textEditorModal')">
+    <div class="modal-card" style="max-width:960px;width:96vw;" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+        <h2 style="color:var(--accent-title);font-size:1.2rem;font-weight:900;">✏️ Sửa &amp; 📋 Copy Nội Dung Văn Bản (Từng Trang &amp; Toàn Bộ)</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="nav-btn" onclick="copyCurrentSlideText()">📋 Copy Trang Này</button>
+          <button type="button" class="nav-btn" onclick="copyAllSlidesText()">📚 Copy Toàn Bộ</button>
+          <button type="button" class="nav-btn" onclick="closeModal('textEditorModal')">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="text-editor-tabs">
+        <button type="button" class="text-editor-tab active" id="tabBtnEditCurrent" onclick="switchTextEditorTab('current')">📝 Sửa &amp; Copy Trang Hiện Tại</button>
+        <button type="button" class="text-editor-tab" id="tabBtnEditAll" onclick="switchTextEditorTab('all')">📚 Xem, Copy &amp; Sửa Toàn Bộ Các Trang</button>
+      </div>
+      <div id="tabPanelEditCurrent" style="display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow-y:auto;padding-right:4px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Nhãn / Chương (Tag):</label><input type="text" id="edCurTag" class="canvas-input" /></div>
+          <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Tiêu Đề Trang:</label><input type="text" id="edCurTitle" class="canvas-input" /></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Câu Trích Dẫn:</label><input type="text" id="edCurQuote" class="canvas-input" /></div>
+          <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Chú Thích Ảnh / Video:</label><input type="text" id="edCurCaption" class="canvas-input" /></div>
+        </div>
+        <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">3 Ý Chính (Mỗi dòng 1 ý):</label><textarea id="edCurBullets" rows="4" class="canvas-input"></textarea></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div><label style="font-size:0.75rem;font-weight:800;color:#fde047;">Thẻ 1:</label><input type="text" id="edCurCard0Before" class="canvas-input" style="margin-bottom:4px;" /><input type="text" id="edCurCard0After" class="canvas-input" /></div>
+          <div><label style="font-size:0.75rem;font-weight:800;color:#fde047;">Thẻ 2:</label><input type="text" id="edCurCard1Before" class="canvas-input" style="margin-bottom:4px;" /><input type="text" id="edCurCard1After" class="canvas-input" /></div>
+          <div><label style="font-size:0.75rem;font-weight:800;color:#fde047;">Thẻ 3:</label><input type="text" id="edCurCard2Before" class="canvas-input" style="margin-bottom:4px;" /><input type="text" id="edCurCard2After" class="canvas-input" /></div>
+        </div>
+        <div><label style="font-size:0.78rem;font-weight:800;color:var(--accent-cyan);">Lời Thuyết Minh:</label><textarea id="edCurScript" rows="4" class="canvas-input"></textarea></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+          <button type="button" class="nav-btn" onclick="resetCurrentSlideTextToDefault()">↺ Khôi Phục Gốc</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-top btn-flow" onclick="copyCurrentSlideText()">📋 Copy Trang Này</button>
+            <button type="button" class="btn-top btn-speak" onclick="saveCurrentSlideTextEdits()">💾 Lưu Trang Này</button>
+          </div>
+        </div>
+      </div>
+      <div id="tabPanelEditAll" style="display:none;flex-direction:column;gap:8px;max-height:70vh;overflow-y:auto;padding-right:4px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <span style="font-size:0.86rem;font-weight:700;color:var(--accent-cyan);" id="allSlidesCountHint">Toàn bộ nội dung:</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-top btn-flow" onclick="copyAllSlidesText()">📋 Copy Toàn Bộ Text</button>
+            <button type="button" class="btn-top btn-dub" onclick="downloadAllSlidesText()">📥 Tải File .TXT</button>
+            <button type="button" class="btn-top btn-speak" onclick="saveAllSlidesCardsEdits()">💾 Lưu Toàn Bộ</button>
+          </div>
+        </div>
+        <details style="background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);border-radius:10px;padding:8px;">
+          <summary style="cursor:pointer;font-weight:800;font-size:0.86rem;color:#fde047;">📄 Khung Văn Bản Gộp Toàn Bộ</summary>
+          <textarea id="allSlidesPlainText" rows="10" class="canvas-input" style="margin-top:8px;line-height:1.5;"></textarea>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+            <button type="button" class="btn-top btn-speak" onclick="applyAllSlidesPlainTextEdits()">📥 Áp Dụng &amp; Lưu</button>
+          </div>
+        </details>
+        <div id="allSlidesCardsEditorHost" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ANTIGRAVITY -->
+  <div class="modal-backdrop" id="agModal" onclick="closeModal('agModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">🚀 Đã Đóng Gói Lệnh Từ Bàn Cờ Canvas Gửi Google Antigravity</h2>
+        <button class="nav-btn" onclick="closeModal('agModal')">✕ Đóng</button>
+      </div>
+      <p id="agLaunchNotice" style="color:var(--accent-secondary);font-weight:700;font-size:0.92rem;margin-bottom:8px;"></p>
+      <div id="agMediaSummary" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;"></div>
+      <textarea id="agPromptPreview" rows="10" style="width:100%;background:#030816;color:#f8fafc;border:1.5px solid #f5c451;border-radius:12px;padding:12px;font-size:0.95rem;line-height:1.5;"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn-top btn-speak" onclick="copyAgPromptAgain()">📋 Sao Chép Lại Lệnh</button>
+        <button class="btn-top btn-flow" onclick="downloadAgMarkdown()">📥 Tải File Giao Việc (.MD)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PHÓNG TO NỔI BẬT THẺ 4D -->
+  <div class="modal-backdrop" id="cardSpotlightModal" onclick="closeModal('cardSpotlightModal')">
+    <div class="modal-card spotlight-stage-card" style="max-width:780px;" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="spotBadge" class="flip-pill" style="font-size:0.95rem;padding:4px 12px;color:#fde047;">🌟 Thẻ Nổi Bật</span>
+          <span id="spotEra" style="font-size:0.85rem;color:#38bdf8;font-weight:700;"></span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="nav-btn" onclick="stepSpotlightCard(-1)">◀ Thẻ Trước</button>
+          <button type="button" class="nav-btn" onclick="stepSpotlightCard(1)">Thẻ Sau ▶</button>
+          <button type="button" class="nav-btn" onclick="closeModal('cardSpotlightModal')">✕ Đóng</button>
+        </div>
+      </div>
+      <div id="spotFaceHost" class="spotlight-face-box front"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-top btn-speak" id="btnSpotFlip" onclick="toggleSpotlightSide()">🔄 Lật Mặt Chuyển Hóa</button>
+          <button type="button" class="btn-top btn-flow" onclick="triggerSlideCelebration()">🎇 Bắn Hiệu Ứng</button>
+          <button type="button" class="btn-top btn-dub" onclick="speakSpotlightCard()">🔊 Đọc Thẻ Này</button>
+        </div>
+        <span id="spotHintTxt" style="font-size:0.84rem;color:#cbd5e1;font-weight:700;">Đang xem mặt Thử thách → Chạm Lật để bừng sáng</span>
+      </div>
+    </div>
+  </div>
+
+  
+
+  
+
+
+  <!-- MODAL TỰ SOI CHIẾU THỰC HÀNH NGAY -->
+  <div class="modal-backdrop" id="selfReflectModal" onclick="closeModal('selfReflectModal')">
+    <div class="modal-card" style="max-width:860px;width:96vw;" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 style="color:var(--accent-title);font-size:1.25rem;font-weight:900;">🪞 Studio Tự Soi Chiếu — Đánh Thức Người Khổng Lồ Bên Trong Bạn</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-top btn-dub" onclick="srDownloadSummary()">📥 Tải Bản Thực Hành (.TXT)</button>
+          <button type="button" class="nav-btn" onclick="closeModal('selfReflectModal')">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="sr-modal-tabs">
+        <button type="button" class="sr-tab-btn active" id="srTabBtn1" onclick="srSwitchTab(1)">✍️ 1. Quyết Định Mới Hôm Nay</button>
+        <button type="button" class="sr-tab-btn" id="srTabBtn2" onclick="srSwitchTab(2)">🌅 2. Câu Hỏi Năng Lượng Sáng – Tối</button>
+        <button type="button" class="sr-tab-btn" id="srTabBtn3" onclick="srSwitchTab(3)">🧠 3. Checklist 10 Ngày Ăn Kiêng Tinh Thần</button>
+      </div>
+
+      <div id="srPanel1" style="display:flex;flex-direction:column;gap:9px;">
+        <p style="font-size:0.88rem;color:#cbd5e1;line-height:1.5;margin:0;">Hoàn cảnh quá khứ không định nghĩa tương lai — chính <strong>3 quyết định mỗi ngày</strong> (Chú tâm • Gán nghĩa • Hành động) mở ra giá trị thật của bạn.</p>
+        <div>
+          <label class="sr-field-label">1. Hôm nay mình chọn CHÚ TÂM vào điều tốt đẹp / giải pháp nào?</label>
+          <input type="text" id="srFocusInput" class="canvas-input" placeholder="Ví dụ: Chú tâm vào sức khỏe, sự bình an và điều mình có thể làm ngay..." />
+        </div>
+        <div>
+          <label class="sr-field-label">2. Mình GÁN Ý NGHĨA MỚI nào cho khó khăn gần đây?</label>
+          <input type="text" id="srMeaningInput" class="canvas-input" placeholder="Ví dụ: Lần vấp ngã vừa qua là bài học giúp mình vững vàng và bao dung hơn..." />
+        </div>
+        <div>
+          <label class="sr-field-label">3. Một QUYẾT ĐỊNH HÀNH ĐỘNG mới mình làm ngay hôm nay:</label>
+          <input type="text" id="srActionInput" class="canvas-input" placeholder="Ví dụ: Đi bộ 20 phút, mỉm cười chào người thân và đọc 10 trang sách..." />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-top btn-reflect-hero" onclick="srSaveDecision()">💾 Lưu 3 Quyết Định Của Tôi</button>
+        </div>
+        <div id="srDecisionPreview" class="sr-saved-box"></div>
+      </div>
+
+      <div id="srPanel2" style="display:none;flex-direction:column;gap:9px;">
+        <p style="font-size:0.88rem;color:#cbd5e1;line-height:1.5;margin:0;">Chọn 1 câu hỏi năng lượng bạn muốn sống trọn hôm nay rồi viết nhanh cảm nhận thật trong lồng ngực:</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srQChipHost"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="sr-field-label">☀️ Câu trả lời Buổi Sáng của tôi:</label>
+            <textarea id="srMorningAns" rows="3" class="canvas-input" placeholder="Điều khiến mình biết ơn, tự hào, hào hứng hoặc yêu thương sáng nay..."></textarea>
+          </div>
+          <div>
+            <label class="sr-field-label">🌙 Câu trả lời Buổi Tối của tôi:</label>
+            <textarea id="srEveningAns" rows="3" class="canvas-input" placeholder="Hôm nay mình đã cống hiến gì, học được gì và bồi đắp điều gì tốt đẹp?"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn-top btn-reflect-hero" onclick="srSaveEnergyAnswers()">💖 Lưu Năng Lượng Sáng – Tối</button>
+        </div>
+        <div id="srEnergyPreview" class="sr-saved-box"></div>
+      </div>
+
+      <div id="srPanel3" style="display:none;flex-direction:column;gap:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <p style="font-size:0.88rem;color:#cbd5e1;line-height:1.5;margin:0;"><strong>Luật chơi:</strong> Trong 10 ngày liên tiếp, không nuôi suy nghĩ tiêu cực hay than phiền quá 5 phút. Gặp vấn đề là lập tức chuyển sang tìm giải pháp!</p>
+          <span id="srDietProgressModal" class="sr-progress-txt">0 / 10 ngày</span>
+        </div>
+        <div id="srDietGrid" class="sr-diet-grid"></div>
+        <div>
+          <label class="sr-field-label">Ghi chú giải pháp tâm đắc nhất trong hành trình 10 ngày:</label>
+          <input type="text" id="srDietNoteInput" class="canvas-input" placeholder="Ví dụ: Gặp chuyện chưa vừa ý, mình hít 3 hơi sâu rồi hỏi: Giải pháp tốt nhất là gì?" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="nav-btn" onclick="srResetDiet()">🔄 Bắt đầu lại từ Ngày 1 (vui vẻ không tự trách)</button>
+          <button type="button" class="btn-top btn-reflect-hero" onclick="srSaveDietNote()">✅ Lưu Ghi Chú 10 Ngày</button>
+        </div>
+        <div id="srQuotesSavedBox" class="sr-saved-box"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(async function bootKtcsEngineV10Locked() {
+  try {
+    const res = await fetch('./slides_data.json?v=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    window.SLIDES = await res.json();
+    if (Array.isArray(window.SLIDES) && window.SLIDES[0] && window.SLIDES[0].title_plain) {
+      document.title = 'KTCSxAI · ' + window.SLIDES[0].title_plain;
+    }
+  } catch (e) {
+    console.error('Không thể nạp slides_data.json:', e);
+    window.SLIDES = [];
+  }
+    try {
+    const _curCanvas = localStorage.getItem('ktcs_new_canvas_cards');
+    if (!_curCanvas || _curCanvas === '[]' || _curCanvas === 'null') {
+      localStorage.setItem('ktcs_new_canvas_cards', JSON.stringify([{"id": "dt_01", "kind": "text", "col": "than", "text": "Mỗi sáng vận động 20 phút, đứng thẳng mở vai, hít thở sâu, mỉm cười và ngủ đủ 7–8 tiếng để Thân tràn đầy năng lượng."}, {"id": "dt_02", "kind": "text", "col": "tam", "text": "Thực hành bộ câu hỏi biết ơn – yêu thương sáng tối, làm mềm ngôn từ và đón nhận cảm xúc như tín hiệu nhắc nhở dịu dàng."}, {"id": "dt_03", "kind": "text", "col": "doi", "text": "Bắt đầu thử thách 10 ngày ăn kiêng tinh thần (gặp vấn đề là tìm giải pháp ngay), đọc 10 trang sách và tiến bộ 1% mỗi ngày."}, {"id": "dt_04", "kind": "text", "col": "xai", "text": "Sống đúng La bàn Giá trị Mục đích (bình an, sức khỏe, yêu thương) và trao đi ít nhất 1 hành động tử tế, cống hiến mỗi ngày."}]));
+    }
+  } catch (e) {}
+  const applyDefaultFemaleVoice = function() {
+    try { localStorage.setItem('ktcs_voice_gender', 'female'); } catch (e) {}
+    if (typeof window.setVoiceGender === 'function') {
+      window.setVoiceGender('female');
+    } else {
+      window.ktcsVoiceGender = 'nu';
+    }
+    setTimeout(function() {
+      if (typeof window.setVoiceGender === 'function') window.setVoiceGender('female');
+    }, 150);
+  };
+  try { localStorage.setItem('ktcs_voice_gender', 'female'); } catch (e) {}
+  window.ktcsVoiceGender = 'nu';
+  const sc = document.createElement('script');
+  sc.src = './ktcs_engine.js?v=mh2026';
+  sc.onload = applyDefaultFemaleVoice;
+  sc.onerror = function() {
+    const fb = document.createElement('script');
+    fb.src = './ktcs_engine.js?v=v10_flexright';
+    fb.onload = applyDefaultFemaleVoice;
+    document.body.appendChild(fb);
+  };
+  document.body.appendChild(sc);
+})();
+</script>
+<script>
+(function initSelfReflectStudio() {
+  const STORE_KEY = 'ktcs_giant_reflect_v1';
+  const MORNING_QS = [
+    { key: 'biet-on', label: '🙏 Biết ơn', q: 'Ngay lúc này, mình đang biết ơn ai hoặc điều giản dị nào?' },
+    { key: 'tu-hao', label: '🏅 Tự hào', q: 'Điều gì ở bản thân khiến mình cảm thấy tự hào và trân trọng?' },
+    { key: 'hao-hung', label: '🔥 Hào hứng', q: 'Điều gì đang khiến trái tim mình thấy hào hứng trong ngày hôm nay?' },
+    { key: 'yeu-thuong', label: '💖 Yêu thương', q: 'Hôm nay mình yêu thương ai và muốn trao sự ấm áp cho ai?' },
+  ];
+  const ENLIGHTEN_QUOTES = [
+    'Bạn không hề nhỏ bé — người khổng lồ bên trong đang chờ bạn gọi tên.',
+    'Không phải hoàn cảnh, chính 3 quyết định mỗi ngày viết nên vận mệnh bạn.',
+    'Đổi nỗi đau vào trì hoãn, gắn niềm vui vào hành động — bạn sẽ bứt phá ngay.',
+    'Niềm tin cũ chỉ là chiếc bàn có thể tháo — giá trị của bạn rộng lớn hơn nhiều.',
+    'Đứng thẳng lưng, hít thở sâu và mỉm cười: cơ thể đổi, tâm trí sáng bừng.',
+    'Cảm xúc tiêu cực là tín hiệu nhắc nhở dịu dàng — hãy làm mềm ngôn từ.',
+    'Hỏi đúng câu hỏi mỗi sáng là mở khóa nguồn năng lượng biết ơn cả ngày.',
+    '10 ngày ăn kiêng tinh thần: gặp vấn đề là lập tức xoay sang tìm giải pháp.',
+    'Tiền bạc là phương tiện quý; bình an, sức khỏe và yêu thương mới là mục đích.',
+    'Con người không phải là hành vi nhất thời — hãy bao dung với chính mình.',
+    'Bí quyết của đời sống là cống hiến: khi trao giá trị, bạn tỏa sáng nhất.',
+    'Một cam kết nhỏ viết xuống hôm nay có thể thay đổi cả hành trình phía trước.',
+  ];
+  const DIET_LABELS = [
+    'Ngày 1 • Tỉnh thức', 'Ngày 2 • Luật 5 phút', 'Ngày 3 • Mềm ngôn từ', 'Ngày 4 • Tìm giải pháp', 'Ngày 5 • Không than phiền',
+    'Ngày 6 • Đọc 10 trang', 'Ngày 7 • Biết ơn sâu', 'Ngày 8 • Bao dung hơn', 'Ngày 9 • Tiến bộ 1%', 'Ngày 10 • Tỏa sáng'
+  ];
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          return Object.assign({
+            focus: '', meaning: '', action: '',
+            morningQKey: 'biet-on', morningAns: '', eveningAns: '',
+            dietDays: Array(10).fill(false), dietNote: '',
+            savedQuotes: [], updatedAt: ''
+          }, parsed);
+        }
+      }
+    } catch (e) {}
+    return {
+      focus: '', meaning: '', action: '',
+      morningQKey: 'biet-on', morningAns: '', eveningAns: '',
+      dietDays: Array(10).fill(false), dietNote: '',
+      savedQuotes: [], updatedAt: ''
+    };
+  }
+  function saveState(st) {
+    st.updatedAt = new Date().toLocaleString('vi-VN');
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  function notify(msg, celebrate) {
+    if (typeof window.showToast === 'function') window.showToast(msg);
+    if (celebrate && typeof window.triggerSlideCelebration === 'function') {
+      try { window.triggerSlideCelebration(); } catch (e) {}
+    }
+  }
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function currentSlideNum() {
+    const badge = document.getElementById('dockPageNum');
+    if (badge) {
+      const m = badge.textContent.match(/(\d+)\s*\//);
+      if (m) return parseInt(m[1], 10);
+    }
+    if (typeof window.cur === 'number') return window.cur + 1;
+    return 1;
+  }
+
+  function refreshModalUI() {
+    const st = loadState();
+    const f = document.getElementById('srFocusInput');
+    const mn = document.getElementById('srMeaningInput');
+    const ac = document.getElementById('srActionInput');
+    if (f) f.value = st.focus || '';
+    if (mn) mn.value = st.meaning || '';
+    if (ac) ac.value = st.action || '';
+
+    const dp = document.getElementById('srDecisionPreview');
+    if (dp) {
+      dp.innerHTML = st.action
+        ? `✅ <strong>Cam kết gần nhất (${esc(st.updatedAt || 'Hôm nay')}):</strong><br/>• Chú tâm: ${esc(st.focus || '—')}<br/>• Gán nghĩa mới: ${esc(st.meaning || '—')}<br/>• Hành động ngay: <strong>${esc(st.action)}</strong>`
+        : '💡 Hãy viết 1 quyết định nhỏ thật chân thành — bạn sẽ thấy tâm trí sáng rõ ngay lập tức!';
+    }
+
+    const qHost = document.getElementById('srQChipHost');
+    if (qHost) {
+      qHost.innerHTML = MORNING_QS.map(item =>
+        `<button type="button" class="sr-mini-btn ${st.morningQKey === item.key ? 'active' : ''}" onclick="srPickMorningQ('${item.key}')">${item.label}</button>`
+      ).join('');
+    }
+    const ma = document.getElementById('srMorningAns');
+    const ea = document.getElementById('srEveningAns');
+    if (ma) ma.value = st.morningAns || '';
+    if (ea) ea.value = st.eveningAns || '';
+    const ep = document.getElementById('srEnergyPreview');
+    const activeQ = MORNING_QS.find(x => x.key === st.morningQKey) || MORNING_QS[0];
+    if (ep) {
+      ep.innerHTML = `<strong>Câu hỏi đang chọn:</strong> <em>"${esc(activeQ.q)}"</em>` +
+        (st.morningAns ? `<br/>☀️ Sáng nay: ${esc(st.morningAns)}` : '') +
+        (st.eveningAns ? `<br/>🌙 Tối nay: ${esc(st.eveningAns)}` : '');
+    }
+
+    const doneCount = (st.dietDays || []).filter(Boolean).length;
+    const prog = document.getElementById('srDietProgressModal');
+    if (prog) prog.textContent = `${doneCount} / 10 ngày hoàn thành`;
+    const grid = document.getElementById('srDietGrid');
+    if (grid) {
+      grid.innerHTML = DIET_LABELS.map((lbl, i) => {
+        const isDone = !!(st.dietDays && st.dietDays[i]);
+        const parts = lbl.split(' • ');
+        return `<button type="button" class="sr-diet-card ${isDone ? 'done' : ''}" onclick="srToggleDietDay(${i})"><strong>${isDone ? '✅ ' : '○ '}${parts[0]}</strong><span>${parts[1]}</span></button>`;
+      }).join('');
+    }
+    const dn = document.getElementById('srDietNoteInput');
+    if (dn) dn.value = st.dietNote || '';
+    const qb = document.getElementById('srQuotesSavedBox');
+    if (qb) {
+      qb.innerHTML = (st.savedQuotes && st.savedQuotes.length)
+        ? `🌟 <strong>Câu nói giác ngộ đã lưu (${st.savedQuotes.length}):</strong><br/>` + st.savedQuotes.map(q => `• "${esc(q)}"`).join('<br/>')
+        : '💡 Bấm nút <strong>⭐ Lưu câu này</strong> trên bất kỳ trang nào để tạo bộ câu nói nâng đỡ giá trị bản thân của riêng bạn.';
+    }
+  }
+
+  window.srSwitchTab = function(tabIdx) {
+    [1, 2, 3].forEach(i => {
+      const btn = document.getElementById('srTabBtn' + i);
+      const pan = document.getElementById('srPanel' + i);
+      if (btn) btn.classList.toggle('active', i === tabIdx);
+      if (pan) pan.style.display = (i === tabIdx) ? 'flex' : 'none';
+    });
+    refreshModalUI();
+  };
+
+  window.openSelfReflectModal = function(tabIdx) {
+    const m = document.getElementById('selfReflectModal');
+    if (!m) return;
+    m.classList.add('open');
+    m.style.display = 'flex';
+    const sn = currentSlideNum();
+    const targetTab = tabIdx || (sn <= 4 ? 1 : sn <= 7 ? 2 : 3);
+    window.srSwitchTab(targetTab);
+  };
+
+  window.srSaveDecision = function() {
+    const st = loadState();
+    st.focus = (document.getElementById('srFocusInput')?.value || '').trim();
+    st.meaning = (document.getElementById('srMeaningInput')?.value || '').trim();
+    st.action = (document.getElementById('srActionInput')?.value || '').trim();
+    if (!st.action && !st.focus && !st.meaning) {
+      notify('✍️ Bạn hãy viết ít nhất 1 ý ngắn nhé!');
+      return;
+    }
+    saveState(st);
+    refreshModalUI();
+    injectInlineStrip(true);
+    notify('🌟 Đã lưu 3 quyết định mới — bạn vừa đánh thức bước đầu tiên!', true);
+  };
+
+  window.srPickMorningQ = function(key) {
+    const st = loadState();
+    st.morningQKey = key;
+    saveState(st);
+    refreshModalUI();
+    injectInlineStrip(true);
+    const activeQ = MORNING_QS.find(x => x.key === key) || MORNING_QS[0];
+    notify('🌅 Đã chọn câu hỏi: ' + activeQ.label);
+  };
+
+  window.srSaveEnergyAnswers = function() {
+    const st = loadState();
+    st.morningAns = (document.getElementById('srMorningAns')?.value || '').trim();
+    st.eveningAns = (document.getElementById('srEveningAns')?.value || '').trim();
+    saveState(st);
+    refreshModalUI();
+    notify('💖 Đã lưu câu trả lời năng lượng sáng – tối!', true);
+  };
+
+  window.srToggleDietDay = function(idx) {
+    const st = loadState();
+    if (!Array.isArray(st.dietDays) || st.dietDays.length !== 10) st.dietDays = Array(10).fill(false);
+    st.dietDays[idx] = !st.dietDays[idx];
+    saveState(st);
+    refreshModalUI();
+    injectInlineStrip(true);
+    const cnt = st.dietDays.filter(Boolean).length;
+    if (st.dietDays[idx]) {
+      notify(cnt === 10 ? '🏆 Chúc mừng! Bạn đã hoàn thành trọn vẹn 10 NGÀY ĂN KIÊNG TINH THẦN!' : `✅ Tuyệt vời! Hoàn thành ${cnt}/10 ngày ăn kiêng tinh thần!`, cnt === 10 || cnt % 5 === 0);
+    }
+  };
+
+  window.srSaveDietNote = function() {
+    const st = loadState();
+    st.dietNote = (document.getElementById('srDietNoteInput')?.value || '').trim();
+    saveState(st);
+    refreshModalUI();
+    notify('💾 Đã lưu ghi chú hành trình 10 ngày!');
+  };
+
+  window.srResetDiet = function() {
+    const st = loadState();
+    st.dietDays = Array(10).fill(false);
+    saveState(st);
+    refreshModalUI();
+    injectInlineStrip(true);
+    notify('🔄 Mỉm cười bắt đầu lại từ Ngày 1 — con người không phải là hành vi nhất thời!');
+  };
+
+  window.srQuickSaveAction = function() {
+    const inp = document.getElementById('srInlineActionInput');
+    const val = (inp?.value || '').trim();
+    if (!val) { notify('✍️ Viết nhanh 1 quyết định mới rồi bấm Lưu nhé!'); return; }
+    const st = loadState();
+    st.action = val;
+    saveState(st);
+    injectInlineStrip(true);
+    notify('🌟 Tuyệt vời! Đã lưu quyết định mới hôm nay!', true);
+  };
+
+  window.srQuickSaveMorning = function() {
+    const inp = document.getElementById('srInlineMorningInput');
+    const val = (inp?.value || '').trim();
+    if (!val) { notify('🌅 Viết 1 dòng cảm nhận sáng nay rồi bấm Lưu nhé!'); return; }
+    const st = loadState();
+    st.morningAns = val;
+    saveState(st);
+    injectInlineStrip(true);
+    notify('💖 Đã lưu câu trả lời buổi sáng đầy năng lượng!', true);
+  };
+
+  window.srSaveQuote = function(sn) {
+    const q = ENLIGHTEN_QUOTES[sn - 1] || ENLIGHTEN_QUOTES[0];
+    const st = loadState();
+    if (!Array.isArray(st.savedQuotes)) st.savedQuotes = [];
+    if (!st.savedQuotes.includes(q)) st.savedQuotes.push(q);
+    saveState(st);
+    try { navigator.clipboard?.writeText('"' + q + '" — Mai Hường · KTCSxAI'); } catch (e) {}
+    notify('⭐ Đã lưu & sao chép câu nói giác ngộ!');
+  };
+
+  window.srDownloadSummary = function() {
+    const st = loadState();
+    const activeQ = MORNING_QS.find(x => x.key === st.morningQKey) || MORNING_QS[0];
+    const done = (st.dietDays || []).filter(Boolean).length;
+    const lines = [
+      'BẢN THỰC HÀNH TỰ SOI CHIẾU — ĐÁNH THỨC CON NGƯỜI PHI THƯỜNG BÊN TRONG BẠN',
+      'Nguồn: Bài Giảng 4D Mai Hường • KTCSxAI',
+      'Cập nhật: ' + (st.updatedAt || new Date().toLocaleString('vi-VN')),
+      '------------------------------------------------------------',
+      '1. BA QUYẾT ĐỊNH MỚI HÔM NAY:',
+      '- Chú tâm vào: ' + (st.focus || '(chưa ghi)'),
+      '- Gán ý nghĩa mới: ' + (st.meaning || '(chưa ghi)'),
+      '- Hành động ngay: ' + (st.action || '(chưa ghi)'),
+      '',
+      '2. CÂU HỎI NĂNG LƯỢNG SÁNG – TỐI:',
+      '- Câu hỏi sáng đã chọn: ' + activeQ.q,
+      '- Trả lời buổi sáng: ' + (st.morningAns || '(chưa ghi)'),
+      '- Trả lời buổi tối: ' + (st.eveningAns || '(chưa ghi)'),
+      '',
+      `3. CHECKLIST 10 NGÀY ĂN KIÊNG TINH THẦN: ${done}/10 ngày`,
+      '- Các ngày hoàn thành: ' + (st.dietDays || []).map((v, i) => v ? `Ngày ${i + 1}` : null).filter(Boolean).join(', '),
+      '- Ghi chú giải pháp: ' + (st.dietNote || '(chưa ghi)'),
+      '',
+      '4. CÂU NÓI GIÁC NGỘ ĐÃ LƯU:',
+      ...((st.savedQuotes || []).length ? st.savedQuotes.map(q => '- "' + q + '"') : ['- (chưa lưu câu nào)'])
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Tu_Soi_Chieu_Danh_Thuc_Nguoi_Khong_Lo.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    notify('📥 Đã tải bản thực hành Tự Soi Chiếu (.TXT)!');
+  };
+
+  function injectInlineStrip(forceReplace) {
+    const panel = document.getElementById('rightStandardPanel');
+    if (!panel) return;
+    if (panel.querySelector('#srInlineStrip') && !forceReplace) return;
+    const old = panel.querySelector('#srInlineStrip');
+    if (old) old.remove();
+
+    const sn = currentSlideNum();
+    const st = loadState();
+    const q = ENLIGHTEN_QUOTES[Math.max(0, Math.min(ENLIGHTEN_QUOTES.length - 1, sn - 1))];
+    const done = (st.dietDays || []).filter(Boolean).length;
+    const activeQ = MORNING_QS.find(x => x.key === st.morningQKey) || MORNING_QS[0];
+
+    let bodyHtml = '';
+    if (sn <= 4) {
+      bodyHtml = `
+        <div class="sr-inline-row">
+          <input type="text" id="srInlineActionInput" class="sr-inline-input" value="${esc(st.action)}" placeholder="✍️ Viết nhanh 1 quyết định mới hôm nay của bạn..." onkeydown="if(event.key==='Enter') srQuickSaveAction()" />
+          <button type="button" class="sr-mini-btn active" onclick="srQuickSaveAction()">💾 Lưu ngay</button>
+          <button type="button" class="sr-mini-btn" onclick="openSelfReflectModal(1)">🪞 Mở đầy đủ</button>
+        </div>`;
+    } else if (sn <= 7) {
+      bodyHtml = `
+        <div class="sr-inline-row">
+          ${MORNING_QS.map(item => `<button type="button" class="sr-mini-btn ${st.morningQKey === item.key ? 'active' : ''}" onclick="srPickMorningQ('${item.key}')">${item.label}</button>`).join('')}
+        </div>
+        <div class="sr-inline-row">
+          <input type="text" id="srInlineMorningInput" class="sr-inline-input" value="${esc(st.morningAns)}" placeholder="${esc(activeQ.q)}" onkeydown="if(event.key==='Enter') srQuickSaveMorning()" />
+          <button type="button" class="sr-mini-btn active" onclick="srQuickSaveMorning()">💖 Lưu</button>
+          <button type="button" class="sr-mini-btn" onclick="openSelfReflectModal(2)">🪞 Mở sáng–tối</button>
+        </div>`;
+    } else if (sn <= 11) {
+      bodyHtml = `
+        <div class="sr-inline-row" style="justify-content:space-between;">
+          <div class="sr-day-dots">
+            ${Array.from({ length: 10 }, (_, i) => {
+              const isDone = !!(st.dietDays && st.dietDays[i]);
+              return `<button type="button" class="sr-day-dot ${isDone ? 'done' : ''}" title="${DIET_LABELS[i]}" onclick="srToggleDietDay(${i})">N${i + 1}</button>`;
+            }).join('')}
+            <span class="sr-progress-txt">${done}/10 ngày</span>
+          </div>
+          <button type="button" class="sr-mini-btn" onclick="openSelfReflectModal(3)">🪞 Ghi chú &amp; Tải về</button>
+        </div>`;
+    } else {
+      bodyHtml = `
+        <div class="sr-inline-row" style="justify-content:space-between;">
+          <span style="font-size:0.84rem;color:#d1fae5;">Đã lưu: <strong>${st.action ? 'Quyết định ✓' : 'Quyết định ○'}</strong> · <strong>${st.morningAns ? 'Năng lượng ✓' : 'Năng lượng ○'}</strong> · <strong>Ăn kiêng tinh thần ${done}/10</strong></span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="sr-mini-btn active" onclick="openSelfReflectModal(1)">🪞 Mở Studio Tự Soi Chiếu</button>
+            <button type="button" class="sr-mini-btn" onclick="srDownloadSummary()">📥 Tải .TXT</button>
+          </div>
+        </div>`;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.id = 'srInlineStrip';
+    wrap.className = 'self-reflect-strip';
+    wrap.innerHTML = `
+      <div class="sr-strip-head">
+        <div class="sr-enlighten-pill">✨ <em>"${esc(q)}"</em></div>
+        <button type="button" class="sr-mini-btn" onclick="srSaveQuote(${sn})">⭐ Lưu câu này</button>
+      </div>
+      ${bodyHtml}
+    `;
+    panel.appendChild(wrap);
+  }
+
+  const host = document.getElementById('slideContainer');
+  if (host && window.MutationObserver) {
+    const obs = new MutationObserver(() => {
+      if (document.getElementById('rightStandardPanel') && !document.getElementById('srInlineStrip')) {
+        injectInlineStrip(false);
+      }
+    });
+    obs.observe(host, { childList: true, subtree: true });
+  }
+  setTimeout(() => injectInlineStrip(false), 600);
+  setTimeout(() => injectInlineStrip(false), 1500);
+})();
+</script>
+</body>
+</html>
